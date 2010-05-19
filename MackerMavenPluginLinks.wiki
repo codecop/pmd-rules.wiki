@@ -1,11 +1,14 @@
 #summary Macker-Maven-Plugin sidebar
 #labels sidebar
-* Macker
+Macker
  * [http://www.innig.net/macker/ Homepage]
-* Macker Maven Plugin
+
+Macker Maven Plugin
  * [http://mojo.codehaus.org/macker-maven-plugin/ Plugin Site]
  * [http://svn.codehaus.org/mojo/trunk/sandbox/macker-maven-plugin/ Subversion trunk]
  * [http://jira.codehaus.org/browse/MOJO-1529 Patch]
-* Maven PMD Plugin
+
+Maven PMD Plugin
+
  * [http://maven.apache.org/plugins/maven-pmd-plugin/ Plugin Site]
  * [http://svn.apache.org/viewvc/maven/plugins/trunk/maven-pmd-plugin/ Subversion trunk]
