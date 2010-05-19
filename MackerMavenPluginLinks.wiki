@@ -1,5 +1,8 @@
 #summary Macker-Maven-Plugin sidebar
 #labels sidebar
+
+*Macker-Maven-Plugin Links*
+
 * Macker
  * [http://www.innig.net/macker/ Homepage]
 
