@@ -13,16 +13,16 @@ This is a clone of the [http://mojo.codehaus.org/macker-maven-plugin/ Maven Mack
 
 ==Patch==
 The !CodeHaus Maven Macker Plugin only supports very basic configuration. For example there is no way to skip it's execution or allow multiple ruleset files. I added more configuration options, e.g.
-  * skip execution,
-  * work on test classes as well,
-  * allow multiple ruleset files, 
-  * find rules in classpath, 
-  * include and exclude files
+ * skip execution,
+ * work on test classes as well,
+ * allow multiple ruleset files, 
+ * find rules in classpath, 
+ * include and exclude files
 - in fact everything the [http://maven.apache.org/plugins/maven-pmd-plugin/ Maven PMD Plugin] is able to do. (And that was [http://svn.apache.org/viewvc/maven/plugins/trunk/maven-pmd-plugin/ the place I copied it from] ;-) For the current state of the patch see [http://jira.codehaus.org/browse/MOJO-1529 ticket MOJO-1529].
 
 ===Usage===
-  * [http://mojo.codehaus.org/macker-maven-plugin/ Original Plugin site]
-  * Default configuration:
+ * [http://mojo.codehaus.org/macker-maven-plugin/ Original Plugin site]
+ * Default configuration:
 {{{
 <plugin>
   <groupId>org.codehaus.mojo</groupId>
@@ -42,7 +42,7 @@ The !CodeHaus Maven Macker Plugin only supports very basic configuration. For ex
   </configuration>
 </plugin>
 }}}
-  * Multiple rule files:
+ * Multiple rule files:
 {{{
 <plugin>
   <groupId>org.codehaus.mojo</groupId>
