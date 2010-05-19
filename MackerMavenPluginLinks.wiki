@@ -1,5 +1,6 @@
 #labels sidebar
  * *[https://code.google.com/p/code-cop-code/source/browse?repo=macker-maven-plugin Source]*
+ * *Download (work in progress)*
  * [http://mojo.codehaus.org/macker-maven-plugin/ Original Macker Maven Plugin]
    * [http://mojo.codehaus.org/macker-maven-plugin/ Plugin Site]
    * [http://svn.codehaus.org/mojo/trunk/sandbox/macker-maven-plugin/ Subversion Trunk]
