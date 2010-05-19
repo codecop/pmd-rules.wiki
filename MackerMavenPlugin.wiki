@@ -2,13 +2,16 @@
 #labels Featured,Java,Macker,StaticCodeAnalysis,Maven,MOJO
 #sidebar MackerMavenPluginLinks
 
-= Macker-Maven-Plugin =
+
+=Macker-Maven-Plugin=
 This is a clone of the [http://mojo.codehaus.org/macker-maven-plugin/ Maven Macker Plugin] hosted at the !CodeHaus MOJOs. It contains all the original [http://svn.codehaus.org/mojo/trunk/sandbox/macker-maven-plugin/ Subversion history] together with my changes.
 
-== Macker ==
+
+==Macker==
 [http://www.innig.net/macker/ Macker] is a build-time architectural rule checking utility for Java developers. It's meant to model the architectural rules and helps keep code clean and consistent. You can tailor a rules file to suit a specific project's structure. Writing a rules file is part of the development process for each unique project. Macker was originally developed by Paul Cantrell. (This introduction is an excerpt from the [http://www.innig.net/macker/faq.html Macker FAQ].)
 
-== 1st Patch ==
+
+==Patch==
 The !CodeHaus Maven Macker Plugin only supports very basic configuration. For example there is no way to skip it's execution or allow multiple ruleset files. I added more configuration options, e.g.
   * skip execution,
   * work on test classes as well,
@@ -17,7 +20,7 @@ The !CodeHaus Maven Macker Plugin only supports very basic configuration. For ex
   * include and exclude files
 - in fact everything the [http://maven.apache.org/plugins/maven-pmd-plugin/ Maven PMD Plugin] is able to do. (And that was [http://svn.apache.org/viewvc/maven/plugins/trunk/maven-pmd-plugin/ the place I copied it from] ;-) For the current state of the patch see [http://jira.codehaus.org/browse/MOJO-1529 ticket MOJO-1529].
 
-=== Usage ===
+===Usage===
   * [http://mojo.codehaus.org/macker-maven-plugin/ Original Plugin site]
   * Default configuration:
 {{{
