@@ -1,2 +1,4 @@
 #labels sidebar
-*
+ * *[https://code.google.com/p/code-cop-code/source/browse?repo=scala Source]*
+ * *[Scala Documentation]*
+   * ScalaResources
