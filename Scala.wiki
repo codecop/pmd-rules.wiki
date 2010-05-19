@@ -5,6 +5,7 @@
 
 Add your content here.
 
+Scala 2.7
 
 = Details =
 
