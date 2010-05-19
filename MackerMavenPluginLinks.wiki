@@ -1,11 +1,8 @@
 #labels sidebar
- * [http://mojo.codehaus.org/macker-maven-plugin/ Macker Maven Plugin]
- * [https://code.google.com/p/code-cop-code/source/browse?repo=macker-maven-plugin Clone]
- * Macker Maven Plugin
-  * [http://svn.codehaus.org/mojo/trunk/sandbox/macker-maven-plugin/ Subversion trunk]
-  * [http://jira.codehaus.org/browse/MOJO-1529 Patch]
- * Macker
-  * [http://www.innig.net/macker/ Homepage]
+ * [http://mojo.codehaus.org/macker-maven-plugin/ Macker Maven Plugin Site]
+ * [http://svn.codehaus.org/mojo/trunk/sandbox/macker-maven-plugin/ Macker Maven Plugin Trunk]
+ * [https://code.google.com/p/code-cop-code/source/browse?repo=macker-maven-plugin Macker Maven Plugin Clone]
+ * [http://www.innig.net/macker/ Macker]
  * Maven PMD Plugin
   * [http://maven.apache.org/plugins/maven-pmd-plugin/ Plugin Site]
   * [http://svn.apache.org/viewvc/maven/plugins/trunk/maven-pmd-plugin/ Subversion trunk]
