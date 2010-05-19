@@ -1,5 +1,5 @@
 #summary Clone of CodeHaus MOJOs' Maven Macker Plugin for patching.
-#labels Featured,Java,Macker,StaticCodeAnalysis,Dependencies,Maven,MOJO,Patch,CodeHaus
+#labels Featured,Java,Macker,StaticCodeAnalysis,Maven,MOJO
 #sidebar MackerMavenPluginLinks
 
 = Macker-Maven-Plugin =
