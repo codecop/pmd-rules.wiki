@@ -1,5 +1,7 @@
-#summary One-sentence summary of this page.
+#summary List of Topics I am particularly interested in Scala.
 #labels Scala
+#sidebar ScalaLinks
+
 
 =Open/Interresting Topics=
 
@@ -10,6 +12,9 @@
  * integration with Maven (Hans)
  * integration with Hibernate (Peter)
  * performance and memory compared to classic Java (Johannes)
- * "code golf with Scala" (maintainability quiz, others have to recognize the code)
- * Question about "Scala requires that you create any custom annotations as normal Java annotations." ?
+ * "code golf with Scala" 
+  * maintainability quiz (others have to recognize the code)
  * webapplication, LIFT framework (Johannes)
+
+==Questions==
+ * "Scala requires that you create any custom annotations as normal Java annotations." ?
