@@ -1,0 +1,15 @@
+#summary One-sentence summary of this page.
+#labels Scala
+
+=Open/Interresting Topics=
+
+ * funktional programming with Java (Hans)
+ * Scala actors (Daniel)
+ * Scala class hierarchies (API, collections, etc.)
+ * details of generated class files (javap disassemble for different constructs)
+ * integration with Maven (Hans)
+ * integration with Hibernate (Peter)
+ * performance and memory compared to classic Java (Johannes)
+ * "code golf with Scala" (maintainability quiz, others have to recognize the code)
+ * Question about "Scala requires that you create any custom annotations as normal Java annotations." ?
+ * webapplication, LIFT framework (Johannes)
