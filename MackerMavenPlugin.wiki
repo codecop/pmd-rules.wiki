@@ -1,20 +1,59 @@
-#summary One-sentence summary of this page.
-#labels Featured,Java,Macker,StaticCodeAnalysis,Dependencies,Maven,MOJO,Patch
+#summary Clone of CodeHaus MOJOs' Maven Macker Plugin for patching.
+#labels Featured,Java,Macker,StaticCodeAnalysis,Dependencies,Maven,MOJO,Patch,CodeHaus
+#sidebar MackerMavenPluginLinks
 
-= Introduction =
+= Macker-Maven-Plugin =
+This is a clone of the [http://mojo.codehaus.org/macker-maven-plugin/ Maven Macker Plugin] hosted at the !CodeHaus MOJOs. It contains all the original [http://svn.codehaus.org/mojo/trunk/sandbox/macker-maven-plugin/ Subversion history] together with my changes.
 
-Add your content here.
+== Macker ==
+[http://www.innig.net/macker/ Macker] is a build-time architectural rule checking utility for Java developers. It's meant to model the architectural rules and helps keep code clean and consistent. You can tailor a rules file to suit a specific project's structure. Writing a rules file is part of the development process for each unique project. Macker was originally developed by Paul Cantrell. (This introduction is an excerpt from the [http://www.innig.net/macker/faq.html Macker FAQ].)
 
+== 1st Patch ==
+The !CodeHaus Maven Macker Plugin only supports very basic configuration. For example there is no way to skip it's execution or allow multiple ruleset files. I added more configuration options, e.g.
+  * skip execution,
+  * work on test classes as well,
+  * allow multiple ruleset files, 
+  * find rules in classpath, 
+  * include and exclude files
+- in fact everything the [http://maven.apache.org/plugins/maven-pmd-plugin/ Maven PMD Plugin] is able to do. (And that was [http://svn.apache.org/viewvc/maven/plugins/trunk/maven-pmd-plugin/ the place I copied it from] ;-) For the current state of the patch see [http://jira.codehaus.org/browse/MOJO-1529 ticket MOJO-1529].
 
-= Details =
-
-Add your content here.  Format your content with:
-  * Text in *bold* or _italic_
-  * Headings, paragraphs, and lists
-  * Automatic links to other wiki pages
-
-Maven PMD Plugin
-http://maven.apache.org/plugins/maven-pmd-plugin/
-
-SVN - maven-pmd-plugin
-http://svn.apache.org/viewvc/maven/plugins/trunk/maven-pmd-plugin/
+=== Usage ===
+  * [http://mojo.codehaus.org/macker-maven-plugin/ Original Plugin site]
+  * Default configuration:
+{{{
+<plugin>
+  <groupId>org.codehaus.mojo</groupId>
+  <artifactId>macker-maven-plugin</artifactId>
+  <configuration>
+    <classesDirectory>target/classes</classesDirectory>
+    <testClassesDirectory>target/test-classes</testClassesDirectory>
+    <rulesDirectory>src/main/config</rulesDirectory>
+    <includeTests>false</includeTests>
+    <outputDirectory>target</outputDirectory>
+    <outputName>macker-out.xml</outputName>
+    <maxmsg>0</maxmsg>
+    <rule>macker-rules.xml</rule>
+    <verbose>false</verbose>
+    <failOnError>true</failOnError>
+    <skip>false</skip>
+  </configuration>
+</plugin>
+}}}
+  * Multiple rule files:
+{{{
+<plugin>
+  <groupId>org.codehaus.mojo</groupId>
+  <artifactId>macker-maven-plugin</artifactId>
+  <configuration>
+    [...]
+    <rules>
+      <!-- A rule sets that is in the classpath -->
+      <rule>/rules/architecture.xml</rule>
+      <!-- Custom local file system rule set -->
+      <rule>d:\rules\layers.xml</rule>
+      <!-- Custom remote rule set accessed via a URL -->
+      <rule>http://localhost/design.xml</rule>
+    </rules>
+  </configuration>
+</plugin>
+}}}
