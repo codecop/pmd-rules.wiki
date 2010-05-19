@@ -1,23 +1,23 @@
 #summary All kind of resources about Scala.
-#labels Scala,resources
+#labels Scala,resources,links
   
 =Scala Resources and Links= 
 
 ==Language== 
-  * [http://www.scala-lang.org/ Scala Website] 
+  * [http://www.scala-lang.org/ Main Scala Website] 
   * [http://scala.sygneca.com/ Scala Wiki] 
 
  
 ==Books== 
-  * http://www.artima.com/shop/programming_in_scala 
-  * http://pragprog.com/titles/vsscala/programming-scala 
+  * [http://www.artima.com/shop/programming_in_scala Programming in Scala]
+  * [http://pragprog.com/titles/vsscala/programming-scala Programming Scala: Tackle Multi-Core Complexity on the Java Virtual Machine]
   
   
 ==Podcasts== 
   
 
 ==Presentations== 
-  * [http://www.wi.uni-muenster.de/pi/lehre/ss04/SeminarProgrammiersprachen/VortragScala.ppt VortragScala.ppt] 
+  * [http://www.wi.uni-muenster.de/pi/lehre/ss04/SeminarProgrammiersprachen/VortragScala.ppt Seminar Programmiersprachen - Vortrag Scala (ppt)] 
   
  
 ==Articles/Blogs== 
@@ -26,14 +26,19 @@
   * http://blog.code-cop.org/2009/03/start-scala.html 
   * http://www.artima.com/scalazine/articles/steps.html 
   * [http://www.ibm.com/developerworks/java/library/j-scala01228.html IBM Developerworks - Ted Neward] 
+
   
 ==Forums== 
   * http://stackoverflow.com/questions/tagged/scala 
   
-==Code== 
-  
-===Tools=== 
+
+==Tools==
   * http://scala-tools.org/mvnsites/maven-scala-plugin/ 
-  
+  * http://www.scala-ide.org/  
+   * [http://www.scala-lang.org/scala-eclipse-plugin Eclipse Scala IDE 2.7]
+   * [http://www.scala-lang.org/scala-eclipse-plugin-nightly Eclipse Scala IDE 2.8]
+
+
 ===Frameworks=== 
   * [http://liftweb.net/ LIFT]
+  * [http://circumflex.ru/ Circumflex]
