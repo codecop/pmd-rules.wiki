@@ -2,7 +2,10 @@
 #labels Scala,resources,links
 #sidebar ScalaLinks
   
+
 =Scala Resources and Links= 
+
+This is a (more or less) sorted list of Scala resources I found useful.
 
 ==Language== 
   * [http://www.scala-lang.org/ Main Scala Website] 
