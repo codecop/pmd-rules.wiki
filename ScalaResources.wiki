@@ -19,7 +19,11 @@
 
 ==Presentations== 
   * [http://www.wi.uni-muenster.de/pi/lehre/ss04/SeminarProgrammiersprachen/VortragScala.ppt Seminar Programmiersprachen - Vortrag Scala (ppt)] 
-  
+
+  * Hans was supposed to prepare a German presentation about "Die Knaller von Scala". Resources where to "copy" from:
+   * http://www.codecommit.com/blog/scala/scala-for-java-refugees-part-6
+   * http://www.wi.uni-muenster.de/pi/lehre/ss04/SeminarProgrammiersprachen/VortragScala.ppt
+
  
 ==Articles/Blogs== 
   
