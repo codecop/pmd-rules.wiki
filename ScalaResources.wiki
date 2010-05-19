@@ -1,0 +1,39 @@
+#summary All kind of resources about Scala.
+#labels Scala,resources
+  
+=Scala Resources and Links= 
+
+==Language== 
+  * [http://www.scala-lang.org/ Scala Website] 
+  * [http://scala.sygneca.com/ Scala Wiki] 
+
+ 
+==Books== 
+  * http://www.artima.com/shop/programming_in_scala 
+  * http://pragprog.com/titles/vsscala/programming-scala 
+  
+  
+==Podcasts== 
+  
+
+==Presentations== 
+  * [http://www.wi.uni-muenster.de/pi/lehre/ss04/SeminarProgrammiersprachen/VortragScala.ppt VortragScala.ppt] 
+  
+ 
+==Articles/Blogs== 
+  
+===Articles For Starters=== 
+  * http://blog.code-cop.org/2009/03/start-scala.html 
+  * http://www.artima.com/scalazine/articles/steps.html 
+  * [http://www.ibm.com/developerworks/java/library/j-scala01228.html IBM Developerworks - Ted Neward] 
+  
+==Forums== 
+  * http://stackoverflow.com/questions/tagged/scala 
+  
+==Code== 
+  
+===Tools=== 
+  * http://scala-tools.org/mvnsites/maven-scala-plugin/ 
+  
+===Frameworks=== 
+  * [http://liftweb.net/ LIFT]
