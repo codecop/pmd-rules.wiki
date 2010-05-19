@@ -1,5 +1,5 @@
 #summary One-sentence summary of this page.
-#labels Maven,Macker,Featured
+#labels Maven,Macker,Featured,MOJO,Patch
 
 = Introduction =
 
@@ -12,3 +12,9 @@ Add your content here.  Format your content with:
   * Text in *bold* or _italic_
   * Headings, paragraphs, and lists
   * Automatic links to other wiki pages
+
+Maven PMD Plugin
+http://maven.apache.org/plugins/maven-pmd-plugin/
+
+SVN - maven-pmd-plugin
+http://svn.apache.org/viewvc/maven/plugins/trunk/maven-pmd-plugin/
