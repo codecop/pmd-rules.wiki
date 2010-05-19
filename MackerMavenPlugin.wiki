@@ -1,5 +1,5 @@
 #summary One-sentence summary of this page.
-#labels Maven,Macker,Featured,MOJO,Patch
+#labels Featured,Java,Macker,StaticCodeAnalysis,Dependencies,Maven,MOJO,Patch
 
 = Introduction =
 
