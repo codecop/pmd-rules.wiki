@@ -3,7 +3,7 @@
 #sidebar ScalaLinks
 
 
-=Open/Interresting Topics=
+=Scala Open/Interresting Topics=
 
  * funktional programming with Java (Hans)
  * Scala actors (Daniel)
