@@ -1,7 +1,9 @@
 #summary One-sentence summary of this page.
-#labels Featured,Scala,Tool,Study
+#labels Featured,Scala,Tool,Study,Utilities
 #sidebar ScalaLinks
-  
+
+=Scala Utilities= 
+ 
 = Work in Progress =
 
 Add your content here.
