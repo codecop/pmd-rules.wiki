@@ -1,5 +1,5 @@
 #summary One-sentence summary of this page.
-#labels Featured,Scala
+#labels Featured,Scala,Tool,Study
 #sidebar ScalaLinks
   
 = Work in Progress =
