@@ -18,3 +18,6 @@
 
 ==Questions==
  * "Scala requires that you create any custom annotations as normal Java annotations." ?
+ * What is Scala doing with values in closures?
+  * What about values going out of scope?
+  * What about values that change?
