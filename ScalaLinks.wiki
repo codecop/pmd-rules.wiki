@@ -2,5 +2,6 @@
  * *`*` Scala Studying `*`*
  * *[https://code.google.com/p/code-cop-code/source/browse?repo=scala Source]*
  * *[Scala Documentation]*
+  * [http://blog.code-cop.org/2009/03/start-scala.html Start Scala]
   * [ScalaResources Resources]
   * [ScalaInterestingTopics Interesting Topics]
