@@ -1,5 +1,5 @@
 #summary All kind of resources about Scala.
-#labels Scala,resources,links
+#labels Scala,Study,Resources
 #sidebar ScalaLinks
   
 
