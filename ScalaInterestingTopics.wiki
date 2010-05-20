@@ -1,5 +1,5 @@
 #summary List of Topics I am particularly interested in Scala.
-#labels Scala,Study,Learn
+#labels Scala,Study
 #sidebar ScalaLinks
 
 
