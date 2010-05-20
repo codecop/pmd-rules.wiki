@@ -4,7 +4,7 @@
  * *[MackerMavenPlugin Documentation]*
  * *Download (work in progress)*
  * [Macker] Tool
-   * [http://www.innig.net/macker/ Macker]
+   * [http://www.innig.net/macker/ Macker Homepage]
  * [http://mojo.codehaus.org/macker-maven-plugin/ Original Macker Maven Plugin]
    * [http://mojo.codehaus.org/macker-maven-plugin/ Plugin Site]
    * [http://svn.codehaus.org/mojo/trunk/sandbox/macker-maven-plugin/ Subversion Trunk]
