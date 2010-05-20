@@ -1,8 +1,8 @@
 #labels sidebar
- * *`*``*` Macker-Maven-Plugin `*``*`*
+ * *`*` Macker-Maven-Plugin `*`*
  * *[https://code.google.com/p/code-cop-code/source/browse?repo=macker-maven-plugin Source]*
  * *[MackerMavenPlugin Documentation]*
- * *Download (work in progress)*
+ * *Download (in progress)*
  * [Macker] Tool
    * [http://www.innig.net/macker/ Macker Homepage]
  * [http://mojo.codehaus.org/macker-maven-plugin/ Original Macker Maven Plugin]
