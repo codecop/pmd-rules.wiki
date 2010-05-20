@@ -13,7 +13,9 @@ The !CodeHaus Maven Macker Plugin only supports very basic configuration. For ex
  * allow multiple ruleset files, 
  * find rules in classpath, 
  * include and exclude files.
-In fact this is everything the [http://maven.apache.org/plugins/maven-pmd-plugin/ Maven PMD Plugin] is able to do. (And that was [http://svn.apache.org/viewvc/maven/plugins/trunk/maven-pmd-plugin/ the place I copied it from] ;-) For the current state of the patch see [http://jira.codehaus.org/browse/MOJO-1529 ticket MOJO-1529].
+In fact this is everything the [http://maven.apache.org/plugins/maven-pmd-plugin/ Maven PMD Plugin] is able to do. (And that was [http://svn.apache.org/viewvc/maven/plugins/trunk/maven-pmd-plugin/ the place I copied it from] ;-) For the current state of the patch see [http://jira.codehaus.org/browse/MOJO-1529 ticket MOJO-1529]. Further more I added 
+  * some test cases 
+  * and made the whole thing Java 1.4 compatible to fix dependency problems.
 
 
 ===Usage===
