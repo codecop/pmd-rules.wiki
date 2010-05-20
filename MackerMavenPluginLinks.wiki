@@ -5,6 +5,7 @@
  * *Download (in progress)*
  * [Macker] Tool
    * [http://www.innig.net/macker/ Macker Homepage]
+   * [http://blog.code-cop.org/2007/09/macker-check.html Use It!]
  * [http://mojo.codehaus.org/macker-maven-plugin/ Original Macker Maven Plugin]
    * [http://mojo.codehaus.org/macker-maven-plugin/ Plugin Site]
    * [http://svn.codehaus.org/mojo/trunk/sandbox/macker-maven-plugin/ Subversion Trunk]
