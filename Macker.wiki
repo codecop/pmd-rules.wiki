@@ -1,5 +1,5 @@
 #summary Macker a build-time architectural rule checking utility.
-#labels Macker,Java,StaticCodeAnalysis
+#labels Macker,Java,StaticCodeAnalysis,Tool
 #sidebar MackerMavenPluginLinks
 
 =Macker=
