@@ -1,11 +1,14 @@
-#summary One-sentence summary of this page.
-#labels Featured,Scala,Utility,Study
+#summary Scala Utilities, just for fun and to learn Scala.
+#labels Featured,Scala,Utility,Study,Script,Automate
 #sidebar ScalaLinks
 
-=Scala Utilities= 
- 
-= Work in Progress =
+=Scala= 
 
-Add your content here.
+In summer 2008 I started playing around with [http://www.scala-lang.org/ Scala]. As usual, when learning a new language, I code all my little tools in the "new" language.
+
+
+==Utilities==
+
+Education Project
 
 Scala 2.7
