@@ -1,4 +1,4 @@
-#summary Clone of CodeHaus MOJOs' Maven Macker Plugin with patches.
+#summary Clone of CodeHaus MOJO with patches.
 #labels Featured,Java,Macker,StaticCodeAnalysis,Maven,MOJO,Usage
 #sidebar MackerMavenPluginLinks
 
