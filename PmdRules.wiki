@@ -16,7 +16,7 @@
 
 
 ==Usage==
-Just add the jar containing the rulesets to the classpath of PMD. For the[http://maven.apache.org/plugins/maven-pmd-plugin/ Maven Pmd Plugin] this looks like
+Just add the jar containing the rulesets to the classpath of PMD. For the [http://maven.apache.org/plugins/maven-pmd-plugin/ Maven Pmd Plugin] this looks like
 {{{
 <plugin>
     <groupId>org.apache.maven.plugins</groupId>
