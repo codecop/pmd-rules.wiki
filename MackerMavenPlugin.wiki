@@ -3,7 +3,7 @@
 #sidebar MackerMavenPluginLinks
 
 =Macker-Maven-Plugin=
-There is a simple [http://mojo.codehaus.org/macker-maven-plugin/ Macker MOJO] hosted at !CodeHaus. It's still in the sandbox and there has not been any release. [https://code.google.com/p/code-cop-code/source/browse?repo=macker-maven-plugin Here is a clone] of this Maven Macker MOJO. It contains all the original [http://svn.codehaus.org/mojo/trunk/sandbox/macker-maven-plugin/ Subversion history] together with some changes.
+!CodeHaus hosts a simple [http://mojo.codehaus.org/macker-maven-plugin/ Macker MOJO]. It's still in the sandbox and there has not been any release. [https://code.google.com/p/code-cop-code/source/browse?repo=macker-maven-plugin Here is a clone] of this Maven Macker MOJO. It contains all the original [http://svn.codehaus.org/mojo/trunk/sandbox/macker-maven-plugin/ Subversion history] together with some changes.
 
 
 ==Modifications==
