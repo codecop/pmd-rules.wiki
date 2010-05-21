@@ -2,11 +2,10 @@
  * *`*` PMD Rules `*`*
  * *[https://code.google.com/p/code-cop-code/source/browse?repo=pmd-rules Source]*
  * *[PmdRules Documentation]*
+ * [http://blog.code-cop.org/2010/05/custom-pmd-rules.html Custom PMD Rules]
  * Rule Sets
   * PmdRulesCodecop
   * PmdRulesPrototype
- * Customizing
-  * [http://blog.code-cop.org/2010/05/custom-pmd-rules.html Custom PMD Rules]
  * [http://pmd.sourceforge.net/ PMD] Tool
    * [http://pmd.sourceforge.net/ Homepage]
    * [http://sourceforge.net/projects/pmd/ Sourceforge Project]
