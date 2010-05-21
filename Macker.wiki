@@ -1,4 +1,4 @@
-#summary Macker architectural rule checking.
+#summary Architectural rule checking utility.
 #labels Macker,Java,StaticCodeAnalysis,Tool
 #sidebar MackerMavenPluginLinks
 
