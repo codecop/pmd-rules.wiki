@@ -1,4 +1,4 @@
-#summary Scala Utilities, just for fun and to learn Scala.
+#summary Utilities for fun and to learn Scala.
 #labels Featured,Scala,Utility,Study,Script,Automate
 #sidebar ScalaLinks
 
