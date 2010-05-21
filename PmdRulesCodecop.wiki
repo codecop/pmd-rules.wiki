@@ -1,5 +1,5 @@
 #summary Mix of rules for various bugs and conventions.
-#labels PMD,CustomRule
+#labels PMD,CustomRule,Ruleset
 #sidebar PmdRulesLinks
 
 
