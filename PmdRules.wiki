@@ -10,6 +10,7 @@
 
 ==Rule Sets==
 
+ * [http://blog.code-cop.org/2010/05/custom-pmd-rules.html Motivation for fist custom rules]
  * PmdRulesCodecop
  * PmdRulesPrototype
 
