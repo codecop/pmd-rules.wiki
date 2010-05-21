@@ -2,9 +2,12 @@
 #labels Featured,Java,PMD,StaticCodeAnalysis,Ruleset,CustomRule
 #sidebar PmdRulesLinks
 
-=TODO=
 
-http://pmd.sourceforge.net/
+=Custom PMD Rules=
+
+[http://pmd.sourceforge.net/ PMD] scans Java source code and looks for potential problems. It comes with more than 200 [http://pmd.sourceforge.net/rules/index.html predefined rules]. 
+
+
 4.2.5
 
 PmdRulesCodecop
