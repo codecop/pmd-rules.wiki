@@ -1,0 +1,1 @@
+https://mvn2repo.code-cop-code.googlecode.com/hg/
