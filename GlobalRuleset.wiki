@@ -1,0 +1,1 @@
+https://global-ruleset.code-cop-code.googlecode.com/hg/
