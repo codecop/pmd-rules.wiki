@@ -1,1 +1,7 @@
+#labels Java,Featured,Maven
 https://mvn2repo.code-cop-code.googlecode.com/hg/
+
+TODO
+settings.xml to use it
+
+pom.xml to use it
