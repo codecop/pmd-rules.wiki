@@ -61,6 +61,7 @@ In fact this is everything the [http://maven.apache.org/plugins/maven-pmd-plugin
 
 TODO 
 new info from MOJO - JIRA
+new fields and changes
 1.0 SNAPSHOT (forked) deploy to repo)
 add link to Mvn 0.9 release and 1.0 SNAPSHOT of current
 link to repo Wiki page for settings.xml modifications
