@@ -1,6 +1,6 @@
 #labels sidebar
  * *`*` PMD Rules `*`*
- * *[https://code.google.com/p/code-cop-code/source/browse?repo=pmd-rules Source]*
+ * *[http://code.google.com/p/code-cop-code/source/browse?repo=pmd-rules Source]*
  * *[PmdRules Documentation]*
  * [http://blog.code-cop.org/2010/05/custom-pmd-rules.html Custom PMD Rules]
  * Rule Sets
