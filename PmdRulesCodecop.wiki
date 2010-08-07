@@ -364,3 +364,29 @@ public class Foo {
   }
 }
 }}}
+
+----
+
+==!ShortVariableCustom==
+ Detects when a field, local, or parameter has a very short name.
+<p>This rule is defined by the following XPath expression:</p>
+{{{
+//VariableDeclaratorId[string-length(@Image) < $minLen]
+  [not(ancestor::ForInit)]
+  [not((ancestor::FormalParameter) and (ancestor::TryStatement))]
+}}}
+<p>*Example:*</p>
+{{{
+public class Something {
+  private int q = 15; // VIOLATION - Field
+  public static void main(String[] as) {  // VIOLATION - Formal
+    int r = 20 + q; // VIOLATION - Local
+    for (int i = 0; i < 10; i++) { // Not a Violation (inside FOR)
+      r += q;
+    }
+  }
+}
+}}}
+<p>This rule has the following properties:</p>
+|| Name || Default value || Description ||
+|| minLen || `3` || Minimal length of variable names ||
