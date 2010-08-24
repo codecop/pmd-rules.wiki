@@ -6,10 +6,7 @@
    * [http://www.innig.net/macker/ Macker Homepage]
    * [http://blog.code-cop.org/2007/09/macker-check.html Use It!]
  * [http://mojo.codehaus.org/macker-maven-plugin/ Original Macker Maven Plugin]
-   * [http://mojo.codehaus.org/macker-maven-plugin/ Plugin Site]
-   * [http://svn.codehaus.org/mojo/trunk/sandbox/macker-maven-plugin/ Subversion Trunk]
- * Maven PMD Plugin
-  * [http://maven.apache.org/plugins/maven-pmd-plugin/ Plugin Site]
-  * [http://svn.apache.org/viewvc/maven/plugins/trunk/maven-pmd-plugin/ Subversion trunk]
- * Maven Cobertura Plugin
- * Maven Eclipse Plugin
+ * Templates ;-)
+  * [http://maven.apache.org/plugins/maven-pmd-plugin/ Maven PMD Plugin]
+  * [http://mojo.codehaus.org/cobertura-maven-plugin/ Maven Cobertura Plugin]
+  * [http://maven.apache.org/plugins/maven-eclipse-plugin/ Maven Eclipse Plugin]
