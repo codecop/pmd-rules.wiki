@@ -18,7 +18,7 @@ In fact this is everything the [http://maven.apache.org/plugins/maven-pmd-plugin
  * and made the whole thing Java 1.4 compatible to fix dependency problems.
  * It now skips the execution of the plugin for projects which are not Java (so it skips POM projects). 
  * I fixed the `classesDirectory` is `@readonly` problem and
- * added the missing examples page to the Maven site. (I copied it from the current site, but it was not in SVN.)
+ * added the missing examples page to the Maven site. (I copied it from the current site, but it wasn't in the SVN trunk.)
  * Also fixed all PMD and almost all Checkstyle errors seen in site report and
  * had to change all license headers to the current Checkstyle format. 
 
