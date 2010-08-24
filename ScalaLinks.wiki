@@ -1,6 +1,6 @@
 #labels sidebar
  * *`*` Scala Utilities `*`*
- * *[https://code.google.com/p/code-cop-code/source/browse?repo=scala Source]*
+ * *[http://code.google.com/p/code-cop-code/source/browse?repo=scala Source]*
  * *[Scala Documentation]*
   * [http://www.scala-lang.org/ Scala Language]
   * [http://blog.code-cop.org/2009/03/start-scala.html Start Scala]
