@@ -5,7 +5,7 @@
 
 =Custom PMD Rules=
 
-[http://pmd.sourceforge.net/ PMD] scans Java source code and looks for potential problems. (Read there about how it's working.) It comes with more than 200 [http://pmd.sourceforge.net/rules/index.html predefined rules]. It's possible to define your own rules. I have done so since 2004. The [https://code.google.com/p/code-cop-code/source/browse?repo=pmd-rules pmd-rules module] contains a mixed set of custom rules for PMD 4.2.5. regarding basic bugs, design principles, junit test, naming and other rule groups as well as some useful templates to copy from. 
+[http://pmd.sourceforge.net/ PMD] scans Java source code and looks for potential problems. (Read there about how it's working.) It comes with more than 200 [http://pmd.sourceforge.net/rules/index.html predefined rules]. It's possible to define your own rules. I have done so since 2004. The [https://code.google.com/p/code-cop-code/source/browse?repo=pmd-rules pmd-rules module] contains a mixed set of custom rules for PMD 4.2.5. regarding basic bugs, design principles, JUnit test, naming and other rule groups as well as some useful templates to copy from. 
 
 
 ==Rule Sets==
@@ -18,7 +18,7 @@ Being lazy, of course I did not write the [PmdRulesCodecop rule documentation] b
 
 
 ==Usage==
-Just add the jar containing the rulesets to the classpath of PMD. For the [http://maven.apache.org/plugins/maven-pmd-plugin/ Maven PMD Plugin] this looks like
+Just add the jar containing the rule-sets to the classpath of PMD. For the [http://maven.apache.org/plugins/maven-pmd-plugin/ Maven PMD Plugin] this looks like
 {{{
 <plugin>
     <groupId>org.apache.maven.plugins</groupId>
@@ -39,4 +39,4 @@ Just add the jar containing the rulesets to the classpath of PMD. For the [http:
 </plugin>
 }}}
 
-You have to add Mvn2Repo to your Maven repositories (either in `settings.xml` or in your `pom.xml`) to get the 1.0 release. Check out the [GlobalRuleset global ruleset module] for a more detailed example of proper settings.
+You have to add Mvn2Repo to your Maven repositories to get the 1.0 release. Check out the [GlobalRuleset global rule-set module] for a more detailed example of proper settings.
