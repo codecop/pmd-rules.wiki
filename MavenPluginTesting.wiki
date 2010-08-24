@@ -34,4 +34,4 @@
         </dependency>
 }}}
 
-See GlobalRuleSet, MackerMavenPlugin
+See GlobalRuleset, MackerMavenPlugin
