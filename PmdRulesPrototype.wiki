@@ -9,8 +9,8 @@ Very specific rules but useless on general code. They serve as examples and prot
 ----
 
 ==!EntityWithReferences==
- In a specific Rich Domain Model all Entities (subclasses of Entity) must define their attributes as (subclasses of) RelationShips. Simple attributes are not allowed. To fix this rule, wrap all simple attributes with a RelationShip of proper type accordingly.
-<p>This rule is defined by the following Java class: [https://code.google.com/p/code-cop-code/source/browse/src/main/java/org/codecop/pmd/prototype/EntityWithReferences.java?repo=pmd-rules `org.codecop.pmd.prototype.EntityWithReferences`]</p>
+ In a specific Rich Domain Model all Entities (subclasses of Entity) must define their attributes as (subclasses of) `RelationShip`s. Simple attributes are not allowed. To fix this rule, wrap all simple attributes with a `RelationShip` of proper type accordingly.
+<p>This rule is defined by the following Java class: [https://code.google.com/p/code-cop-code/source/browse/src/main/java/org/codecop/pmd/prototype/EntityWithReferences.java?repo=pmd-rules org.codecop.pmd.prototype.EntityWithReferences]</p>
 <p>*Example:*</p>
 {{{
 public class RelationShip<T> { }
@@ -27,8 +27,8 @@ public class BadEntity extends BetterEntity {
 ----
 
 ==!ImmutableValueObject==
- In a specific Rich Domain Model all Value Objects (subclasses of ValueObjects) must not define their attributes as (subclasses of) RelationShips. Just simple attributes are allowed.
-<p>This rule is defined by the following Java class: [https://code.google.com/p/code-cop-code/source/browse/src/main/java/org/codecop/pmd/prototype/ImmutableValueObject.java?repo=pmd-rules `org.codecop.pmd.prototype.ImmutableValueObject`]</p>
+ In a specific Rich Domain Model all Value Objects (subclasses of `ValueObject`s) must not define their attributes as (subclasses of) `RelationShip`s. Just simple attributes are allowed.
+<p>This rule is defined by the following Java class: [https://code.google.com/p/code-cop-code/source/browse/src/main/java/org/codecop/pmd/prototype/ImmutableValueObject.java?repo=pmd-rules org.codecop.pmd.prototype.ImmutableValueObject]</p>
 <p>*Example:*</p>
 {{{
 public class ValueObject { }
@@ -44,7 +44,7 @@ public class BadValueObject extends ValueObject {
 ----
 
 ==!EmptyFunction==
- Some methods, e.g. toString or getName() in subclasses of Action, must not just return null. If they will never be called, throw a OperationNotSupportedException.
+ Some methods, e.g. toString or getName() in subclasses of Action, must not just return null. If they will never be called, throw a `OperationNotSupportedException`.
 <p>This rule is defined by the following XPath expression:</p>
 {{{
 //MethodDeclaration
