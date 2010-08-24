@@ -2,19 +2,13 @@
 #labels Java,Repository,Maven,Usage
 
 
-=Code-Cop's Code Maven 2 Repository=
+=Code-Cop's Code Maven Repository=
 
-TODO
+The Maven repository hosted on this site contains releases of my code, e.g. [PmdRules some custom PMD rules]. It's a standard Maven 2 repo. To access it you have to add it to your Maven repositories (either in `settings.xml` or in your `pom.xml`). Read the [http://maven.apache.org/settings.html Maven Settings Reference] for more details. It's base URL is `http://mvn2repo.code-cop-code.googlecode.com/hg/`.
 
-This is a basic [http://parent.code-cop-code.googlecode.com/hg/pom.xml parent POM] defining base properties like Java 5, UTF-8 and license that every module should define. See its [http://mvn2repo.code-cop-code.googlecode.com/hg/sites/Parent/index.html Maven Site]. It contains settings for the local distribution management into the [Mvn2Repo Maven repository on this site]. Modules like PmdRules or GlobalRuleset use it.
 
-https://mvn2repo.code-cop-code.googlecode.com/hg/
-
-TODO
-settings.xml to use it
-
-pom.xml to use it
-add these repos to your settings.xml
+==Maven Releases==
+For releases, just add
 {{{
 <repositories>
     <repository>
@@ -29,18 +23,13 @@ add these repos to your settings.xml
         <name>Code Cop Code Releases</name>
         <url>http://mvn2repo.code-cop-code.googlecode.com/hg/releases</url>
     </repository>
-    <repository>
-        <releases>
-            <enabled>false</enabled>
-        </releases>
-        <snapshots>
-            <enabled>true</enabled>
-        </snapshots>
-        <id>ccc-snapshots</id>
-        <name>Code Cop Code Snapshots</name>
-        <url>http://mvn2repo.code-cop-code.googlecode.com/hg/snapshots</url>
-    </repository>
 </repositories>
+}}}
+
+
+==Maven Plugins==
+To use the MOJOs, define a `pluginRepository`:
+{{{
 <pluginRepositories>
     <pluginRepository>
         <releases>
@@ -54,6 +43,25 @@ add these repos to your settings.xml
         <name>Code Cop Code Releases</name>
         <url>http://mvn2repo.code-cop-code.googlecode.com/hg/releases</url>
     </pluginRepository>
+</pluginRepositories>
+}}}
+
+==Snapshots==
+{{{
+<repositories>
+    <repository>
+        <releases>
+            <enabled>false</enabled>
+        </releases>
+        <snapshots>
+            <enabled>true</enabled>
+        </snapshots>
+        <id>ccc-snapshots</id>
+        <name>Code Cop Code Snapshots</name>
+        <url>http://mvn2repo.code-cop-code.googlecode.com/hg/snapshots</url>
+    </repository>
+</repositories>
+<pluginRepositories>
     <pluginRepository>
         <releases>
             <enabled>false</enabled>
