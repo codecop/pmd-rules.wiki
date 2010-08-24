@@ -3,7 +3,37 @@
 
 =Global Ruleset=
 
-This Maven module is a [http://code.google.com/p/code-cop-code/source/browse?repo=global-ruleset template for defining global rulesets]. Usually the rules used by a static code analysis Maven plugin, e.g. the PMD Plugin or the MackerMavenPlugin, have to be defined somewhere. IMHO the 
+This Maven module is a [http://code.google.com/p/code-cop-code/source/browse?repo=global-ruleset template for defining global rulesets]. Usually the rules used by a static code analysis tools (read Maven plugins), e.g. the PMD Plugin or the MackerMavenPlugin, have to be defined somewhere. IMHO the best way is to put them in a sepaparate module (together with your own custom rules) and add it to the plugin's classpath:
+{{{
+<plugin>
+    <groupId>org.apache.maven.plugins</groupId>
+    <artifactId>maven-some-static-code-analysis-plugin</artifactId>
+    <version>1.0</version>
+    <configuration>
+        <pluginSpecificConfiguration />
+        <includeTests>true</includeTests>
+        <rulesets>
+            <ruleset>rulesets/RuleSetForThatParticularTool.xml</ruleset>
+        </rulesets>
+    </configuration>
+    <executions>
+        <execution>
+            <phase>verify</phase>
+            <goals>
+                <goal>check</goal>
+            </goals>
+        </execution>
+    </executions>
+    <dependencies>
+        <dependency>
+            <groupId>org.codecop</groupId>
+            <artifactId>global-ruleset</artifactId>
+            <version>${global-ruleset.version}</version>
+        </dependency>
+    </dependencies>
+</plugin>
+}}}
+
 
 Global Ruleset contains rules for all kind of code analysis tools.
 
