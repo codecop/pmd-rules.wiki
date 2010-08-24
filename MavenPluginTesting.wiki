@@ -1,6 +1,8 @@
 #summary One-sentence summary of this page.
 #labels Java,Maven,MOJO,Test,Integration
 
+ * Finally I added some integration tests, which setup I borrowed from the [http://maven.apache.org/plugins/maven-eclipse-plugin/ Eclipse plugin].
+
 = Introduction =
 {{{
         <!-- Integration Testing -->
