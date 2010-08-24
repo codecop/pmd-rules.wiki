@@ -34,8 +34,4 @@ Later Mark noticed license problems: Macker is only GPL (without classpath excep
 
 
 ==Releases==
-A `1.0.0-SNAPSHOT` of my latest changes is available in Mvn2Repo. There is also a `0.9.0` unofficial release which does not fork to Macker for my own usage.
-
-
-For the current state of the patch see [http://jira.codehaus.org/browse/MOJO-1529 ticket MOJO-1529]. 
-http://jira.codehaus.org/browse/MOJO-1529
+A `1.0.0-SNAPSHOT` of my latest changes is available in Mvn2Repo. There is also a `0.9.0` unofficial release which does not fork Macker. For the current state of the patch see [http://jira.codehaus.org/browse/MOJO-1529 ticket MOJO-1529]. The plugin has not been released yet, but I am working on it.
