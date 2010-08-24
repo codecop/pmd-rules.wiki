@@ -5,4 +5,4 @@
 
 =Code-Cop's Code Maven Parent=
 
-This is a basic [http://parent.code-cop-code.googlecode.com/hg/pom.xml parent POM] defining base properties like Java 5, UTF-8 and license that every module should define. It contains settings for the local distribution management into the [Mvn2Repo Maven repository on this site]. Modules like PmdRules or GlobalRuleset inherit from it.
+This is a basic [http://parent.code-cop-code.googlecode.com/hg/pom.xml parent POM] defining base properties like Java 5, UTF-8 and license that every module should define. It contains settings for the local distribution management into the [Mvn2Repo Maven repository on this site]. Modules like PmdRules or GlobalRuleset use it.
