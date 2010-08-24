@@ -1,5 +1,5 @@
 #summary Custom rules for PMD code analysis.
-#labels Featured,Java,PMD,StaticCodeAnalysis,Ruleset,CustomRule,Usage
+#labels Featured,Java,PMD,StaticCodeAnalysis,Ruleset,CustomRule,Usage,Maven
 #sidebar PmdRulesLinks
 
 
@@ -16,7 +16,7 @@
 
 
 ==Usage==
-Just add the jar containing the rulesets to the classpath of PMD. For the [http://maven.apache.org/plugins/maven-pmd-plugin/ Maven Pmd Plugin] this looks like
+Just add the jar containing the rulesets to the classpath of PMD. For the [http://maven.apache.org/plugins/maven-pmd-plugin/ Maven PMD Plugin] this looks like
 {{{
 <plugin>
     <groupId>org.apache.maven.plugins</groupId>
@@ -24,17 +24,17 @@ Just add the jar containing the rulesets to the classpath of PMD. For the [http:
     <version>2.5</version>
     <dependencies>
         <dependency>
-            <groupId>pmd</groupId>
-            <artifactId>pmd</artifactId>
-            <version>4.2.5</version>
-        </dependency>
-        <dependency>
             <groupId>org.codecop</groupId>
             <artifactId>pmd-rules</artifactId>
             <version>1.0</version>
+        </dependency>
+        <dependency>
+            <groupId>pmd</groupId>
+            <artifactId>pmd</artifactId>
+            <version>4.2.5</version>
         </dependency>
     </dependencies>
 </plugin>
 }}}
 
-TODO Link Repo hinzufügen
+You have to add Mvn2Repo to your Maven repositories (either in `settings.xml` or in your `pom.xml`) to get the 1.0 release. Check out the [GlobalRuleset global ruleset example] for a more detailed example of proper settings.
