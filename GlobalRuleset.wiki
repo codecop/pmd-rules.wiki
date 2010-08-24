@@ -1,5 +1,5 @@
 #summary Ruleset for all kind of code analysis tools.
-#labels Java,Maven,StaticCodeAnalysis,Ruleset,PMD,Macker,Checkstyle
+#labels Java,Maven,StaticCodeAnalysis,Ruleset,PMD,Macker,Checkstyle,Featured
 
 =Global Ruleset=
 
