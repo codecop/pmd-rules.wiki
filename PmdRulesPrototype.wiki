@@ -1,5 +1,5 @@
 #summary Very specific rules but useless on general code.
-#labels PMD,CustomRule,Ruleset
+#labels PMD,CustomRule,Ruleset,Template
 #sidebar PmdRulesLinks
 
 
