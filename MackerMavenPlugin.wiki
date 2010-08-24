@@ -29,51 +29,12 @@ Later Mark noticed license problems: Macker is only GPL (without classpath excep
 
 
 ===Usage===
- * [http://mvn2repo.code-cop-code.googlecode.com/hg/sites/macker-maven-plugin/index.html Maven Site] (up to date)
+ * See [http://mvn2repo.code-cop-code.googlecode.com/hg/sites/macker-maven-plugin/usage.html up to date Maven Site]
  * [http://mojo.codehaus.org/macker-maven-plugin/ Original Plugin site]
- * Default configuration:
-{{{
-<plugin>
-  <groupId>org.codehaus.mojo</groupId>
-  <artifactId>macker-maven-plugin</artifactId>
-  <configuration>
-    <classesDirectory>target/classes</classesDirectory>
-    <testClassesDirectory>target/test-classes</testClassesDirectory>
-    <rulesDirectory>src/main/config</rulesDirectory>
-    <includeTests>false</includeTests>
-    <outputDirectory>target</outputDirectory>
-    <outputName>macker-out.xml</outputName>
-    <maxmsg>0</maxmsg>
-    <rule>macker-rules.xml</rule>
-    <verbose>false</verbose>
-    <failOnError>true</failOnError>
-    <skip>false</skip>
-  </configuration>
-</plugin>
-}}}
- * Multiple rule files:
-{{{
-<plugin>
-  <groupId>org.codehaus.mojo</groupId>
-  <artifactId>macker-maven-plugin</artifactId>
-  <configuration>
-    [...]
-    <rules>
-      <!-- A rule sets that is in the classpath -->
-      <rule>/rules/architecture.xml</rule>
-      <!-- Custom local file system rule set -->
-      <rule>d:\rules\layers.xml</rule>
-      <!-- Custom remote rule set accessed via a URL -->
-      <rule>http://localhost/design.xml</rule>
-    </rules>
-  </configuration>
-</plugin>
-}}}
 
 TODO 
 http://jira.codehaus.org/browse/MOJO-1529
 new info from MOJO - JIRA
-new fields and changes
 1.0 SNAPSHOT (forked) deploy to repo)
 add link to Mvn 0.9 release and 1.0 SNAPSHOT of current
 link to repo Wiki page for settings.xml modifications
