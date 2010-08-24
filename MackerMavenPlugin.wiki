@@ -7,10 +7,10 @@
 
 
 ==Modifications==
-The !CodeHaus Maven Macker Plugin only supports very basic configuration. For example there is no way to skip it's execution or allow multiple ruleset files. I added more configuration options, e.g.
+The !CodeHaus Maven Macker Plugin only supports very basic configuration. For example there is no way to skip it's execution or allow multiple rule-set files. I added more configuration options, e.g.
  * skip execution (`<skip>`),
  * work on test classes as well (`<includeTests>`),
- * allow multiple ruleset files, 
+ * allow multiple rule-set files, 
  * find rules in classpath and 
  * include and exclude files.
 In fact this is everything the [http://maven.apache.org/plugins/maven-pmd-plugin/ Maven PMD Plugin] is able to do. (And that was exactly [http://svn.apache.org/viewvc/maven/plugins/trunk/maven-pmd-plugin/ the place I copied it from] ;-) Further more I added 
@@ -22,10 +22,10 @@ In fact this is everything the [http://maven.apache.org/plugins/maven-pmd-plugin
  * Also fixed all PMD and almost all Checkstyle errors shown in the site report and
  * had to change all license headers to the current Checkstyle format. 
 
-Later Mark noticed license problems: Macker is only GPL (without classpath exception) and must not be called from an ASL licensed plugin, only with a forked JVM commandline as done in the Cobertura plugin. So I
+Later Mark noticed license problems: Macker is only GPL (without classpath exception) and must not be called from an ASL licensed plugin, only with a forked JVM command-line as done in the Cobertura plugin. So I
  * refactored the plugin to allow different implementations of calling Macker and
  * added a forking implementation, which was mainly copied from the [http://mojo.codehaus.org/cobertura-maven-plugin/ Cobertura Plugin].
- * Finally I added some integration tests, which setup I borrowed from the [http://maven.apache.org/plugins/maven-eclipse-plugin/ Eclipse plugin]. See MavenPluginTesting for more details on using the Maven Plugin Testing Tools.
+ * Finally I added some integration tests, which set-up I borrowed from the [http://maven.apache.org/plugins/maven-eclipse-plugin/ Eclipse plugin]. See MavenPluginTesting for more details on using the Maven Plugin Testing Tools.
 
 
 ==Usage==
