@@ -301,7 +301,7 @@ public class MembersMustBePrivateExample {
 
 ==!SignatureDeclareThrowsException==
  It is unclear which exceptions that can be thrown from the methods. It might be difficult to document and understand the vague interfaces. Use either a class derived from `RuntimeException` or a checked exception.
-<p>This rule is defined by the following Java class: [https://code.google.com/p/code-cop-code/source/browse/src/main/java/org/codecop/pmd/rule/ExceptionSignatureDeclaration.java?repo=pmd-rules `org.codecop.pmd.rule.ExceptionSignatureDeclaration`]</p>
+<p>This rule is defined by the following Java class: `[https://code.google.com/p/code-cop-code/source/browse/src/main/java/org/codecop/pmd/rule/ExceptionSignatureDeclaration.java?repo=pmd-rules org.codecop.pmd.rule.ExceptionSignatureDeclaration]`</p>
 <p>*Example:*</p>
 {{{
 public void methodThrowingException() throws Exception { }
