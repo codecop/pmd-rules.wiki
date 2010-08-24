@@ -22,12 +22,10 @@ In fact this is everything the [http://maven.apache.org/plugins/maven-pmd-plugin
  * Also fixed all PMD and almost all Checkstyle errors shown in the site report and
  * had to change all license headers to the current Checkstyle format. 
 
-
-Refactor plugin to allow different implementations of calling Macker. 
-Add a forking implementation and delete the linked one. Mainly copied from the Cobertura plugin. 
-Add integration tests. Setup mainly copied from Eclipse plugin. 
-Update and fix documentation. 
-
+Later Mark noticed license problems: Macker is only GPL (without classpath exception) and must not be called from an ASL licensed plugin, only with a forked JVM commandline as done in the Cobertura plugin. So I
+ * refactored the plugin to allow different implementations of calling Macker and
+ * added a forking implementation, which was mainly copied from the [http://mojo.codehaus.org/cobertura-maven-plugin/ Cobertura Plugin].
+ * Finally I added some integration tests, which setup I borrowed from the [http://maven.apache.org/plugins/maven-eclipse-plugin/ Eclipse plugin]. 
 
 
 ===Usage===
