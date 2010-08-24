@@ -37,4 +37,4 @@ Just add the jar containing the rulesets to the classpath of PMD. For the [http:
 </plugin>
 }}}
 
-You have to add Mvn2Repo to your Maven repositories (either in `settings.xml` or in your `pom.xml`) to get the 1.0 release. Check out the [GlobalRuleset global ruleset example] for a more detailed example of proper settings.
+You have to add Mvn2Repo to your Maven repositories (either in `settings.xml` or in your `pom.xml`) to get the 1.0 release. Check out the [GlobalRuleset global ruleset module] for a more detailed example of proper settings.
