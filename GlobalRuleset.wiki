@@ -1,3 +1,7 @@
 #labels Java,Maven,StaticAnalysis
 https://global-ruleset.code-cop-code.googlecode.com/hg/
 Global Ruleset contains rules for all kind of code analysis tools.
+
+https://code.google.com/p/code-cop-code/source/browse?repo=global-ruleset
+
+MavenPluginTesting
