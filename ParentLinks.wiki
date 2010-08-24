@@ -1,5 +1,5 @@
 #labels sidebar
  * *`*` Maven Parent `*`*
- * *[https://code.google.com/p/code-cop-code/source/browse?repo=parent Source]*
+ * *[http://code.google.com/p/code-cop-code/source/browse?repo=parent Source]*
  * *[Parent Documentation]*
  * *[http://mvn2repo.code-cop-code.googlecode.com/hg/sites/Parent/index.html Maven Site]*
