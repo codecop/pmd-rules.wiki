@@ -1,5 +1,5 @@
 #summary Maven repository on this site.
-#labels Java,Repository,Maven,Usage
+#labels Java,Repository,Maven
 
 =Local Maven Repository=
 
