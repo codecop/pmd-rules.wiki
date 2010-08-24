@@ -6,7 +6,7 @@
 WORK IN PROGRESS...
 
  * integration tests
- * setup borrowed from [http://maven.apache.org/plugins/maven-eclipse-plugin/ Eclipse plugin].
+ * set-up borrowed from [http://maven.apache.org/plugins/maven-eclipse-plugin/ Eclipse plugin].
  * dependencies
 {{{
         <!-- Integration Testing -->
