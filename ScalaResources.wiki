@@ -8,8 +8,8 @@
 This is a (more or less) sorted list of Scala resources I found useful.
 
 ==Language== 
-  * [http://www.scala-lang.org/ Main Scala Website] 
-  * [http://scala.sygneca.com/ Scala Wiki] 
+  * [http://www.scala-lang.org/ Main Scala web site] 
+  * [http://scala.sygneca.com/ Scala wiki] 
 
  
 ==Books== 
