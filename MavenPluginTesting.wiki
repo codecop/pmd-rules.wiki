@@ -1,7 +1,7 @@
 #summary Details on using the Maven Plugin Testing Tools.
 #labels Java,Maven,MOJO,Test,Integration
 
-=Using the Maven Plugin Testing Tools=
+=Maven Plugin Testing Tools=
 
 WORK IN PROGRESS...
 
