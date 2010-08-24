@@ -1,4 +1,4 @@
-#summary List of Topics I am particularly interested in Scala.
+#summary List of Scala related topics I am particularly interested.
 #labels Scala,Study
 #sidebar ScalaLinks
 
