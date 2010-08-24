@@ -3,7 +3,7 @@
 #sidebar MackerMavenPluginLinks
 
 =Macker-Maven-Plugin=
-!CodeHaus hosts a simple [http://mojo.codehaus.org/macker-maven-plugin/ Macker MOJO]. (Read there what the Plugin is supposed to do.) It's still in the sandbox and there has not been any release. [https://code.google.com/p/code-cop-code/source/browse?repo=macker-maven-plugin Here is a clone] of this Maven Macker MOJO. It contains all the original [http://svn.codehaus.org/mojo/trunk/sandbox/macker-maven-plugin/ Subversion history] together with some changes.
+!CodeHaus hosts a simple [http://mojo.codehaus.org/macker-maven-plugin/ Macker MOJO]. (Read there what the Plugin is supposed to do.) It's still in the sandbox and there has not been any release. [http://code.google.com/p/code-cop-code/source/browse?repo=macker-maven-plugin Here is a clone] of this Maven Macker MOJO. It contains all the original [http://svn.codehaus.org/mojo/trunk/sandbox/macker-maven-plugin/ Subversion history] together with <s>some changes</s> a lot of changes.
 
 
 ==Modifications==
@@ -16,9 +16,23 @@ The !CodeHaus Maven Macker Plugin only supports very basic configuration. For ex
 In fact this is everything the [http://maven.apache.org/plugins/maven-pmd-plugin/ Maven PMD Plugin] is able to do. (And that was [http://svn.apache.org/viewvc/maven/plugins/trunk/maven-pmd-plugin/ the place I copied it from] ;-) For the current state of the patch see [http://jira.codehaus.org/browse/MOJO-1529 ticket MOJO-1529]. Further more I added 
   * some test cases 
   * and made the whole thing Java 1.4 compatible to fix dependency problems.
+TODO
+Unit tests for old and new functionality. 
+Downgrade libraries, so the plugin runs for JDK 1.4 as said by the documentation. 
+Skip the execution of the plugin for projects which are not Java (so skips POM projects). 
+Fix 'classesDirectory' is @readonly problem. 
+Add missing examples page to site (copied from the current site, but it was not in SVN). 
+Fix all license headers to current Checkstyle format. 
+Fix all PMD and almost all Checkstyle errors seen in site report. 
+Refactor plugin to allow different implementations of calling Macker. 
+Add a forking implementation and delete the linked one. Mainly copied from the Cobertura plugin. 
+Add integration tests. Setup mainly copied from Eclipse plugin. 
+Update and fix documentation. 
+
 
 
 ===Usage===
+ * [http://mvn2repo.code-cop-code.googlecode.com/hg/sites/macker-maven-plugin/index.html Maven Site]
  * [http://mojo.codehaus.org/macker-maven-plugin/ Original Plugin site]
  * Default configuration:
 {{{
@@ -60,9 +74,9 @@ In fact this is everything the [http://maven.apache.org/plugins/maven-pmd-plugin
 }}}
 
 TODO 
+http://jira.codehaus.org/browse/MOJO-1529
 new info from MOJO - JIRA
 new fields and changes
 1.0 SNAPSHOT (forked) deploy to repo)
 add link to Mvn 0.9 release and 1.0 SNAPSHOT of current
 link to repo Wiki page for settings.xml modifications
-http://mvn2repo.code-cop-code.googlecode.com/hg/sites/macker-maven-plugin/index.html
