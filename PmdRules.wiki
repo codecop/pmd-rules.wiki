@@ -38,3 +38,7 @@ Just add the jar containing the rulesets to the classpath of PMD. For the [http:
 }}}
 
 You have to add Mvn2Repo to your Maven repositories (either in `settings.xml` or in your `pom.xml`) to get the 1.0 release. Check out the [GlobalRuleset global ruleset module] for a more detailed example of proper settings.
+
+
+==Rule Set Documentation==
+Being lazy, of course I did not write the [PmdRulesCodecop rule documentation] myself. I had it generated using a little Ruby script that [http://code.google.com/p/code-cop-code/source/browse/rule_summary_google_code.rb?repo=pmd-rules converts PMD's ruleset.xml format into wiki syntax].
