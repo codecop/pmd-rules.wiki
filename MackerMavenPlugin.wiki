@@ -29,7 +29,7 @@ Later Mark noticed license problems: Macker is only GPL (without classpath excep
 
 
 ===Usage===
- * [http://mvn2repo.code-cop-code.googlecode.com/hg/sites/macker-maven-plugin/index.html Maven Site]
+ * [http://mvn2repo.code-cop-code.googlecode.com/hg/sites/macker-maven-plugin/index.html Maven Site] (up to date)
  * [http://mojo.codehaus.org/macker-maven-plugin/ Original Plugin site]
  * Default configuration:
 {{{
