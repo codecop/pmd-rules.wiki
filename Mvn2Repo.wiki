@@ -1,6 +1,5 @@
-#summary Maven 2 Repository for Code Cop releases.
+#summary Maven repository on this site.
 #labels Java,Repository,Maven,Usage
-
 
 =Local Maven Repository=
 
