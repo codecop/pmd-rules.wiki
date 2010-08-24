@@ -1,7 +1,7 @@
 #summary Maven repository on this site.
 #labels Repository,Maven
 
-=Local Maven Repository=
+=Maven 2 Repository=
 
 The Maven repository hosted on this site contains releases of my code, e.g. [PmdRules some custom PMD rules]. It's a standard Maven 2 repo. To access it you have to add it to your Maven `<repositories>`. This can be done in `settings.xml`. Read the [http://maven.apache.org/settings.html Maven Settings Reference] for more details. You may also add it directly to your `pom.xml`, like in [http://parent.code-cop-code.googlecode.com/hg/pom.xml Parent]. 
 
