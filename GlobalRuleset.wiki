@@ -3,7 +3,7 @@
 
 =Global Ruleset=
 
-This Maven module is a [http://code.google.com/p/code-cop-code/source/browse?repo=global-ruleset template for defining global rulesets]. Usually the rules used by a static code analysis tools (read Maven plugins), e.g. the PMD Plugin or the MackerMavenPlugin, have to be defined somewhere. IMHO the best way is to put them in a separate module (together with your own custom rules). This module contains it's POM and various rulesets in `src/main/resources/rulesets/<tool name>`. There are several rule files available, e.g. `BlochEffectiveJava.xml` for Checkstyle, but you will have to define your own depending on your needs.
+This Maven module is a [http://code.google.com/p/code-cop-code/source/browse?repo=global-ruleset template for defining global rule-sets]. Usually the rules used by a static code analysis tools (read Maven plugins), e.g. the PMD Plugin or the MackerMavenPlugin, have to be defined somewhere. IMHO the best way is to put them in a separate module (together with your own custom rules). This module contains it's POM and various rule-sets in `src/main/resources/rulesets/<tool name>`. There are several rule files available, e.g. `BlochEffectiveJava.xml` for Checkstyle, but you will have to define your own depending on your needs.
 
 Then the module has to be added to the analysis plugin's classpath:
 {{{
@@ -35,4 +35,4 @@ Then the module has to be added to the analysis plugin's classpath:
     </dependencies>
 </plugin>
 }}}
-A complete example for PMD, Macker and Checkstyle is given in the [http://code.google.com/p/code-cop-code/source/browse/src/test/resources/it/test-modul/pom.xml?repo=global-ruleset test module POM], which uses MavenPluginTesting to check the rulesets.
+A complete example for PMD, Macker and Checkstyle is given in the [http://code.google.com/p/code-cop-code/source/browse/src/test/resources/it/test-modul/pom.xml?repo=global-ruleset test module POM], which uses MavenPluginTesting to check the rule-sets.
