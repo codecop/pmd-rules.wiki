@@ -1,5 +1,5 @@
 #summary Custom rules for PMD code analysis.
-#labels Featured,Java,PMD,StaticCodeAnalysis,Ruleset,CustomRule,Usage,Maven
+#labels Featured,Java,PMD,StaticCodeAnalysis,Ruleset,CustomRule,Maven
 #sidebar PmdRulesLinks
 
 
