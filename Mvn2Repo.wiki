@@ -28,7 +28,7 @@ For releases, just add
 
 
 ==Maven Plugins==
-To use the MOJOs, define a `pluginRepository`:
+To use the MOJOs like MackerMavenPlugin, define a `pluginRepository`:
 {{{
 <pluginRepositories>
     <pluginRepository>
@@ -46,7 +46,9 @@ To use the MOJOs, define a `pluginRepository`:
 </pluginRepositories>
 }}}
 
+
 ==Snapshots==
+Snapshots are deployed rarely into the repository...
 {{{
 <repositories>
     <repository>
