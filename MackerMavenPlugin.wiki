@@ -8,22 +8,21 @@
 
 ==Modifications==
 The !CodeHaus Maven Macker Plugin only supports very basic configuration. For example there is no way to skip it's execution or allow multiple ruleset files. I added more configuration options, e.g.
- * skip execution,
- * work on test classes as well,
+ * skip execution (`<skip>`),
+ * work on test classes as well (`<includeTests>`),
  * allow multiple ruleset files, 
- * find rules in classpath, 
+ * find rules in classpath and 
  * include and exclude files.
-In fact this is everything the [http://maven.apache.org/plugins/maven-pmd-plugin/ Maven PMD Plugin] is able to do. (And that was [http://svn.apache.org/viewvc/maven/plugins/trunk/maven-pmd-plugin/ the place I copied it from] ;-) For the current state of the patch see [http://jira.codehaus.org/browse/MOJO-1529 ticket MOJO-1529]. Further more I added 
-  * some test cases 
-  * and made the whole thing Java 1.4 compatible to fix dependency problems.
-TODO
-Unit tests for old and new functionality. 
-Downgrade libraries, so the plugin runs for JDK 1.4 as said by the documentation. 
-Skip the execution of the plugin for projects which are not Java (so skips POM projects). 
-Fix 'classesDirectory' is @readonly problem. 
-Add missing examples page to site (copied from the current site, but it was not in SVN). 
-Fix all license headers to current Checkstyle format. 
-Fix all PMD and almost all Checkstyle errors seen in site report. 
+In fact this is everything the [http://maven.apache.org/plugins/maven-pmd-plugin/ Maven PMD Plugin] is able to do. (And that was exactly[http://svn.apache.org/viewvc/maven/plugins/trunk/maven-pmd-plugin/ the place I copied it from] ;-) Further more I added 
+ * some unit test cases for old and new functionality
+ * and made the whole thing Java 1.4 compatible to fix dependency problems.
+ * It now skips the execution of the plugin for projects which are not Java (so it skips POM projects). 
+ * I fixed the `classesDirectory` is `@readonly` problem and
+ * added the missing examples page to the Maven site. (I copied it from the current site, but it was not in SVN.)
+ * Also fixed all PMD and almost all Checkstyle errors seen in site report and
+ * had to change all license headers to the current Checkstyle format. 
+
+
 Refactor plugin to allow different implementations of calling Macker. 
 Add a forking implementation and delete the linked one. Mainly copied from the Cobertura plugin. 
 Add integration tests. Setup mainly copied from Eclipse plugin. 
@@ -80,3 +79,6 @@ new fields and changes
 1.0 SNAPSHOT (forked) deploy to repo)
 add link to Mvn 0.9 release and 1.0 SNAPSHOT of current
 link to repo Wiki page for settings.xml modifications
+
+For the current state of the patch see [http://jira.codehaus.org/browse/MOJO-1529 ticket MOJO-1529]. 
+http://jira.codehaus.org/browse/MOJO-1529
