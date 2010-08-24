@@ -2,6 +2,7 @@
  * *`*` Macker-Maven-Plugin `*`*
  * *[http://code.google.com/p/code-cop-code/source/browse?repo=macker-maven-plugin Source]*
  * *[MackerMavenPlugin Documentation]*
+ * *[http://mvn2repo.code-cop-code.googlecode.com/hg/sites/macker-maven-plugin/index.html Maven Site]*
  * [Macker] Tool
    * [http://www.innig.net/macker/ Macker Homepage]
    * [http://blog.code-cop.org/2007/09/macker-check.html Use It!]
