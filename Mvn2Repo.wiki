@@ -4,7 +4,7 @@
 
 =Code-Cop's Code Maven Repository=
 
-The Maven repository hosted on this site contains releases of my code, e.g. [PmdRules some custom PMD rules]. It's a standard Maven 2 repo. To access it you have to add it to your Maven `<repositories>` (either in `settings.xml` or in your `pom.xml`). Read the [http://maven.apache.org/settings.html Maven Settings Reference] for more details. It's base URL is `http://mvn2repo.code-cop-code.googlecode.com/hg/`.
+The Maven repository hosted on this site contains releases of my code, e.g. [PmdRules some custom PMD rules]. It's a standard Maven 2 repo. To access it you have to add it to your Maven `<repositories>` (either in `settings.xml` or in your `pom.xml`). Read the [http://maven.apache.org/settings.html Maven Settings Reference] for more details. The repo's base URL is `http://mvn2repo.code-cop-code.googlecode.com/hg/`.
 
 
 ==Maven Releases==
