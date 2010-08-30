@@ -85,3 +85,9 @@ WORK IN PROGRESS...
 ===Links===
 
  * [http://maven.apache.org/plugin-testing/maven-plugin-testing-tools/ Maven Plugin Testing Tools 2.0]
+
+
+ * Spellcheck
+ * Links in sidebar
+ * Code search for Tools linken
+ * Komplexität von globalRuleset aufwärts bis Eclipse...
