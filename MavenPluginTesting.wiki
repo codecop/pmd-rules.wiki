@@ -89,7 +89,7 @@ The usual folder structure for plugin integration tests is
                  |       \-- classes and data for this test
                  \-- test-case2
 }}}
-and `MojoIT` contains `testCase1()` and `testCase2()` test methods. Folder `test-case1` contains a full Maven module that uses the MOJO under test in some way.
+and `MojoIT` contains `testCase1()` and `testCase2()` test methods. Folder `test-case1` contains a full Maven module that uses the MOJO under test in some way. The [http://maven.apache.org/plugin-testing/maven-plugin-testing-tools/ Plugin Testing Tools site] provides more detail about the process
 
 
 WORK IN PROGRESS...
