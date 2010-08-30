@@ -1,5 +1,7 @@
 #summary Details on using the Maven Plugin Testing Tools.
 #labels Java,Maven,MOJO,Test,Integration,Featured
+#sidebar MavenPluginTestingLinks
+
 
 =Maven Plugin Testing Tools=
 
@@ -36,13 +38,6 @@ and have to be configured in the POM fragment as described in the [http://maven.
 WORK IN PROGRESS...
 
 
-===Links===
-
- * [http://docs.codehaus.org/display/MAVEN/Maven+Plugin+Harness Maven Plugin Harness documentation]
- * [http://maven.apache.org/shared/maven-plugin-testing-harness/ Maven Testing Harness 1.0 Site]
- * [http://maven.apache.org/plugin-testing/maven-plugin-testing-harness/ Maven Testing Harness 2.0]. Note that version 1.2 of the `maven-plugin-testing-harness` is Maven 2.0 compatible, while the current release 2.0 is not.
- * [http://svn.apache.org/repos/asf/maven/plugin-testing/trunk/maven-plugin-testing-harness/ SVN trunk/maven-plugin-testing-harness]
- * MackerMavenPlugin for a working example.
 
 
 
@@ -84,7 +79,6 @@ WORK IN PROGRESS...
 
 ===Links===
 
- * [http://maven.apache.org/plugin-testing/maven-plugin-testing-tools/ Maven Plugin Testing Tools 2.0]
 
 
  * Spellcheck
