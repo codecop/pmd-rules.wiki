@@ -19,22 +19,23 @@ To test a MOJO create a JUnit test case and extend `org.apache.maven.plugin.test
    <scope>test</scope>
 </dependency>
 }}}
-(Note that version 1.2 of the `maven-plugin-testing-harness` is Maven 2.0 compatible, while the current release 2.0 is not.) In the test case the MOJO is initialized with a POM fragment and executed. The basic usage is documented well in the [http://docs.codehaus.org/display/MAVEN/Maven+Plugin+Harness Maven Plugin Harness documentation]. The usual folder structure is 
+(Note that version 1.2 of the `maven-plugin-testing-harness` is Maven 2.0 compatible, while the current release 2.0 is not.) In the test case the MOJO is initialized with a POM fragment and executed. The basic usage is documented well in the [http://docs.codehaus.org/display/MAVEN/Maven+Plugin+Harness Maven Plugin Harness documentation]. The usual folder structure for plugin unit tests is 
 {{{
  .
  |-- pom.xml
- `-- src
+ \-- src
      |-- main
      |   |-- java
-     '-- test
+     \-- test
          |-- java
-         |   `-- MojoTest.java
-         '-- resources
-             |-- test-configuration1
-             |   `-- resources for that test
-             |-- test-configuration1-plugin-config.xml
-             |-- test-configuration2
-             '-- test-configuration2-plugin-config.xml
+         |   \-- MojoTest.java
+         \-- resources
+             |-- unit
+                 |-- test-configuration1
+                 |   \-- resources for this test if any
+                 |-- test-configuration1-plugin-config.xml
+                 |-- test-configuration2
+                 \-- test-configuration2-plugin-config.xml
 }}}
 and `MojoTest` contains `testConfiguration1()` and `testConfiguration2()` test methods. There are several Maven projects using this approach, just do a code search. 
 
@@ -73,11 +74,29 @@ Integration testing is done with the `maven-plugin-testing-tools`:
 </dependency>
 }}}
 
+The usual folder structure for plugin integration tests is 
+{{{
+ .
+ |-- pom.xml
+ \-- src
+     |-- main
+     |   |-- java
+     \-- test
+         |-- java
+         |   \-- MojoIT.java
+         \-- resources
+             |-- it
+                 |-- test-case1
+                 |   |-- pom.xml
+                 |   \-- main
+                 |       \-- test classes and data for that test
+                 \-- test-case2
+}}}
+and `MojoIT` contains `testCase1()` and `testCase2()` test methods. 
+
+
 WORK IN PROGRESS...
 
- * integration tests
-
- * dependencies
  * set-up borrowed from [http://maven.apache.org/plugins/maven-eclipse-plugin/ Eclipse plugin]. + SVN Link
  * Ounce Plugin + SVN Link
  * MavenMackerPlugin for working examples + SVN Link
