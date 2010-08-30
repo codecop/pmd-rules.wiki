@@ -8,5 +8,5 @@
   * [http://www.google.com/codesearch?q=AbstractMojoTestCase+lang%3Ajava usage of AbstractMojoTestCase] 
  * *Integration Testing*
   * [http://maven.apache.org/plugin-testing/maven-plugin-testing-tools/ Maven Testing Tools 2.0]
-  * [http://www.google.com/codesearch?q=TODO occurances] 
+  * [http://www.google.com/codesearch?q=PluginTestTool+lang%3Ajava occurances] 
  * MackerMavenPlugin working example
