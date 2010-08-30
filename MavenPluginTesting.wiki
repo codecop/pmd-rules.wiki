@@ -6,9 +6,9 @@
 Obviously your MOJOs need to be tested as throughfully as all your other classes. [http://java.dzone.com/articles/unit-test-excuses No excuses]!
 
 
-==org.apache.maven.plugin.testing.!AbstractMojoTestCase==
+==maven-plugin-testing-harness==
 
-To test a MOJO create a JUnit test case and extend `AbstractMojoTestCase`. `AbstractMojoTestCase` comes with the `maven-plugin-testing-harness`:
+To test a MOJO create a JUnit test case and extend `org.apache.maven.plugin.testing.AbstractMojoTestCase`. `AbstractMojoTestCase` comes with the `maven-plugin-testing-harness`:
 {{{
 <dependency>
    <groupId>org.apache.maven.plugin-testing</groupId>
@@ -17,69 +17,72 @@ To test a MOJO create a JUnit test case and extend `AbstractMojoTestCase`. `Abst
    <scope>test</scope>
 </dependency>
 }}}
-In the test case the MOJO is initialized with POM fragments and executed. The basic usage is decumented well in the [http://docs.codehaus.org/display/MAVEN/Maven+Plugin+Harness Maven Plugin Harness documentation]. There are several Maven projects using this approach, just do a [http://www.google.com/codesearch?q=AbstractMojoTestCase code search]. See [http://code.google.com/p/code-cop-code/source/browse/src/test/java/org/codehaus/mojo/macker/MackerMojoTest.java?repo=macker-maven-plugin MackerMojoTest.java] in MackerMavenPlugin for an extensive example.
+In the test case the MOJO is initialized with POM fragments and executed. The basic usage is documented well in the [http://docs.codehaus.org/display/MAVEN/Maven+Plugin+Harness Maven Plugin Harness documentation]. There are several Maven projects using this approach, just do a [http://www.google.com/codesearch?q=AbstractMojoTestCase code search]. 
 
 
 ===Stubs===
 
-If your MOJO needs more complex parameters, like `MavenProject` or `ArtifactRepository`, these have to be provided as stubs. Stubs are mock implementations of the real Maven objects, e.g.
+If your MOJO needs more complex parameters, like `MavenProject` or `ArtifactRepository`, these have to be provided as stubs. Stubs are mock implementations of real Maven objects, e.g.
 {{{
 public class org.apache.maven.plugin.testing.stubs.ArtifactStub
     implements org.apache.maven.artifact.Artifact
 }}}
-and have to be confugured in the POM fragment as described in the [http://maven.apache.org/plugin-testing/maven-plugin-testing-harness/examples/complex-mojo-parameters.html Maven Plugin Testing Harness Cookbook]. `MackerMojoTest` also uses several [http://code.google.com/p/code-cop-code/source/browse?repo=macker-maven-plugin#hg/src/test/java/org/codehaus/mojo/macker/stubs stubs] to simulate an `Artifact` with a Java language aware `ArtifactHandler`, a fake `ArtifactResolver` and some other Maven objects.
+and have to be configured in the POM fragment as described in the [http://maven.apache.org/plugin-testing/maven-plugin-testing-harness/examples/complex-mojo-parameters.html Maven Plugin Testing Harness Cookbook]. See [http://code.google.com/p/code-cop-code/source/browse/src/test/java/org/codehaus/mojo/macker/MackerMojoTest.java?repo=macker-maven-plugin MackerMojoTest.java] in the MackerMavenPlugin for an extensive (working) example with several [http://code.google.com/p/code-cop-code/source/browse?repo=macker-maven-plugin#hg/src/test/java/org/codehaus/mojo/macker/stubs stubs] to simulate an `ArtifactHandler`, an `ArtifactResolver` and some other Maven objects.
+
 
 ===Limits===
 
 
 WORK IN PROGRESS...
 
+
 ===Links===
 
+ * [http://docs.codehaus.org/display/MAVEN/Maven+Plugin+Harness Maven Plugin Harness documentation]
  * [http://maven.apache.org/shared/maven-plugin-testing-harness/ Maven Testing Harness 1.0 Site]
- * [http://maven.apache.org/plugin-testing/maven-plugin-testing-harness/ Maven Testing Harness 2.0 Site]
+ * [http://maven.apache.org/plugin-testing/maven-plugin-testing-harness/ Maven Testing Harness 2.0]
   * Note that version 1.2 of the `maven-plugin-testing-harness` is Maven 2.0 compatible, while the current release 2.0 is not.
  * [http://svn.apache.org/repos/asf/maven/plugin-testing/trunk/maven-plugin-testing-harness/ SVN trunk/maven-plugin-testing-harness]
+ * MavenMackerPlugin for a working example.
 
 
 
+==maven-plugin-testing-tools==
 
+WORK IN PROGRESS...
 
  * integration tests
- * set-up borrowed from [http://maven.apache.org/plugins/maven-eclipse-plugin/ Eclipse plugin].
+
  * dependencies
 {{{
-        <!-- Integration Testing -->
-        <!-- 
-        <dependency>
-            <groupId>org.apache.maven.plugin-testing</groupId>
-            <artifactId>maven-test-tools</artifactId>
-            <version>1.2</version>
-            <scope>test</scope>
-        </dependency>
-        -->
-        <dependency>
-            <groupId>org.apache.maven.plugin-testing</groupId>
-            <artifactId>maven-plugin-testing-harness</artifactId>
-            <version>1.2</version>
-            <scope>test</scope>
-        </dependency>
-        <dependency>
-            <groupId>org.apache.maven.plugin-testing</groupId>
-            <artifactId>maven-plugin-testing-tools</artifactId>
-            <version>1.2</version>
-            <scope>test</scope>
-        </dependency>
-        <dependency>
-            <groupId>org.codehaus.plexus</groupId>
-            <artifactId>plexus-utils</artifactId>
-            <version>1.5.6</version>
-            <scope>test</scope>
-        </dependency>
+<!-- Integration Testing -->
+<dependency>
+    <groupId>org.apache.maven.plugin-testing</groupId>
+    <artifactId>maven-plugin-testing-harness</artifactId>
+    <version>1.2</version>
+    <scope>test</scope>
+</dependency>
+<dependency>
+    <groupId>org.apache.maven.plugin-testing</groupId>
+    <artifactId>maven-plugin-testing-tools</artifactId>
+    <version>1.2</version>
+    <scope>test</scope>
+</dependency>
+<dependency>
+    <groupId>org.codehaus.plexus</groupId>
+    <artifactId>plexus-utils</artifactId>
+    <version>1.5.6</version>
+    <scope>test</scope>
+</dependency>
 }}}
+ * set-up borrowed from [http://maven.apache.org/plugins/maven-eclipse-plugin/ Eclipse plugin]. + SVN Link
+ * Ounce Plugin + SVN Link
+ * MavenMackerPlugin for working examples + SVN Link
+ * GlobalRuleset + SVN Link
+
  * Usage see GlobalRuleset, MackerMavenPlugin
+ * GlobalRuleset and MavenMackerPlugin for working examples.
 
-==Further Links==
+===Links===
 
-
-http://maven.apache.org/plugin-testing/index.html
+ * [http://maven.apache.org/plugin-testing/maven-plugin-testing-tools/ Maven Plugin Testing Tools 2.0]
