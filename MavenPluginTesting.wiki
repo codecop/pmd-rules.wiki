@@ -3,13 +3,10 @@
 
 =Maven Plugin Testing Tools=
 
-
-==Motivation==
-
 Obviously your MOJOs need to be tested as throughfully as all your other classes. [http://java.dzone.com/articles/unit-test-excuses No excuses]!
 
 
-==org.apache.maven.plugin.testing.AbstractMojoTestCase==
+==!org.apache.maven.plugin.testing.AbstractMojoTestCase==
 
 To test a MOJO create a JUnit test case and extend `AbstractMojoTestCase`. `AbstractMojoTestCase` comes with the `maven-plugin-testing-harness`:
 {{{
@@ -20,7 +17,7 @@ To test a MOJO create a JUnit test case and extend `AbstractMojoTestCase`. `Abst
    <scope>test</scope>
 </dependency>
 }}}
-In the test case the MOJO is initialized with POM fragments and executed. Read more about the [http://docs.codehaus.org/display/MAVEN/Maven+Plugin+Harness Maven Plugin Harness...]
+In the test case the MOJO is initialized with POM fragments and executed. The basic usage is decumented well in the [http://docs.codehaus.org/display/MAVEN/Maven+Plugin+Harness Maven Plugin Harness documentation].
 
 WORK IN PROGRESS...
 
