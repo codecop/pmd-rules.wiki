@@ -1,9 +1,18 @@
 #summary Details on using the Maven Plugin Testing Tools.
-#labels Java,Maven,MOJO,Test,Integration
+#labels Java,Maven,MOJO,Test,Integration,Featured
 
 =Maven Plugin Testing Tools=
 
 WORK IN PROGRESS...
+
+==Motivation==
+
+==Usage==
+
+==Example==
+
+==Problems/Limits==
+
 
  * integration tests
  * set-up borrowed from [http://maven.apache.org/plugins/maven-eclipse-plugin/ Eclipse plugin].
