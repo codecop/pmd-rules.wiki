@@ -4,9 +4,10 @@
   * [http://docs.codehaus.org/display/MAVEN/Maven+Plugin+Harness Plugin Harness]
   * [http://maven.apache.org/shared/maven-plugin-testing-harness/ Testing Harness 1.0] (Site)
   * [http://maven.apache.org/plugin-testing/maven-plugin-testing-harness/ Testing Harness 2.0] 
-  * [http://svn.apache.org/repos/asf/maven/plugin-testing/trunk/maven-plugin-testing-harness/ SVN trunk/maven-plugin-testing-harness]
-  * [http://www.google.com/codesearch?q=AbstractMojoTestCase+lang%3Ajava Usages of AbstractMojoTestCase] (code search)
+  * [http://svn.apache.org/repos/asf/maven/plugin-testing/trunk/maven-plugin-testing-harness/ SVN plugin-testing-harness]
+  * [http://www.google.com/codesearch?q=AbstractMojoTestCase+lang%3Ajava Usages of AbstractMojoTestCase]
  * *Integration Testing*
   * [http://maven.apache.org/plugin-testing/maven-plugin-testing-tools/ Testing Tools 2.0]
-  * [http://www.google.com/codesearch?q=PluginTestTool+lang%3Ajava Usages of PluginTestTool] (code search)
+  * [http://svn.apache.org/repos/asf/maven/plugin-testing/trunk/maven-plugin-testing-tools/ SVN plugin-testing-tools]
+  * [http://www.google.com/codesearch?q=PluginTestTool+lang%3Ajava Usages of PluginTestTool] 
  * MackerMavenPlugin full example
