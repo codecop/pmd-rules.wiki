@@ -1,12 +1,12 @@
 #labels sidebar
  * *`*` Maven Plugin Testing `*`*
  * *Unit Testing*
-  * [http://docs.codehaus.org/display/MAVEN/Maven+Plugin+Harness Maven Plugin Harness]
-  * [http://maven.apache.org/shared/maven-plugin-testing-harness/ Maven Testing Harness 1.0]
-  * [http://maven.apache.org/plugin-testing/maven-plugin-testing-harness/ Maven Testing Harness 2.0] 
+  * [http://docs.codehaus.org/display/MAVEN/Maven+Plugin+Harness Plugin Harness]
+  * [http://maven.apache.org/shared/maven-plugin-testing-harness/ Testing Harness 1.0] (Site)
+  * [http://maven.apache.org/plugin-testing/maven-plugin-testing-harness/ Testing Harness 2.0] 
   * [http://svn.apache.org/repos/asf/maven/plugin-testing/trunk/maven-plugin-testing-harness/ SVN trunk/maven-plugin-testing-harness]
-  * [http://www.google.com/codesearch?q=AbstractMojoTestCase+lang%3Ajava usages of AbstractMojoTestCase] 
+  * [http://www.google.com/codesearch?q=AbstractMojoTestCase+lang%3Ajava Usages of AbstractMojoTestCase] (code search)
  * *Integration Testing*
-  * [http://maven.apache.org/plugin-testing/maven-plugin-testing-tools/ Maven Testing Tools 2.0]
-  * [http://www.google.com/codesearch?q=PluginTestTool+lang%3Ajava usages of PluginTestTool] 
+  * [http://maven.apache.org/plugin-testing/maven-plugin-testing-tools/ Testing Tools 2.0]
+  * [http://www.google.com/codesearch?q=PluginTestTool+lang%3Ajava Usages of PluginTestTool] (code search)
  * MackerMavenPlugin full example
