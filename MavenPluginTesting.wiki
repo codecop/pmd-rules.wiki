@@ -25,16 +25,14 @@ To test a MOJO create a JUnit test case and extend `org.apache.maven.plugin.test
  |-- pom.xml
  \-- src
      |-- main
-     |   |-- java
      \-- test
          |-- java
          |   \-- MojoTest.java
          \-- resources
-             |-- unit
+             \-- unit
                  |-- test-configuration1
                  |   \-- resources for this test if any
                  |-- test-configuration1-plugin-config.xml
-                 |-- test-configuration2
                  \-- test-configuration2-plugin-config.xml
 }}}
 and `MojoTest` contains `testConfiguration1()` and `testConfiguration2()` test methods. There are several Maven projects using this approach, just do a code search. 
@@ -80,19 +78,18 @@ The usual folder structure for plugin integration tests is
  |-- pom.xml
  \-- src
      |-- main
-     |   |-- java
      \-- test
          |-- java
          |   \-- MojoIT.java
          \-- resources
-             |-- it
+             \-- it
                  |-- test-case1
                  |   |-- pom.xml
                  |   \-- main
-                 |       \-- test classes and data for that test
+                 |       \-- classes and data for this test
                  \-- test-case2
 }}}
-and `MojoIT` contains `testCase1()` and `testCase2()` test methods. 
+and `MojoIT` contains `testCase1()` and `testCase2()` test methods. Folder `test-case1` contains a full Maven module that uses the MOJO under test in some way.
 
 
 WORK IN PROGRESS...
