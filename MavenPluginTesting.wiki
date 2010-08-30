@@ -17,7 +17,7 @@ To test a MOJO create a JUnit test case and extend `AbstractMojoTestCase`. `Abst
    <scope>test</scope>
 </dependency>
 }}}
-In the test case the MOJO is initialized with POM fragments and executed. The basic usage is decumented well in the [http://docs.codehaus.org/display/MAVEN/Maven+Plugin+Harness Maven Plugin Harness documentation]. There are several Maven projects using this approach, just do a code search. See [http://code.google.com/p/code-cop-code/source/browse/src/test/java/org/codehaus/mojo/macker/MackerMojoTest.java?repo=macker-maven-plugin MackerMojoTest.java] in MackerMavenPlugin for an extensive example.
+In the test case the MOJO is initialized with POM fragments and executed. The basic usage is decumented well in the [http://docs.codehaus.org/display/MAVEN/Maven+Plugin+Harness Maven Plugin Harness documentation]. There are several Maven projects using this approach, just do a [http://www.google.com/codesearch?q=AbstractMojoTestCase code search]. See [http://code.google.com/p/code-cop-code/source/browse/src/test/java/org/codehaus/mojo/macker/MackerMojoTest.java?repo=macker-maven-plugin MackerMojoTest.java] in MackerMavenPlugin for an extensive example.
 
 
 ===Stubs===
