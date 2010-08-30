@@ -19,7 +19,7 @@ To test a MOJO create a JUnit test case and extend `org.apache.maven.plugin.test
    <scope>test</scope>
 </dependency>
 }}}
-In the test case the MOJO is initialized with a POM fragment and executed. The basic usage is documented well in the [http://docs.codehaus.org/display/MAVEN/Maven+Plugin+Harness Maven Plugin Harness documentation]. There are several Maven projects using this approach, just do a code search. 
+(Note that version 1.2 of the `maven-plugin-testing-harness` is Maven 2.0 compatible, while the current release 2.0 is not.) In the test case the MOJO is initialized with a POM fragment and executed. The basic usage is documented well in the [http://docs.codehaus.org/display/MAVEN/Maven+Plugin+Harness Maven Plugin Harness documentation]. There are several Maven projects using this approach, just do a code search. 
 
 
 ===Stubs===
@@ -29,24 +29,13 @@ If your MOJO needs more complex parameters, e.g. a `MavenProject` or an `Artifac
 public class org.apache.maven.plugin.testing.stubs.ArtifactStub
     implements org.apache.maven.artifact.Artifact
 }}}
-and have to be configured in the POM fragment as described in the [http://maven.apache.org/plugin-testing/maven-plugin-testing-harness/examples/complex-mojo-parameters.html Maven Plugin Testing Harness Cookbook]. See also[http://code.google.com/p/code-cop-code/source/browse/src/test/java/org/codehaus/mojo/macker/MackerMojoTest.java?repo=macker-maven-plugin MackerMojoTest.java] in the MackerMavenPlugin for an extensive example with several [http://code.google.com/p/code-cop-code/source/browse?repo=macker-maven-plugin#hg/src/test/java/org/codehaus/mojo/macker/stubs stubs] to simulate an `ArtifactHandler`, an `ArtifactResolver` and some other Maven objects.
-
-
-===Problems===
- * Creating stubs gets cumbersome when you need a bit more of Maven internals. Every object and every method has to be stubbed.
- * Note that version 1.2 of the `maven-plugin-testing-harness` is Maven 2.0 compatible, while the current release 2.0 is not. 
-
+and have to be configured in the POM fragment as described in the [http://maven.apache.org/plugin-testing/maven-plugin-testing-harness/examples/complex-mojo-parameters.html Maven Plugin Testing Harness Cookbook]. See also[http://code.google.com/p/code-cop-code/source/browse/src/test/java/org/codehaus/mojo/macker/MackerMojoTest.java?repo=macker-maven-plugin MackerMojoTest.java] in the MackerMavenPlugin for an extensive example with several [http://code.google.com/p/code-cop-code/source/browse?repo=macker-maven-plugin#hg/src/test/java/org/codehaus/mojo/macker/stubs stubs] to simulate an `ArtifactHandler`, an `ArtifactResolver` and some other Maven objects. Creating stubs gets cumbersome when you need more of Maven's internals. Every object and every method has to be stubbed.
 
 
 ==Integration Testing==
 
-WORK IN PROGRESS...
-
- * integration tests
-
- * dependencies
+Integration testing is done with the `maven-plugin-testing-tools`:
 {{{
-<!-- Integration Testing -->
 <dependency>
     <groupId>org.apache.maven.plugin-testing</groupId>
     <artifactId>maven-plugin-testing-harness</artifactId>
@@ -66,6 +55,12 @@ WORK IN PROGRESS...
     <scope>test</scope>
 </dependency>
 }}}
+
+WORK IN PROGRESS...
+
+ * integration tests
+
+ * dependencies
  * set-up borrowed from [http://maven.apache.org/plugins/maven-eclipse-plugin/ Eclipse plugin]. + SVN Link
  * Ounce Plugin + SVN Link
  * MavenMackerPlugin for working examples + SVN Link
