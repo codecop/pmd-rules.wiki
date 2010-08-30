@@ -10,4 +10,9 @@
   * [http://maven.apache.org/plugin-testing/maven-plugin-testing-tools/ Testing Tools 2.0]
   * [http://svn.apache.org/repos/asf/maven/plugin-testing/trunk/maven-plugin-testing-tools/ SVN plugin-testing-tools]
   * [http://www.google.com/codesearch?q=PluginTestTool+lang%3Ajava Usages of PluginTestTool] 
+  * Templates ;-)
+   * [http:/// Global Rules]
+   * [http:/// Macker Plugin]
+   * [http:/// Ounce Plugin]
+   * [http:/// Eclipse Plugin]
  * MackerMavenPlugin full example
