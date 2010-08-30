@@ -11,8 +11,8 @@
   * [http://svn.apache.org/repos/asf/maven/plugin-testing/trunk/maven-plugin-testing-tools/ SVN plugin-testing-tools]
   * [http://www.google.com/codesearch?q=PluginTestTool+lang%3Ajava Usages of PluginTestTool] 
   * Templates ;-)
-   * [http:/// Global Rules]
-   * [http:/// Macker Plugin]
-   * [http:/// Ounce Plugin]
-   * [http:/// Eclipse Plugin]
+   * [http://code.google.com/p/code-cop-code/source/browse?repo=global-ruleset#hg/src/test/java/org/codecop/rules/it Code Cop Global Rules]
+   * [http://code.google.com/p/code-cop-code/source/browse?repo=macker-maven-plugin#hg/src/test/java/org/codehaus/mojo/macker/it Macker Plugin]
+   * [http://svn.codehaus.org/mojo/tags/ounce-maven-plugin-1.2/src/test/java/org/codehaus/mojo/ounce/its/ Ounce Plugin]
+   * [http://svn.apache.org/repos/asf/maven/plugins/tags/maven-eclipse-plugin-2.8/src/test/java/org/apache/maven/plugin/eclipse/it/ Eclipse Plugin]
  * MackerMavenPlugin full example
