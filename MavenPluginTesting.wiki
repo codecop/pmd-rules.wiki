@@ -17,10 +17,17 @@ To test a MOJO create a JUnit test case and extend `AbstractMojoTestCase`. `Abst
    <scope>test</scope>
 </dependency>
 }}}
-In the test case the MOJO is initialized with POM fragments and executed. The basic usage is decumented well in the [http://docs.codehaus.org/display/MAVEN/Maven+Plugin+Harness Maven Plugin Harness documentation].
+In the test case the MOJO is initialized with POM fragments and executed. The basic usage is decumented well in the [http://docs.codehaus.org/display/MAVEN/Maven+Plugin+Harness Maven Plugin Harness documentation]. There are several Maven projects using these approach, just do a code search.
 
 
 ===Stubs===
+
+If your MOJO needs more complex parameters, like `MavenProject` or `ArtifactRepository`, these have to be provided as stubs. Stubs are mock implementations of the real Maven objects, e.g.
+{{{
+public class org.apache.maven.plugin.testing.stubs.ArtifactStub
+    implements org.apache.maven.artifact.Artifact
+}}}
+and have to be confugured in the POM fragment as described in the [http://maven.apache.org/plugin-testing/maven-plugin-testing-harness/examples/complex-mojo-parameters.html Maven Plugin Testing Harness Cookbook].
 
 
 
@@ -28,6 +35,12 @@ See [http://code.google.com/p/code-cop-code/source/browse/src/test/java/org/code
 
 
 WORK IN PROGRESS...
+
+http://maven.apache.org/plugin-testing/maven-plugin-testing-harness/index.html
+
+http://maven.apache.org/plugin-testing/index.html
+
+Version 1.2 of the `maven-plugin-testing-harness` is Maven 2.0 compatible, while the current release 2.0 is not.
 
 http://svn.apache.org/repos/asf/maven/plugin-testing/trunk/maven-plugin-testing-harness/
 
