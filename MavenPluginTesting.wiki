@@ -100,15 +100,64 @@ The Plugin Testing Tools do not provide an abstract test case. Each test has to 
 
 ===Execution===
 
+Integration tests should be executed in their own `integration-test` phase.
+{{{
+<build> 
+    <plugins> 
+        <plugin> 
+            <artifactId>maven-surefire-plugin</artifactId> 
+            <executions> 
+                <execution> 
+                    <phase>integration-test</phase> 
+                    <goals> 
+                        <goal>test</goal> 
+                    </goals> 
+                    <configuration> 
+                        <includes> 
+                            <include>**/*IT.java</include> 
+                        </includes> 
+                        <excludes> 
+                            <exclude>specified only to override configuration from default execution</exclude> 
+                        </excludes> 
+                    </configuration> 
+                </execution> 
+            </executions> 
+        </plugin> 
+    </plugins> 
+</build>  
+}}}
+The `PluginTestTool` modifies the `pom.xml` to skip all tests, so the tests are not invoked again when the module is build by the integration test.
+
+
+===Help Mojo Workaround===
+
+Unfortunately there is a problem with the approach shown above. It works fine for modules that do not contain Maven Plugins, like GlobalRuleset. But it fails during integration test prepararion when the `help-mojo` of `maven-plugin-plugin` is executed. Fortunately the guys from the Eclipse Plugin found a workaround
+{{{
+<plugin> 
+  <groupId>org.apache.maven.plugins</groupId> 
+  <artifactId>maven-plugin-plugin</artifactId> 
+  <!-- lock down to old version as newer version aborts build upon no mojos as required during ITs, see below --> 
+  <version>2.4.3</version> 
+  <executions> 
+    <!-- disable execution, makes IT preparation using maven-plugin-testing-tools fail (see target/test-build-logs/setup.build.log) --> 
+    <execution> 
+      <id>help-mojo</id> 
+      <configuration> 
+        <extractors> 
+          <extractor /> 
+        </extractors> 
+      </configuration> 
+    </execution> 
+  </executions> 
+</plugin> 
+}}}
+
 WORK IN PROGRESS...
-
-
 
  * MavenMackerPlugin for working examples + SVN Link
  * Usage see GlobalRuleset, MackerMavenPlugin
- * GlobalRuleset and MavenMackerPlugin for working examples.
+ * and MavenMackerPlugin for working examples.
 
-===Problems===
 slow
 lokales repo
 help mojo problem
