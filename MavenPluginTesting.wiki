@@ -132,7 +132,7 @@ The `PluginTestTool` modifies the `pom.xml` to skip all tests, so the tests are 
 
 ===Help Mojo Workaround===
 
-Unfortunately there is a problem with the approach shown above. It works fine for modules that do not contain Maven Plugins, like GlobalRuleset. But it fails during integration test prepararion when the `help-mojo` of `maven-plugin-plugin` is executed. Fortunately the guys from the Eclipse Plugin found a workaround
+Unfortunately there is a problem with the approach shown above. It works fine for modules that do not contain Maven Plugins, like GlobalRuleset. But it fails during integration test prepararion when the `help-mojo` of `maven-plugin-plugin` is executed. Fortunately the guys from the Eclipse Plugin found a workaround:
 {{{
 <plugin> 
   <groupId>org.apache.maven.plugins</groupId> 
@@ -158,17 +158,13 @@ Unfortunately there is a problem with the approach shown above. It works fine fo
 
 WORK IN PROGRESS...
 
- * MavenMackerPlugin for working examples + SVN Link
- * Usage see GlobalRuleset, MackerMavenPlugin
+ * profile for it running
  * and MavenMackerPlugin for working examples.
+ * lokales repom, slow
 
-slow
-lokales repo
-help mojo problem
-errors not visible
+
+Experimenting with the Maven Plugin Testing Tools was part of a [http://www.systemone.net/en/ System One] Research Day. Thank you System One for supporting Open Source :-)
 
 TODO
  * Spellcheck
-
-
-Experimenting with the Maven Plugin Testing Tools was part of a[http://www.systemone.net/en/ System One] Research Day. Thank you System One for supporting Open Source :-)
+ * als Blog Post exportieren und alle Links in diesem Wiki umbiegen
