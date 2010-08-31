@@ -34,7 +34,7 @@ To test a MOJO create a JUnit test case and extend `org.apache.maven.plugin.test
                  |-- test-configuration1-plugin-config.xml
                  \-- test-configuration2-plugin-config.xml
 }}}
-and `MojoTest` contains `testConfiguration1()` and `testConfiguration2()` test methods. There are several Maven projects using this approach, just do a code search. 
+and `MojoTest` contains `testConfiguration1()` and `testConfiguration2()` test methods. There are several Maven projects using this approach, just do a [http://www.google.com/codesearch?q=AbstractMojoTestCase+lang%3Ajava code search]. 
 
 
 ===Stubs===
@@ -45,15 +45,6 @@ public class org.apache.maven.plugin.testing.stubs.ArtifactStub
     implements org.apache.maven.artifact.Artifact
 }}}
 and have to be configured in the POM fragment as described in the [http://maven.apache.org/plugin-testing/maven-plugin-testing-harness/examples/complex-mojo-parameters.html Maven Plugin Testing Harness Cookbook]. See also[http://code.google.com/p/code-cop-code/source/browse/src/test/java/org/codehaus/mojo/macker/MackerMojoTest.java?repo=macker-maven-plugin MackerMojoTest.java] in the MackerMavenPlugin for an extensive example with several [http://code.google.com/p/code-cop-code/source/browse?repo=macker-maven-plugin#hg/src/test/java/org/codehaus/mojo/macker/stubs stubs] to simulate an `ArtifactHandler`, an `ArtifactResolver` and some other Maven objects. Creating stubs gets cumbersome when you need more of Maven's internals. Every object and every method has to be stubbed.
-
-
-===Further Reading===
-
- * [http://docs.codehaus.org/display/MAVEN/Maven+Plugin+Harness Plugin Harness]
- * [http://maven.apache.org/shared/maven-plugin-testing-harness/ Testing Harness 1.0] (Site)
- * [http://maven.apache.org/plugin-testing/maven-plugin-testing-harness/ Testing Harness 2.0] 
- * [http://svn.apache.org/repos/asf/maven/plugin-testing/trunk/maven-plugin-testing-harness/ SVN plugin-testing-harness]
- * [http://www.google.com/codesearch?q=AbstractMojoTestCase+lang%3Ajava Usages of AbstractMojoTestCase]
 
 
 ==Integration Testing==
@@ -103,7 +94,7 @@ The [http://maven.apache.org/plugin-testing/maven-plugin-testing-tools/ Plugin T
 
 ===Setup===
 
-The Plugin Testing Tools do not provide an abstract test case. Each test has to create it's own `AbstractPluginITCase.java`. A good example is the [http://svn.apache.org/repos/asf/maven/plugins/tags/maven-eclipse-plugin-2.8/src/test/java/org/apache/maven/plugin/eclipse/it/ AbstractEclipsePluginIT.java] of the [http://maven.apache.org/plugins/maven-eclipse-plugin/ Eclipse Plugin]. It contains methods to build the module, execute poms against it and verify created artefacts. AFAIK this is the only example available. [http://svn.codehaus.org/mojo/tags/ounce-maven-plugin-1.2/src/test/java/org/codehaus/mojo/ounce/its/ AbstractOuncePluginITCase.java] is a modified copy as well as [http://code.google.com/p/code-cop-code/source/browse?repo=macker-maven-plugin#hg/src/test/java/org/codehaus/mojo/macker/it AbstractMackerPluginITCase.java].
+The Plugin Testing Tools do not provide an abstract test case. Each test has to create it's own `AbstractPluginITCase.java`. A good example is the [http://svn.apache.org/repos/asf/maven/plugins/tags/maven-eclipse-plugin-2.8/src/test/java/org/apache/maven/plugin/eclipse/it/ AbstractEclipsePluginIT.java] of the [http://maven.apache.org/plugins/maven-eclipse-plugin/ Eclipse Plugin]. It contains methods to build the module, execute poms against it and verify created artefacts. AFAIK this is the [[http://www.google.com/codesearch?q=PluginTestTool+lang%3Ajava only example available]. [http://svn.codehaus.org/mojo/tags/ounce-maven-plugin-1.2/src/test/java/org/codehaus/mojo/ounce/its/ AbstractOuncePluginITCase.java] is a modified copy as well as [http://code.google.com/p/code-cop-code/source/browse?repo=macker-maven-plugin#hg/src/test/java/org/codehaus/mojo/macker/it AbstractMackerPluginITCase.java].
 
 
 ===Execution===
@@ -169,12 +160,6 @@ WORK IN PROGRESS...
  * profile for it running
  * and MavenMackerPlugin for working examples.
  * lokales repom, slow
-
-===Further Reading===
-
- * [http://maven.apache.org/plugin-testing/maven-plugin-testing-tools/ Testing Tools 2.0]
- * [http://svn.apache.org/repos/asf/maven/plugin-testing/trunk/maven-plugin-testing-tools/ SVN plugin-testing-tools]
- * [http://www.google.com/codesearch?q=PluginTestTool+lang%3Ajava Usages of PluginTestTool] 
 
 Experimenting with the Maven Plugin Testing Tools was part of a [http://www.systemone.net/en/ System One] Research Day. Thank you System One for supporting Open Source :-)
 
