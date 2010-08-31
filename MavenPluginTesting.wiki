@@ -1,6 +1,5 @@
 #summary Details on using the Maven Plugin Testing Tools.
 #labels Java,Maven,MOJO,Test,Integration,Featured
-#sidebar MavenPluginTestingLinks
 
 
 =Maven Plugin Testing Tools=
