@@ -117,9 +117,8 @@ Integration tests should be executed in their own `integration-test` phase.
                             <include>**/*IT.java</include> 
                         </includes> 
                         <excludes> 
-                            <exclude>specified only to override 
-                                     configuration from default 
-                                     execution</exclude> 
+                            <exclude>specified only to override config
+                                     from default execution</exclude> 
                         </excludes> 
                     </configuration> 
                 </execution> 
@@ -143,8 +142,8 @@ Unfortunately there is a problem with the approach shown above. It works fine fo
   <version>2.4.3</version> 
   <executions> 
     <!-- disable execution, makes IT preparation using 
-         maven-plugin-testing-tools fail 
-         (see target/test-build-logs/setup.build.log) --> 
+         maven-plugin-testing-tools fail (see 
+         target/test-build-logs/setup.build.log) --> 
     <execution> 
       <id>help-mojo</id> 
       <configuration> 
