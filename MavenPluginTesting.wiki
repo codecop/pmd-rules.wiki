@@ -153,10 +153,29 @@ Unfortunately there is a problem with the approach shown above. It works fine fo
   </executions> 
 </plugin> 
 }}}
+But now the plugin can't be built from scratch any more. So they used a profile to run the integration tests and disable `help-mojo` execution.
+{{{
+<profiles>
+  <profile>
+    <id>run-its</id>
+    <build>
+      <plugins>
+        <plugin>
+          <artifactId>maven-surefire-plugin</artifactId>
+          ...
+        </plugin>
+        <plugin>
+          <artifactId>maven-plugin-plugin</artifactId>
+          ...
+        </plugin>
+      </plugins>
+    </build>
+  </profile>
+</profiles>
+}}}
 
 WORK IN PROGRESS...
 
- * profile for it running
  * and MavenMackerPlugin for working examples.
  * lokales repom, slow
 
