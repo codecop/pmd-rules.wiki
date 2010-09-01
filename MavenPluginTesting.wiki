@@ -4,12 +4,12 @@
 
 =Maven Plugin Testing Tools=
 
-Obviously your MOJOs need to be tested as throughfully as all your other classes. Here is how I did in in MackerMavenPlugin.
+Obviously your MOJOs (Maven Plugins) need to be tested as throughfully as all your other classes. Here is how I did in in [http://code.google.com/p/code-cop-code/wiki/MackerMavenPlugin Macker Maven Plugin].
 
 
 ==Unit Testing==
 
-To test a MOJO create a JUnit test case and extend `org.apache.maven.plugin.testing.AbstractMojoTestCase`. `AbstractMojoTestCase` comes with the `maven-plugin-testing-harness`:
+To unit test a MOJO create a JUnit test case and extend `org.apache.maven.plugin.testing.AbstractMojoTestCase`. `AbstractMojoTestCase` comes with the `maven-plugin-testing-harness`:
 {{{
 <dependency>
    <groupId>org.apache.maven.plugin-testing</groupId>
@@ -18,7 +18,7 @@ To test a MOJO create a JUnit test case and extend `org.apache.maven.plugin.test
    <scope>test</scope>
 </dependency>
 }}}
-(Note that version 1.2 of the `maven-plugin-testing-harness` is Maven 2.0 compatible, while the current release 2.0 is not.) In the test case the MOJO is initialized with a POM fragment and executed. The basic usage is documented well in the [http://docs.codehaus.org/display/MAVEN/Maven+Plugin+Harness Maven Plugin Harness documentation]. The usual folder structure for plugin unit tests is 
+Note that version 1.2 of the `maven-plugin-testing-harness` is last one which is Maven 2.0 compatible. The current release 2.0 is based on Maven 3 already. In the test case the MOJO is initialized with a pom fragment and executed. The basic usage is documented well in the [http://docs.codehaus.org/display/MAVEN/Maven+Plugin+Harness Maven Plugin Harness documentation]. The usual folder structure for plugin unit tests is 
 {{{
  .
  |-- pom.xml
@@ -34,17 +34,17 @@ To test a MOJO create a JUnit test case and extend `org.apache.maven.plugin.test
                  |-- test-configuration1-plugin-config.xml
                  \-- test-configuration2-plugin-config.xml
 }}}
-and `MojoTest` contains `testConfiguration1()` and `testConfiguration2()` test methods. There are several Maven projects using this approach, just do a [http://www.google.com/codesearch?q=AbstractMojoTestCase+lang%3Ajava code search]. 
+and `MojoTest` contains methods `testConfiguration1()` and `testConfiguration2()`. There are several Maven projects using this approach, just do a [http://www.google.com/codesearch?q=AbstractMojoTestCase+lang%3Ajava code search]. 
 
 
 ===Stubs===
 
-If your MOJO needs more complex parameters, e.g. a `MavenProject` or an `ArtifactRepository`, these have to be provided as stubs. Stubs are mock implementations of real Maven objects, e.g.
+If your MOJO needs more complex parameters, e.g. a `MavenProject` or an `ArtifactRepository`, these have to be provided as stubs. Stubs are simple implementations of real Maven objects, e.g.
 {{{
 public class org.apache.maven.plugin.testing.stubs.ArtifactStub
     implements org.apache.maven.artifact.Artifact
 }}}
-and have to be configured in the POM fragment as described in the [http://maven.apache.org/plugin-testing/maven-plugin-testing-harness/examples/complex-mojo-parameters.html Maven Plugin Testing Harness Cookbook]. See also [http://code.google.com/p/code-cop-code/source/browse/src/test/java/org/codehaus/mojo/macker/MackerMojoTest.java?repo=macker-maven-plugin MackerMojoTest.java] in the MackerMavenPlugin for an extensive example with several [http://code.google.com/p/code-cop-code/source/browse?repo=macker-maven-plugin#hg/src/test/java/org/codehaus/mojo/macker/stubs stubs] to simulate an `ArtifactHandler`, an `ArtifactResolver` and some other Maven objects. Creating stubs gets cumbersome when you need more of Maven's internals. Every object and every method has to be stubbed.
+and have to be configured in the pom fragment (`test-configuration1-plugin-config.xml`) as described in the [http://maven.apache.org/plugin-testing/maven-plugin-testing-harness/examples/complex-mojo-parameters.html Maven Plugin Testing Harness Cookbook]. See also [http://code.google.com/p/code-cop-code/source/browse/src/test/java/org/codehaus/mojo/macker/MackerMojoTest.java?repo=macker-maven-plugin MackerMojoTest.java] in the Macker Maven Plugin for an extensive example. There are several [http://code.google.com/p/code-cop-code/source/browse?repo=macker-maven-plugin#hg/src/test/java/org/codehaus/mojo/macker/stubs stubs] to simulate an `ArtifactHandler`, an `ArtifactResolver` and some other Maven objects. Creating stubs gets cumbersome when you need more of Maven's internals. Every object and every method has to be stubbed out.
 
 
 ==Integration Testing==
@@ -70,8 +70,7 @@ Integration testing is done with the `maven-plugin-testing-tools`:
     <scope>test</scope>
 </dependency>
 }}}
-
-The usual folder structure for plugin integration tests is 
+Note that the testing tools 1.2 specifically need `plexus-utils` version 1.5.6. The usual folder structure for plugin integration tests is 
 {{{
  .
  |-- pom.xml
@@ -88,18 +87,18 @@ The usual folder structure for plugin integration tests is
                  |       \-- classes and data for this test
                  \-- test-case2
 }}}
-and `MojoIT` contains `testCase1()` and `testCase2()` test methods. Folder `test-case1` contains a full Maven module that uses the MOJO under test in some way. The test uses `PluginTestTool`, `BuildTool` and the other tools to create a local repository, install the Maven module under test into it and execute the Maven build of `test-case1/pom.xml`.
-The [http://maven.apache.org/plugin-testing/maven-plugin-testing-tools/ Plugin Testing Tools site] provides more detail about this process. 
+and `MojoIT` contains `testCase1()` and `testCase2()` test methods. Folder `test-case1` contains a full Maven module that uses the MOJO under test in some way. The test uses `PluginTestTool`, `BuildTool` and the other tools from `maven-plugin-testing-tools` to create a local repository, install the Maven module under test into it and execute the Maven build of `test-case1/pom.xml`.
+The [http://maven.apache.org/plugin-testing/maven-plugin-testing-tools/ Plugin Testing Tools site] provides more detail about this process and the various tools. 
 
 
 ===Setup===
 
-The Plugin Testing Tools do not provide an abstract test case. Each test has to create it's own `AbstractPluginITCase.java`. A good example is the [http://svn.apache.org/repos/asf/maven/plugins/tags/maven-eclipse-plugin-2.8/src/test/java/org/apache/maven/plugin/eclipse/it/ AbstractEclipsePluginIT.java] of the [http://maven.apache.org/plugins/maven-eclipse-plugin/ Eclipse Plugin]. It contains methods to build the module, execute poms against it and verify created artefacts. AFAIK this is the [http://www.google.com/codesearch?q=PluginTestTool+lang%3Ajava only example available]. [http://svn.codehaus.org/mojo/tags/ounce-maven-plugin-1.2/src/test/java/org/codehaus/mojo/ounce/its/ AbstractOuncePluginITCase.java] is a modified copy as well as [http://code.google.com/p/code-cop-code/source/browse?repo=macker-maven-plugin#hg/src/test/java/org/codehaus/mojo/macker/it AbstractMackerPluginITCase.java].
+The Plugin Testing Tools do not provide an abstract test case. Each test has to create it's own `AbstractPluginITCase.java`. A good example is the [http://svn.apache.org/repos/asf/maven/plugins/tags/maven-eclipse-plugin-2.8/src/test/java/org/apache/maven/plugin/eclipse/it/ AbstractEclipsePluginIT.java] of the [http://maven.apache.org/plugins/maven-eclipse-plugin/ Eclipse Plugin]. It contains methods to build the module, execute poms against it and verify created artefacts. As far as I know this is the [http://www.google.com/codesearch?q=PluginTestTool+lang%3Ajava only example available]. [http://svn.codehaus.org/mojo/tags/ounce-maven-plugin-1.2/src/test/java/org/codehaus/mojo/ounce/its/ AbstractOuncePluginITCase.java] is a modified copy as well as [http://code.google.com/p/code-cop-code/source/browse?repo=macker-maven-plugin#hg/src/test/java/org/codehaus/mojo/macker/it AbstractMackerPluginITCase.java].
 
 
 ===Execution===
 
-Integration tests should be executed in their own `integration-test` phase.
+Integration tests should be executed in the `integration-test` phase.
 {{{
 <build> 
     <plugins> 
@@ -131,7 +130,7 @@ The `PluginTestTool` modifies the `pom.xml` to skip all tests, so the tests are 
 
 ===Help Mojo Workaround===
 
-Unfortunately there is a problem with the approach shown above. It works fine for modules that do not contain Maven Plugins, like GlobalRuleset. But it fails during integration test prepararion when the `help-mojo` of `maven-plugin-plugin` is executed. Fortunately the guys from the Eclipse Plugin found a workaround:
+Unfortunately there is a problem with the approach shown above. It works fine for modules that do not contain Maven Plugins, like [https://code.google.com/p/code-cop-code/wiki/GlobalRuleset my global ruleset]. But it fails during integration test prepararion when the `help-mojo` of `maven-plugin-plugin` is executed. Fortunately the guys from the Eclipse Plugin found a workaround:
 {{{
 <plugin> 
   <groupId>org.apache.maven.plugins</groupId> 
