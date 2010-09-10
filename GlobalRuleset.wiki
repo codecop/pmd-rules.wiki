@@ -35,4 +35,4 @@ Then the module has to be added to the analysis plugin's classpath:
     </dependencies>
 </plugin>
 }}}
-A complete example for PMD, Macker and Checkstyle is given in the [http://code.google.com/p/code-cop-code/source/browse/src/test/resources/it/test-modul/pom.xml?repo=global-ruleset test module POM], which uses MavenPluginTesting to check the rule-sets.
+A complete example for PMD, Macker and Checkstyle is given in the [http://code.google.com/p/code-cop-code/source/browse/src/test/resources/it/test-modul/pom.xml?repo=global-ruleset test module POM], which uses [http://blog.code-cop.org/2010/09/maven-plugin-testing-tools.html MavenPluginTesting] to check the rule-sets.
