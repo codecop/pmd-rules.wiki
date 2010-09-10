@@ -25,7 +25,7 @@ In fact this is everything the [http://maven.apache.org/plugins/maven-pmd-plugin
 Later Mark noticed license problems: Macker is only GPL (without classpath exception) and must not be called from an ASL licensed plugin, only with a forked JVM command-line as done in the Cobertura plugin. So I
  * refactored the plugin to allow different implementations of calling Macker and
  * added a forking implementation, which was mainly copied from the [http://mojo.codehaus.org/cobertura-maven-plugin/ Cobertura Plugin].
- * Finally I added some integration tests, which set-up I borrowed from the [http://maven.apache.org/plugins/maven-eclipse-plugin/ Eclipse plugin]. See MavenPluginTesting for more details on using the Maven Plugin Testing Tools.
+ * Finally I added some integration tests, which set-up I borrowed from the [http://maven.apache.org/plugins/maven-eclipse-plugin/ Eclipse plugin]. See [http://blog.code-cop.org/2010/09/maven-plugin-testing-tools.html MavenPluginTesting] for more details on using the Maven Plugin Testing Tools.
 
 
 ==Usage==
