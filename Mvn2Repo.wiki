@@ -7,7 +7,7 @@ The Maven repository hosted on this site contains releases of my code, e.g. [Pmd
 
 
 ==Maven Releases==
-The repository's base URL is `http://mvn2repo.code-cop-code.googlecode.com/hg/`. For releases, just add
+The repository's base URL is `http://mvn2repo.code-cop-code.googlecode.com/hg/`. For releases, just add:
 {{{
 <repositories>
     <repository>
@@ -47,7 +47,7 @@ To use MOJOs like the MackerMavenPlugin, define a `<pluginRepository>`:
 
 
 ==Snapshots==
-Snapshots are deployed rarely.
+Snapshots are rarely deployed.
 {{{
 <repositories>
     <repository>
