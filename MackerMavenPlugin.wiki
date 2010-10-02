@@ -29,8 +29,8 @@ Later, Mark noticed some license problems: Macker is only GPL (without the class
 
 
 ==Usage==
- * See the current [http://mvn2repo.code-cop-code.googlecode.com/hg/sites/macker-maven-plugin/usage.html usage page] of Macker-Maven-Plugin's Maven site.
- * [http://mojo.codehaus.org/macker-maven-plugin/ Original plugin site]
+ * See the current [http://mvn2repo.code-cop-code.googlecode.com/hg/sites/macker-maven-plugin/usage.html usage page] of Macker Maven plugin's Maven site.
+ * [http://mojo.codehaus.org/macker-maven-plugin/ Original plugin site].
 
 
 ==Releases==
