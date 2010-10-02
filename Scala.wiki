@@ -9,13 +9,13 @@ In summer 2008 I started playing around with [http://www.scala-lang.org/ Scala].
 
 ==Utilities==
   * [http://blog.code-cop.org/ Code-Cop blog] helpers:
-   * `CreateBlogImageLinks` - creates links for the given Flickr images to post in blog.
-   * `OpenFlickrForCommenting` - gets all Flickr image links from blog and opens the image comment page in Internet Explorer.
+   * `CreateBlogImageLinks` - creates links for the given Flickr images to post in blogs.
+   * `OpenFlickrForCommenting` - gets all Flickr image links from blogs and opens the image comments page in Internet Explorer.
   * [http://www.flickr.com/ Flickr] tools:
-   * `CheckFlickrLicense` - checks license of all Flickr URL shortcuts in a given folder to be CC.
+   * `CheckFlickrLicense` - checks the license of all Flickr URL shortcuts in a given folder to be CC.
    * `DownloadFlickrAlbum` - downloads all original sized images from a Flickr web album.
    * `DownloadFlickrPreview` - downloads preview images for Flickr bookmarks in a given folder.
-  * and others. 
+  * And others:
    * See help file [https://code.google.com/p/code-cop-code/source/browse/src/org/codecop/tool/toolslist.properties?repo=scala `toolslist.properties`]
 
-The [https://code.google.com/p/code-cop-code/source/browse?repo=scala Source] is Scala 2.7 compatible.
+The [https://code.google.com/p/code-cop-code/source/browse?repo=scala source] is Scala 2.7 compatible.
