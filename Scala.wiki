@@ -18,4 +18,4 @@ In summer 2008 I started playing around with [http://www.scala-lang.org/ Scala].
   * And others:
    * See help file [https://code.google.com/p/code-cop-code/source/browse/src/org/codecop/tool/toolslist.properties?repo=scala `toolslist.properties`]
 
-The [https://code.google.com/p/code-cop-code/source/browse?repo=scala source] is Scala 2.7 compatible.
+The [https://code.google.com/p/code-cop-code/source/browse?repo=scala source] is now Scala 2.8.0 compatible.
