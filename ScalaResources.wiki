@@ -31,7 +31,9 @@ This is a (more or less) sorted list of Scala resources I found useful.
 
  
 ==Articles/Blogs== 
+  * [http://radio.weblogs.com/0100945/stories/BlogTOC.html GIGO Weblog]
   
+
 ===Articles For Starters=== 
   * http://blog.code-cop.org/2009/03/start-scala.html 
   * http://www.artima.com/scalazine/articles/steps.html 
