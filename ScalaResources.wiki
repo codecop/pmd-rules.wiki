@@ -8,24 +8,26 @@
 This is a (more or less) sorted list of Scala resources I found useful.
 
 ==Language== 
-  * [http://www.scala-lang.org/ Main Scala web site] 
-  * [http://scala.sygneca.com/ Scala wiki] 
+  * [http://www.scala-lang.org/ Main Scala site] (scala-lang.org)
+  * [http://scala.sygneca.com/ Scala Wiki] 
 
+==Study Sites==
+  * [http://www.scalaclass.com/ Scala Class]
  
 ==Books== 
-  * [http://www.artima.com/shop/programming_in_scala Programming in Scala]
-  * [http://pragprog.com/titles/vsscala/programming-scala Programming Scala: Tackle Multi-Core Complexity on the Java Virtual Machine]
+  * [http://www.artima.com/shop/programming_in_scala Programming in Scala] (shop)
+  * [http://pragprog.com/titles/vsscala/programming-scala Programming Scala: Tackle Multi-Core Complexity on the Java Virtual Machine] (shop)
+  * [http://programming-scala.labs.oreilly.com/index.html Programming Scala] (free book)
   
   
 ==Podcasts== 
   
 
 ==Presentations== 
-  * [http://www.wi.uni-muenster.de/pi/lehre/ss04/SeminarProgrammiersprachen/VortragScala.ppt Seminar Programmiersprachen - Vortrag Scala (ppt)] 
+  * [http://www.wi.uni-muenster.de/pi/lehre/ss04/SeminarProgrammiersprachen/VortragScala.ppt Seminar Programmiersprachen - Vortrag Scala] (ppt)
 
   * Hans was supposed to prepare a German presentation about "Die Knaller von Scala". Resources where to "copy" from:
    * http://www.codecommit.com/blog/scala/scala-for-java-refugees-part-6
-   * http://www.wi.uni-muenster.de/pi/lehre/ss04/SeminarProgrammiersprachen/VortragScala.ppt
 
  
 ==Articles/Blogs== 
