@@ -11,17 +11,14 @@ This is a (more or less) sorted list of Scala resources I found useful.
   * [http://www.scala-lang.org/ Main Scala site] (scala-lang.org)
   * [http://scala.sygneca.com/ Scala Wiki] 
 
-==Study Sites==
-  * [http://www.scalaclass.com/ Scala Class]
- 
 ==Books== 
   * [http://www.artima.com/shop/programming_in_scala Programming in Scala] (shop)
   * [http://pragprog.com/titles/vsscala/programming-scala Programming Scala: Tackle Multi-Core Complexity on the Java Virtual Machine] (shop)
   * [http://programming-scala.labs.oreilly.com/index.html Programming Scala] (free book)
-  
-  
-==Podcasts== 
-  
+
+==Study Sites==
+  * [http://www.scalaclass.com/ Scala Class]
+
 
 ==Presentations== 
   * [http://www.wi.uni-muenster.de/pi/lehre/ss04/SeminarProgrammiersprachen/VortragScala.ppt Seminar Programmiersprachen - Vortrag Scala] (ppt)
