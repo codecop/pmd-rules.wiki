@@ -1,5 +1,5 @@
 #summary Utilities for fun and to learn Scala.
-#labels Scala,Utility,Study,Script,Automate,Featured
+#labels Scala,Utility,Study,Script,Automate
 #sidebar ScalaLinks
 
 =Scala= 
