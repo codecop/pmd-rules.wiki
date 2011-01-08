@@ -1,0 +1,10 @@
+#summary Small Utilities for fun and to learn Forth.
+#labels Forth,Study,Kata
+#sidebar ForthLinks
+
+=Forth= 
+
+In summer 2008 I started playing around with [http://www.scala-lang.org/ Scala]. As usual, when learning a new language, I code all my little tools in the "new" language.
+
+
+The [https://code.google.com/p/code-cop-code/source/browse?repo=forth source] is most ANS compliant.
