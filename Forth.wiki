@@ -1,5 +1,5 @@
 #summary Forth code fragments and katas for fun and to learn Forth.
-#labels Forth,Study,Kata
+#labels Forth,Study,Kata,CodeKata,Assignment,Gforth
 #sidebar ForthLinks
 
 =Forth=
