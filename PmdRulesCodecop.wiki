@@ -419,6 +419,8 @@ import java.net.URL; // is better
 <p>*Example:*</p>
 {{{
 @Inject
-public String myParameter; // is bad
-private String myParameter; // is better
+public String badParameter; // is bad
+
+@Inject
+private String goodParameter; // is better
 }}}
