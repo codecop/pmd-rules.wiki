@@ -390,3 +390,32 @@ public class Something {
 <p>This rule has the following properties:</p>
 || Name || Default value || Description ||
 || minLen || `3` || Minimal length of variable names ||
+
+----
+
+==!DontImportWild==
+ Do not use wildcard imports such as java.net.*.
+<p>This rule is defined by the following XPath expression:</p>
+{{{
+/ImportDeclaration[@PackageName=@ImportedName]
+}}}
+<p>*Example:*</p>
+{{{
+import java.net.*; // is bad
+import java.net.URL; // is better
+}}}
+
+----
+
+==!PrivateInjections==
+ Set all injected fields to private.
+<p>This rule is defined by the following XPath expression:</p>
+{{{
+//ClassOrInterfaceBodyDeclaration[contains(Annotation//Name/@Image, 'Inject') and contains(FieldDeclaration/@Private, 'false')]
+}}}
+<p>*Example:*</p>
+{{{
+@Inject
+public String myParameter; // is bad
+private String myParameter; // is better
+}}}
