@@ -1,0 +1,147 @@
+#summary Special (likely controversial) rules for constraints in code katas, Coding Dojos and Code Retreats.
+#labels PMD,CustomRule,Ruleset
+#sidebar PmdRulesLinks
+
+
+=Constraints=
+Special (likely controversial) rules for constraints in code katas, Coding Dojos and Code Retreats. See http://coderetreat.org/facilitating/activity-catalog
+
+----
+
+==!OnlyVoidMethods==
+ As an exercise only void methods are allowed. This enforces Tell, Don't Ask design. Only inherited Object methods can be non-void.
+<p>This rule is defined by the following XPath expression:</p>
+{{{
+//MethodDeclaration[ @Void='false' and 
+        not(@Name='hashCode' or @Name='equals' or @Name='toString' or @Name='clone' or @Name='compare')
+    ]
+}}}
+<p>*Example:*</p>
+{{{
+public class Foo {
+    public int nonVoidMethod(byte b){
+        return 1;
+    }
+}
+}}}
+
+----
+
+==!NoVoidMethods==
+ As an exercise no void methods are allowed. This is the functional style. Only JUnit tests can have void methods.
+<p>This rule is defined by the following XPath expression:</p>
+{{{
+//MethodDeclaration[ @Void='true' and
+        not(../Annotation/MarkerAnnotation/Name[@Image='Test' or @Image='Before' or @Image='After']) and
+        not(MethodDeclarator[@Image='run'])
+    ]
+}}}
+<p>*Example:*</p>
+{{{
+public class BadClass {
+    public void voidMethod(){
+    }
+}
+public class OkClass {
+    public int getIt(){
+    }
+}
+}}}
+
+----
+
+==!NoLoops==
+ As an exercise no loop constructs are allowed. You cannot use for, do or while.
+<p>This rule is defined by the following XPath expression:</p>
+{{{
+//ForStatement | //WhileStatement | //DoStatement
+}}}
+<p>*Example:*</p>
+{{{
+public void main() {
+        for (int i = 0; i < 3; i++) { }
+
+        int i = 0;
+        while (i < 3) { i++; }
+
+        do { } while (false);
+    }
+}}}
+
+----
+
+==!NoElseKeyword==
+ As an exercise no else statement is allowed. This is rule 2 of Object Calisthenics.
+<p>This rule is defined by the following XPath expression:</p>
+{{{
+//IfStatement[@Else='true']
+}}}
+<p>*Example:*</p>
+{{{
+public class Foo {
+    public void main() { 
+        // ok, no else        
+        if (true) { }
+
+        // bad, hase else
+        if (false) { } else { }        
+    }
+}
+}}}
+
+----
+
+==!NoConditionals==
+ As an exercise no conditional statements are allowed. You cannot use if, while, switch or ?:.
+<p>This rule is defined by the following XPath expression:</p>
+{{{
+//IfStatement | //WhileStatement | //ConditionalExpression | //SwitchStatement
+}}}
+<p>*Example:*</p>
+{{{
+public class Foo {
+    public void main() {
+        if (true) {  } 
+        int i = true ? 1 : 2;
+        switch(i) { case 0: break; }
+        while(true) {  }
+    }
+}
+}}}
+
+----
+
+==!NoGetterAndSetter==
+ Do not use getter or setter to enforces encapsulation. This is rule 9 of Object Calisthenics.
+<p>This rule is defined by the following XPath expression:</p>
+{{{
+//MethodDeclaration [ 
+  @Synchronized='false' and 
+  count(Block/BlockStatement)=1 and
+  (
+     (
+        MethodDeclarator/FormalParameters[count(FormalParameter)=1] and 
+        ResultType[count(Type)=0] and 
+        Block/BlockStatement/Statement/StatementExpression/Expression/PrimaryExpression[
+           count(PrimarySuffix/Arguments)=0
+        ] and //AssignmentOperator[@Image='=']
+     ) or (
+        MethodDeclarator/FormalParameters[count(FormalParameter)=0] and 
+        ResultType/Type[count(ReferenceType)=1] and 
+        Block/BlockStatement/Statement/ReturnStatement/Expression/PrimaryExpression[count(PrimarySuffix)=0] and 
+        count(Block/BlockStatement/Statement/ReturnStatement)=1
+     )
+  )
+]
+}}}
+<p>*Example:*</p>
+{{{
+class AvoidGetterAndSetterExample {
+   String myVariable;
+   void setMyVariable(String pMyVariable) {    // don't use
+      myVarialbe = pMyVariable;
+   }
+   ...
+   myVariable = "asdfasdf";
+}
+}}}
