@@ -19,7 +19,9 @@ Being lazy, of course I did not write the [PmdRulesCodecop rule documentation] b
 
 
 ==Usage==
-Add the jar containing the rulesets to the PMD classpath, just copy the pmd-rules.jar into PMD's lib folder. For the [http://maven.apache.org/plugins/maven-pmd-plugin/ Maven PMD plugin] this looks like:
+Add the jar containing the rulesets to the PMD classpath, just copy the pmd-rules.jar into PMD's lib folder. Download the latest rules from [http://mvn2repo.code-cop-code.googlecode.com/hg/releases/org/codecop/pmd-rules/ here]. There is an PMD 4.3 compatible 1.1-pmd4 release and a newer PMD 5 compatible 1.2 release.
+
+For the [http://maven.apache.org/plugins/maven-pmd-plugin/ Maven PMD plugin] this looks like:
 {{{
 <plugin>
     <groupId>org.apache.maven.plugins</groupId>
@@ -40,5 +42,4 @@ Add the jar containing the rulesets to the PMD classpath, just copy the pmd-rule
 </plugin>
 }}}
 
-
-You have to add Mvn2Repo to your Maven repositories to get the releases. Check out the [GlobalRuleset global rule-set module] for a more detailed example of the proper settings. There is an PMD 4.3 compatible 1.1-pmd4 release and a newer PMD 5 compatible 1.2 release.
+You have to add Mvn2Repo to your Maven repositories to get the releases. Check out the [GlobalRuleset global rule-set module] for a more detailed example of the proper settings.
