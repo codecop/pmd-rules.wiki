@@ -12,6 +12,7 @@
 
  * Read my [http://blog.code-cop.org/2010/05/custom-pmd-rules.html motivation for first custom rules].
  * PmdRulesCodecop
+ * PmdRulesConstraints
  * PmdRulesPrototype
 
 Being lazy, of course I did not write the [PmdRulesCodecop rule documentation] by hand. I had it generated using a Ruby script that [http://code.google.com/p/code-cop-code/source/browse/rule_summary_google_code.rb?repo=pmd-rules converts PMD's ruleset.xml format into wiki syntax].
@@ -40,4 +41,4 @@ Just add the jar containing the rulesets to the PMD classpath. For the [http://m
 }}}
 
 
-You have to add Mvn2Repo to your Maven repositories to get the 1.1-pmd4 release. Check out the [GlobalRuleset global rule-set module] for a more detailed example of the proper settings. (The Maven plugin is not compatible with PMD 5 yet.)
+You have to add Mvn2Repo to your Maven repositories to get the 1.1-pmd4 release. Check out the [GlobalRuleset global rule-set module] for a more detailed example of the proper settings. The current branch is PMD 5 compatible.
