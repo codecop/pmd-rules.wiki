@@ -11,5 +11,4 @@
  * [http://pmd.sourceforge.net/ PMD] Tool
    * [http://pmd.sourceforge.net/ Homepage]
    * [http://sourceforge.net/projects/pmd/ Sourceforge Project]
-   * [https://pmd.svn.sourceforge.net/svnroot/pmd/tags/pmd/pmd_release_4_2_5 Subversion Tag]
    * [http://maven.apache.org/plugins/maven-pmd-plugin/ Maven Plugin]
