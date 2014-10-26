@@ -11,7 +11,7 @@
 ==Rule Sets==
 
  * Read my [http://blog.code-cop.org/2010/05/custom-pmd-rules.html motivation for first custom rules].
- * PmdRulesCodecop
+ * PmdRulesCodecop - rules for various bugs and conventions. 
  * PmdRulesConstraints - rules for constraints in code katas, Coding Dojos and Code Retreats. 
  * PmdRulesPrototype
 
