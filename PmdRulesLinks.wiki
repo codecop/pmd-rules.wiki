@@ -6,6 +6,7 @@
  * Rule Sets
   * [http://blog.code-cop.org/2010/05/custom-pmd-rules.html Custom PMD Rules]
   * PmdRulesCodecop
+  * PmdRulesConstraints
   * PmdRulesPrototype
  * [http://pmd.sourceforge.net/ PMD] Tool
    * [http://pmd.sourceforge.net/ Homepage]
