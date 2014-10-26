@@ -131,7 +131,8 @@ class BadTestCase extends TestCase {
  For better recognition interface names should end with 'IF'. Rename the interface!
 <p>This rule is defined by the following XPath expression:</p>
 {{{
-//ClassOrInterfaceDeclaration[@Interface='true' and not (ends-with(@Image, $suffix))]
+//ClassOrInterfaceDeclaration[@Interface='true' and 
+                              not (ends-with(@Image, $suffix))]
 }}}
 <p>*Example:*</p>
 {{{
@@ -463,7 +464,8 @@ class BadObject {
  Exception instances should represent an error condition. Having non final fields allows the state to be modified by accident and therefore mask the original condition.
 <p>This rule is defined by the following XPath expression:</p>
 {{{
-//FieldDeclaration[@Final='false' and ../../..[ends-with(@Image,'Exception') or ends-with(@Image,'Error')]]
+//FieldDeclaration[@Final='false' and 
+                   ../../..[ends-with(@Image,'Exception') or ends-with(@Image,'Error')]]
 }}}
 <p>*Example:*</p>
 {{{
