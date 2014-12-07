@@ -451,12 +451,14 @@ public class Foo extends TestCase {
 <p>*Example:*</p>
 {{{
 class BadObject {
-   public BadObject(String a, String b) { };
+   public void badVoidMethod(String a, String b) { };
+   public String badMixedMethod(Date when) { };
 }
 }}}
 <p>This rule has the following properties:</p>
 || Name || Default value || Description ||
 || allowObject || `true` || Allow plain java.lang.Object ||
+|| checkConstructors || `false` || Check public constructors for more than one primitive ||
 
 ----
 
