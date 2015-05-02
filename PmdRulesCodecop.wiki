@@ -1,16 +1,14 @@
-#summary Mix of rules for various bugs and conventions.
-#labels PMD,CustomRule,Ruleset
-#sidebar PmdRulesLinks
+= Codecop =
 
-
-=Codecop=
 Mix of rules for various bugs and conventions. Some of these should really be in the core of PMD. Others are likely to be controversial.
 
 ----
 
-==!JumbledIterator==
- The used Iterator for the 'exit expression' in a for loop does not match the 'declaration expression', most likely this is not intended.
-<p>This rule is defined by the following XPath expression:</p>
+== JumbledIterator ==
+
+The used Iterator for the 'exit expression' in a for loop does not match the 'declaration expression', most likely this is not intended.
+
+This rule is defined by the following XPath expression:
 {{{
 //ForStatement[
   ( ForInit//ClassOrInterfaceType/@Image='Iterator' or
@@ -23,7 +21,8 @@ Mix of rules for various bugs and conventions. Some of these should really be in
   )
 ]
 }}}
-<p>*Example:*</p>
+
+=== Example ===
 {{{
 public class JumbledIteratorExample {
    public void someMethod() {
@@ -40,16 +39,19 @@ public class JumbledIteratorExample {
 
 ----
 
-==ParameterNameWithP==
- All parameters of methods and constructors are required to be named like pXyz. Use Ctrl-1 to local rename it.
-<p>This rule is defined by the following XPath expression:</p>
+== ParameterNameWithP ==
+
+All parameters of methods and constructors are required to be named like pXyz. Use Ctrl-1 to local rename it.
+
+This rule is defined by the following XPath expression:
 {{{
 //FormalParameters/FormalParameter/VariableDeclaratorId[
   (not (starts-with(@Image, $prefix))) or 
   (not (substring(@Image, 2, 1)=upper-case(substring(@Image, 2, 1))) )
 ]
 }}}
-<p>*Example:*</p>
+
+=== Example ===
 {{{
 class ParameterNameWithPExample {
    public SomeClass(String newNo) { } // wrong
@@ -62,15 +64,17 @@ class ParameterNameWithPExample {
    }
 }
 }}}
-<p>This rule has the following properties:</p>
+This rule has the following properties:
 || Name || Default value || Description ||
 || prefix || `p` || Mandatory prefix to parameter names ||
 
 ----
 
-==!UnintendedEnvUsage==
- The methods getBoolean, getInteger and getLong read from environment (System Properties) and do not parse. Use Integer.parseInt() instead.
-<p>This rule is defined by the following XPath expression:</p>
+== UnintendedEnvUsage ==
+
+The methods getBoolean, getInteger and getLong read from environment (System Properties) and do not parse. Use Integer.parseInt() instead.
+
+This rule is defined by the following XPath expression:
 {{{
 //PrimaryExpression/PrimaryPrefix/Name[
   @Image='Integer.getInteger' or
@@ -78,7 +82,8 @@ class ParameterNameWithPExample {
   @Image='Long.getLong'
 ]
 }}}
-<p>*Example:*</p>
+
+=== Example ===
 {{{
 class UnintendedEnvUsageExample {
    public void someMethod() {
@@ -92,9 +97,11 @@ class UnintendedEnvUsageExample {
 
 ----
 
-==!JunitSetupDoesNotCallSuper==
- The framework methods setUp() and tearDown() of JUnit's Testcase must always call super.setUp() and super.tearDown() to enable proper preparing and cleaning of resources.
-<p>This rule is defined by the following XPath expression:</p>
+== JunitSetupDoesNotCallSuper ==
+
+The framework methods setUp() and tearDown() of JUnit's Testcase must always call super.setUp() and super.tearDown() to enable proper preparing and cleaning of resources.
+
+This rule is defined by the following XPath expression:
 {{{
 //MethodDeclarator[
   ( @Image='setUp' and count(FormalParameters/*)=0 and
@@ -111,7 +118,8 @@ class UnintendedEnvUsageExample {
   )
 ]
 }}}
-<p>*Example:*</p>
+
+=== Example ===
 {{{
 class BadTestCase extends TestCase {
    protected void setUp() throws Exception {
@@ -127,48 +135,56 @@ class BadTestCase extends TestCase {
 
 ----
 
-==InterfaceNamesEndWithIF==
- For better recognition interface names should end with 'IF'. Rename the interface!
-<p>This rule is defined by the following XPath expression:</p>
+== InterfaceNamesEndWithIF ==
+
+For better recognition interface names should end with 'IF'. Rename the interface!
+
+This rule is defined by the following XPath expression:
 {{{
 //ClassOrInterfaceDeclaration[@Interface='true' and 
                               not (ends-with(@Image, $suffix))]
 }}}
-<p>*Example:*</p>
+
+=== Example ===
 {{{
 public interface SomeInterface { }     // nok
 public interface SomeInterfaceF { }    // nok
 public interface SomeInterfaceIF { }   // ok
 public class SomeClass { }             // ok
 }}}
-<p>This rule has the following properties:</p>
+This rule has the following properties:
 || Name || Default value || Description ||
 || suffix || `IF` || Mandatory suffix to interface names ||
 
 ----
 
-==InterfaceNamesStartWithI==
- For better recognition interface names should start with 'I'. Rename the interface!
-<p>This rule is defined by the following XPath expression:</p>
+== InterfaceNamesStartWithI ==
+
+For better recognition interface names should start with 'I'. Rename the interface!
+
+This rule is defined by the following XPath expression:
 {{{
 //ClassOrInterfaceDeclaration[@Interface='true' and not (starts-with(@Image, $prefix))]
 }}}
-<p>*Example:*</p>
+
+=== Example ===
 {{{
 public interface SomeInterface { }     // nok
 public interface SomeInterface { }     // nok
 public interface ISomeInterface { }    // ok
 public class SomeClass { }             // ok
 }}}
-<p>This rule has the following properties:</p>
+This rule has the following properties:
 || Name || Default value || Description ||
 || prefix || `I` || Mandatory prefix to interface names ||
 
 ----
 
-==!AtomWrapperInstantiation==
- In JDK 1.5, calling new Type() causes memory allocation. Type.valueOf() is more memory friendly.
-<p>This rule is defined by the following XPath expression:</p>
+== AtomWrapperInstantiation ==
+
+In JDK 1.5, calling new Type() causes memory allocation. Type.valueOf() is more memory friendly.
+
+This rule is defined by the following XPath expression:
 {{{
 //PrimaryPrefix/AllocationExpression[
   not (ArrayDimsAndInits) and 
@@ -181,7 +197,8 @@ public class SomeClass { }             // ok
   )
 ]
 }}}
-<p>*Example:*</p>
+
+=== Example ===
 {{{
 public class AtomWrapperInstantiationExample {
     Byte myByte = new Byte(1);    // bad
@@ -199,16 +216,19 @@ public class AtomWrapperInstantiationExample {
 
 ----
 
-==!CharInstantiation==
- In JDK 1.5, calling new Character() causes memory allocation. Character.valueOf() is more memory friendly.
-<p>This rule is defined by the following XPath expression:</p>
+== CharInstantiation ==
+
+In JDK 1.5, calling new Character() causes memory allocation. Character.valueOf() is more memory friendly.
+
+This rule is defined by the following XPath expression:
 {{{
 //PrimaryPrefix/AllocationExpression[ 
   not (ArrayDimsAndInits) and 
   ( ClassOrInterfaceType/@Image='Character' or ClassOrInterfaceType/@Image='java.lang.Character' )
 ]
 }}}
-<p>*Example:*</p>
+
+=== Example ===
 {{{
 public class CharInstantiationExample {
     Character char1 = new Character('x');     // bad
@@ -218,14 +238,17 @@ public class CharInstantiationExample {
 
 ----
 
-==!NonFinalFieldInException==
- Exceptions must be immutable, so the fields of an Exception must be declared as final.
-<p>This rule is defined by the following XPath expression:</p>
+== NonFinalFieldInException ==
+
+Exceptions must be immutable, so the fields of an Exception must be declared as final.
+
+This rule is defined by the following XPath expression:
 {{{
 //FieldDeclaration[ @Final='false' and 
                     ../../../../ClassOrInterfaceDeclaration[ends-with(@Image, 'Exception')] ]
 }}}
-<p>*Example:*</p>
+
+=== Example ===
 {{{
 public class BadException extends Exception {
     private static long serialVersionUID = 1900926677490660714L; // Not ok - must be final!
@@ -238,9 +261,11 @@ public class BadException extends Exception {
 
 ----
 
-==!AvoidPrivateGetterAndSetter==
- Instead of using private getter or setter, we use the member variable instead. It's easier to read and saves lines of code.
-<p>This rule is defined by the following XPath expression:</p>
+== AvoidPrivateGetterAndSetter ==
+
+Instead of using private getter or setter, we use the member variable instead. It's easier to read and saves lines of code.
+
+This rule is defined by the following XPath expression:
 {{{
 //MethodDeclaration [ 
   @Private='true' and 
@@ -264,7 +289,8 @@ public class BadException extends Exception {
   )
 ]
 }}}
-<p>*Example:*</p>
+
+=== Example ===
 {{{
 class AvoidPrivateGetterAndSetterExample {
    String myVariable;
@@ -278,13 +304,16 @@ class AvoidPrivateGetterAndSetterExample {
 
 ----
 
-==!MembersMustBePrivate==
- Members must be private, except static final constants. Change Member to private and create getter and/or setter to access value/s.
-<p>This rule is defined by the following XPath expression:</p>
+== MembersMustBePrivate ==
+
+Members must be private, except static final constants. Change Member to private and create getter and/or setter to access value/s.
+
+This rule is defined by the following XPath expression:
 {{{
 //FieldDeclaration[@Private='false' and (@Static='false' or @Final='false')]
 }}}
-<p>*Example:*</p>
+
+=== Example ===
 {{{
 public class MembersMustBePrivateExample {
    public int z1 = 1;      WRONG must be private
@@ -302,23 +331,29 @@ public class MembersMustBePrivateExample {
 
 ----
 
-==!SignatureDeclareThrowsException==
- It is unclear which exceptions that can be thrown from the methods. It might be difficult to document and understand the vague interfaces. Use either a class derived from `RuntimeException` or a checked exception.
-<p>This rule is defined by the following Java class: [https://code.google.com/p/code-cop-code/source/browse/src/main/java/org/codecop/pmd/rule/ExceptionSignatureDeclaration.java?repo=pmd-rules org.codecop.pmd.rule.ExceptionSignatureDeclaration]</p>
-<p>*Example:*</p>
+== SignatureDeclareThrowsException ==
+
+It is unclear which exceptions that can be thrown from the methods. It might be difficult to document and understand the vague interfaces. Use either a class derived from `RuntimeException` or a checked exception.
+
+This rule is defined by the following Java class: [#{classname}](#{href})
+
+=== Example ===
 {{{
 public void methodThrowingException() throws Exception { }
 }}}
-<p>This rule has the following properties:</p>
+This rule has the following properties:
 || Name || Default value || Description ||
 || ignoreTests || `false` || Ignore test methods ||
 
 ----
 
-==!ClassNamingConventions==
- Class names should always begin with an upper case character, and should not contain underscores (but _Stub or _Core) or dollar signs. Class names should not be uppercase only.
-<p>This rule is defined by the following Java class: [https://code.google.com/p/code-cop-code/source/browse/src/main/java/org/codecop/pmd/rule/ClassNamingConventions.java?repo=pmd-rules org.codecop.pmd.rule.ClassNamingConventions]</p>
-<p>*Example:*</p>
+== ClassNamingConventions ==
+
+Class names should always begin with an upper case character, and should not contain underscores (but _Stub or _Core) or dollar signs. Class names should not be uppercase only.
+
+This rule is defined by the following Java class: [#{classname}](#{href})
+
+=== Example ===
 {{{
 public class FOOBAR {}   // bad
 public class Foo_Bar {}  // bad
@@ -328,15 +363,17 @@ public class URI {}      // ok - short abbrev
 public class Foo_Stub {} // ok - created by RMI compiler
 public class Foo_Core {} // ok - Generation Gap Pattern
 }}}
-<p>This rule has the following properties:</p>
+This rule has the following properties:
 || Name || Default value || Description ||
 || upperCaseLen || `3` || Allowed length of upper case only names ||
 
 ----
 
-==!LoggerHasWrongCategory==
- Logger is created for another category than the enclosing class. This is a typical copy-paste error.
-<p>This rule is defined by the following XPath expression:</p>
+== LoggerHasWrongCategory ==
+
+Logger is created for another category than the enclosing class. This is a typical copy-paste error.
+
+This rule is defined by the following XPath expression:
 {{{
 //ClassOrInterfaceDeclaration[not (
   //PrimaryExpression[//PrimaryPrefix/Name/@Image='Logger.getLogger']
@@ -344,7 +381,8 @@ public class Foo_Core {} // ok - Generation Gap Pattern
   )
 ]
 }}}
-<p>*Example:*</p>
+
+=== Example ===
 {{{
 class GoodExample {
    private final Logger log = Logger.getLogger(GoodExample.class);
@@ -356,10 +394,13 @@ class BadExample {
 
 ----
 
-==!AvoidThrowingCheckedException==
- Avoid throwing checked Exceptions - it's considered noise.
-<p>This rule is defined by the following Java class: [https://code.google.com/p/code-cop-code/source/browse/src/main/java/org/codecop/pmd/rule/AvoidThrowingCheckedException.java?repo=pmd-rules org.codecop.pmd.rule.AvoidThrowingCheckedException]</p>
-<p>*Example:*</p>
+== AvoidThrowingCheckedException ==
+
+Avoid throwing checked Exceptions - it's considered noise.
+
+This rule is defined by the following Java class: [#{classname}](#{href})
+
+=== Example ===
 {{{
 public class Foo {
   void bar() throws IOException {
@@ -370,15 +411,18 @@ public class Foo {
 
 ----
 
-==!ShortVariableCustom==
- Detects when a field, local, or parameter has a very short name.
-<p>This rule is defined by the following XPath expression:</p>
+== ShortVariableCustom ==
+
+Detects when a field, local, or parameter has a very short name.
+
+This rule is defined by the following XPath expression:
 {{{
 //VariableDeclaratorId[string-length(@Image) < $minLen]
   [not(ancestor::ForInit)]
   [not((ancestor::FormalParameter) and (ancestor::TryStatement))]
 }}}
-<p>*Example:*</p>
+
+=== Example ===
 {{{
 public class Something {
   private int q = 15; // VIOLATION - Field
@@ -390,19 +434,22 @@ public class Something {
   }
 }
 }}}
-<p>This rule has the following properties:</p>
+This rule has the following properties:
 || Name || Default value || Description ||
 || minLen || `3` || Minimal length of variable names ||
 
 ----
 
-==!DontImportWild==
- Do not use wildcard imports such as java.net.*.
-<p>This rule is defined by the following XPath expression:</p>
+== DontImportWild ==
+
+Do not use wildcard imports such as java.net.*.
+
+This rule is defined by the following XPath expression:
 {{{
 /ImportDeclaration[@PackageName=@ImportedName]
 }}}
-<p>*Example:*</p>
+
+=== Example ===
 {{{
 import java.net.*; // is bad
 import java.net.URL; // is better
@@ -410,14 +457,17 @@ import java.net.URL; // is better
 
 ----
 
-==!PrivateInjections==
- Set all injected fields to private.
-<p>This rule is defined by the following XPath expression:</p>
+== PrivateInjections ==
+
+Set all injected fields to private.
+
+This rule is defined by the following XPath expression:
 {{{
 //ClassOrInterfaceBodyDeclaration[contains(Annotation//Name/@Image, 'Inject') and 
                                   contains(FieldDeclaration/@Private, 'false')]
 }}}
-<p>*Example:*</p>
+
+=== Example ===
 {{{
 @Inject
 public String badParameter; // is bad
@@ -428,10 +478,13 @@ private String goodParameter; // is better
 
 ----
 
-==JUnitTestsShouldIncludeAssertOrVerify==
- JUnit tests should include at least one assertion. This makes the tests more robust, and using assert with messages provide the developer a clearer idea of what the test does.
-<p>This rule is defined by the following Java class: [https://code.google.com/p/code-cop-code/source/browse/src/main/java/org/codecop/pmd/rule/JUnitTestsShouldIncludeAssertOrVerify.java?repo=pmd-rules org.codecop.pmd.rule.JUnitTestsShouldIncludeAssertOrVerify]</p>
-<p>*Example:*</p>
+== JUnitTestsShouldIncludeAssertOrVerify ==
+
+JUnit tests should include at least one assertion. This makes the tests more robust, and using assert with messages provide the developer a clearer idea of what the test does.
+
+This rule is defined by the following Java class: [#{classname}](#{href})
+
+=== Example ===
 {{{
 public class Foo extends TestCase {
   public void testSomething() {
@@ -445,31 +498,37 @@ public class Foo extends TestCase {
 
 ----
 
-==!PrimitiveObsession==
- You are likely using primitive data types to represent domain ideas. For example, a String to represent a message, an Integer to represent an amount of money, or a Struct/Dictionary/Hash to represent a specific object. You should introduce a `ValueObject` in place of the primitive data.
-<p>This rule is defined by the following Java class: [https://code.google.com/p/code-cop-code/source/browse/src/main/java/org/codecop/pmd/rule/PrimitiveObsession.java?repo=pmd-rules org.codecop.pmd.rule.PrimitiveObsession]</p>
-<p>*Example:*</p>
+== PrimitiveObsession ==
+
+You are likely using primitive data types to represent domain ideas. For example, a String to represent a message, an Integer to represent an amount of money, or a Struct/Dictionary/Hash to represent a specific object. You should introduce a `ValueObject` in place of the primitive data.
+
+This rule is defined by the following Java class: [#{classname}](#{href})
+
+=== Example ===
 {{{
 class BadObject {
    public void badVoidMethod(String a, String b) { };
    public String badMixedMethod(Date when) { };
 }
 }}}
-<p>This rule has the following properties:</p>
+This rule has the following properties:
 || Name || Default value || Description ||
 || allowObject || `true` || Allow plain java.lang.Object ||
 || checkConstructors || `false` || Check public constructors for more than one primitive ||
 
 ----
 
-==!MutableException==
- Exception instances should represent an error condition. Having non final fields allows the state to be modified by accident and therefore mask the original condition.
-<p>This rule is defined by the following XPath expression:</p>
+== MutableException ==
+
+Exception instances should represent an error condition. Having non final fields allows the state to be modified by accident and therefore mask the original condition.
+
+This rule is defined by the following XPath expression:
 {{{
 //FieldDeclaration[@Final='false' and 
                    ../../..[ends-with(@Image,'Exception') or ends-with(@Image,'Error')]]
 }}}
-<p>*Example:*</p>
+
+=== Example ===
 {{{
 public class ChannelException {
    private final String channel; // ok
@@ -483,9 +542,11 @@ public class ChannelPolicyError {
 
 ----
 
-==!OneLevelOfIntention==
- Use only one level of intention per method. You cannot use if, loops or trys more than once in a method. If used they need to be the first/outer statement of the method. This enforces SRP split on method level. This is rule 1 of Object Calisthenics.
-<p>This rule is defined by the following XPath expression:</p>
+== OneLevelOfIntention ==
+
+Use only one level of intention per method. You cannot use if, loops or trys more than once in a method. If used they need to be the first/outer statement of the method. This enforces SRP split on method level. This is rule 1 of Object Calisthenics.
+
+This rule is defined by the following XPath expression:
 {{{
 //MethodDeclaration[
         count( descendant::IfStatement | descendant::SwitchStatement | descendant::TryStatement |
@@ -496,7 +557,8 @@ public class ChannelPolicyError {
                 ]
     ]
 }}}
-<p>*Example:*</p>
+
+=== Example ===
 {{{
 public class Foo {
     public void okBecauseOneBlock() {
@@ -514,9 +576,11 @@ public class Foo {
 
 ----
 
-==!FirstClassCollections==
- Each collection gets wrapped in its own class, so now behaviors related to the collection have a home. Constants do not count. This is rule 4 of Object Calisthenics.
-<p>This rule is defined by the following XPath expression:</p>
+== FirstClassCollections ==
+
+Each collection gets wrapped in its own class, so now behaviors related to the collection have a home. Constants do not count. This is rule 4 of Object Calisthenics.
+
+This rule is defined by the following XPath expression:
 {{{
 //FieldDeclaration[ 
         ( @Array='true' or
@@ -527,7 +591,8 @@ public class Foo {
         count( //FieldDeclaration[@Static='false' or @Final='false'] ) > 1
     ]
 }}}
-<p>*Example:*</p>
+
+=== Example ===
 {{{
 public class FooMap {
     private Map map; // ok
