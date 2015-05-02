@@ -1,3 +1,1 @@
-== PMD Rules - Rule Sets ==
-
 <<toc / 2>>
