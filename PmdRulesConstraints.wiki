@@ -74,13 +74,13 @@ This rule is defined by the following XPath expression:
 #!java
 
 public void main() {
-        for (int i = 0; i < 3; i++) { }
+    for (int i = 0; i < 3; i++) { }
 
-        int i = 0;
-        while (i < 3) { i++; }
+    int i = 0;
+    while (i < 3) { i++; }
 
-        do { } while (false);
-    }
+    do { } while (false);
+}
 }}}
 
 

@@ -49,7 +49,7 @@ public class JumbledIteratorExample {
 This rule is defined by the following XPath expression:
 {{{
 //FormalParameters/FormalParameter/VariableDeclaratorId[
-  (not (starts-with(@Image, $prefix))) or 
+  (not (starts-with(@Image, $prefix))) or
   (not (substring(@Image, 2, 1)=upper-case(substring(@Image, 2, 1))) )
 ]
 }}}
@@ -154,7 +154,7 @@ class BadTestCase extends TestCase {
 
 This rule is defined by the following XPath expression:
 {{{
-//ClassOrInterfaceDeclaration[@Interface='true' and 
+//ClassOrInterfaceDeclaration[@Interface='true' and
                               not (ends-with(@Image, $suffix))]
 }}}
 
@@ -208,7 +208,7 @@ This rule has the following properties:
 This rule is defined by the following XPath expression:
 {{{
 //PrimaryPrefix/AllocationExpression[
-  not (ArrayDimsAndInits) and 
+  not (ArrayDimsAndInits) and
   (
     ClassOrInterfaceType/@Image='Byte' or ClassOrInterfaceType/@Image='java.lang.Byte' or
     ClassOrInterfaceType/@Image='Short' or ClassOrInterfaceType/@Image='java.lang.Short' or
@@ -227,7 +227,7 @@ public class AtomWrapperInstantiationExample {
     Byte myByte = new Byte(1);    // bad
     Byte byte2 = Byte.valueOf(1); // ok
     Short myshort = new Short(20);       // bad
-    Short myshort2 = Short.valueOf(20);  // ok 
+    Short myshort2 = Short.valueOf(20);  // ok
     Integer integer = new Integer(4);      // bad
     Integer integer2 = Integer.valueOf(4); // ok
     Long myLong = new Long(10000000);       // bad
@@ -246,8 +246,8 @@ public class AtomWrapperInstantiationExample {
 
 This rule is defined by the following XPath expression:
 {{{
-//PrimaryPrefix/AllocationExpression[ 
-  not (ArrayDimsAndInits) and 
+//PrimaryPrefix/AllocationExpression[
+  not (ArrayDimsAndInits) and
   ( ClassOrInterfaceType/@Image='Character' or ClassOrInterfaceType/@Image='java.lang.Character' )
 ]
 }}}
@@ -271,7 +271,7 @@ public class CharInstantiationExample {
 
 This rule is defined by the following XPath expression:
 {{{
-//FieldDeclaration[ @Final='false' and 
+//FieldDeclaration[ @Final='false' and
                     ../../../../ClassOrInterfaceDeclaration[ends-with(@Image, 'Exception')] ]
 }}}
 
@@ -297,23 +297,23 @@ public class BadException extends Exception {
 
 This rule is defined by the following XPath expression:
 {{{
-//MethodDeclaration [ 
-  @Private='true' and 
-  @Synchronized='false' and 
+//MethodDeclaration [
+  @Private='true' and
+  @Synchronized='false' and
   count(Block/BlockStatement)=1 and
   (
      (
         MethodDeclarator[starts-with(@Image,'set')] and
-        MethodDeclarator/FormalParameters[count(FormalParameter)=1] and 
-        ResultType[count(Type)=0] and 
+        MethodDeclarator/FormalParameters[count(FormalParameter)=1] and
+        ResultType[count(Type)=0] and
         Block/BlockStatement/Statement/StatementExpression/Expression/PrimaryExpression[
            count(PrimarySuffix/Arguments)=0
         ] and //AssignmentOperator[@Image='=']
      ) or (
-        MethodDeclarator[starts-with(@Image,'get') or starts-with(@Image,'is')] and 
-        MethodDeclarator/FormalParameters[count(FormalParameter)=0] and 
-        ResultType/Type[count(ReferenceType)=1] and 
-        Block/BlockStatement/Statement/ReturnStatement/Expression/PrimaryExpression[count(PrimarySuffix)=0] and 
+        MethodDeclarator[starts-with(@Image,'get') or starts-with(@Image,'is')] and
+        MethodDeclarator/FormalParameters[count(FormalParameter)=0] and
+        ResultType/Type[count(ReferenceType)=1] and
+        Block/BlockStatement/Statement/ReturnStatement/Expression/PrimaryExpression[count(PrimarySuffix)=0] and
         count(Block/BlockStatement/Statement/ReturnStatement)=1
      )
   )
@@ -351,17 +351,17 @@ This rule is defined by the following XPath expression:
 #!java
 
 public class MembersMustBePrivateExample {
-   public int z1 = 1;      WRONG must be private
-   private int z2 = 2;     OK its private (without static and final)
-   protected int z3;       WRONG must be private
+   public int z1 = 1;      // WRONG must be private
+   private int z2 = 2;     // OK its private (without static and final)
+   protected int z3;       // WRONG must be private
 
-   public static int z4 = 1;     WRONG final is missing
-   private static int z5 = 2;    OK its private (with static)
-   protected static int z6 = 3;  WRONG final is missing
+   public static int z4 = 1;     // WRONG final is missing
+   private static int z5 = 2;    // OK its private (with static)
+   protected static int z6 = 3;  // WRONG final is missing
 
-   public static final int z7 = 1;     OK because static + final
-   private static final int z8 = 2;    OK its private (with static + final)
-   protected static final int z9 = 3;  OK because static + final
+   public static final int z7 = 1;     // OK because static + final
+   private static final int z8 = 2;    // OK its private (with static + final)
+   protected static final int z9 = 3;  // OK because static + final
 }}}
 
 
@@ -520,7 +520,7 @@ import java.net.URL; // is better
 
 This rule is defined by the following XPath expression:
 {{{
-//ClassOrInterfaceBodyDeclaration[contains(Annotation//Name/@Image, 'Inject') and 
+//ClassOrInterfaceBodyDeclaration[contains(Annotation//Name/@Image, 'Inject') and
                                   contains(FieldDeclaration/@Private, 'false')]
 }}}
 
@@ -550,10 +550,10 @@ This rule is defined by the following Java class: [[https://bitbucket.org/pkofle
 
 public class Foo extends TestCase {
   public void testSomething() {
-      Bar b = findBar();
-  // This is better than having a NullPointerException
-  // assertNotNull("bar not found", b);
-  b.work();
+    Bar b = findBar();
+    // This is better than having a NullPointerException
+    // assertNotNull("bar not found", b);
+    b.work();
   }
 }
 }}}
@@ -591,7 +591,7 @@ This rule has the following properties:
 
 This rule is defined by the following XPath expression:
 {{{
-//FieldDeclaration[@Final='false' and 
+//FieldDeclaration[@Final='false' and
                    ../../..[ends-with(@Image,'Exception') or ends-with(@Image,'Error')]]
 }}}
 
@@ -621,7 +621,7 @@ This rule is defined by the following XPath expression:
 //MethodDeclaration[
         count( descendant::IfStatement | descendant::SwitchStatement | descendant::TryStatement |
                descendant::ForStatement | descendant::WhileStatement | descendant::DoStatement ) > 1
-        or Block/BlockStatement[ 
+        or Block/BlockStatement[
             count( Statement[IfStatement | SwitchStatement | TryStatement | ForStatement | WhileStatement | DoStatement] ) > 0 and
             count( parent::Block/BlockStatement ) > 1
                 ]
@@ -635,13 +635,13 @@ This rule is defined by the following XPath expression:
 public class Foo {
     public void okBecauseOneBlock() {
         if (true) {
-            // ok, only one block  
-        } 
+            // ok, only one block
+        }
     }
     public void failBecauseNested() {
         if (true) {
             while(true) {  }
-        } 
+        }
     }
 }
 }}}
@@ -655,11 +655,11 @@ public class Foo {
 
 This rule is defined by the following XPath expression:
 {{{
-//FieldDeclaration[ 
+//FieldDeclaration[
         ( @Array='true' or
           Type[@TypeImage='List' or @TypeImage='Set' or @TypeImage='SortedSet' or @TypeImage='NavigableSet' or
-               @TypeImage='Map' or @TypeImage='SortedMap' or @TypeImage='NavigableMap' or 
-               @TypeImage='Collection' or @TypeImage='Deque' or @TypeImage='Queue' ] 
+               @TypeImage='Map' or @TypeImage='SortedMap' or @TypeImage='NavigableMap' or
+               @TypeImage='Collection' or @TypeImage='Deque' or @TypeImage='Queue' ]
         ) and
         count( //FieldDeclaration[@Static='false' or @Final='false'] ) > 1
     ]

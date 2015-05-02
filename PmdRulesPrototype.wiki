@@ -102,7 +102,7 @@ public class CommitInDBLayerExample {
 
    public void methodOne() {
       Connection con = getConnection();
-      con.commit(); 
+      con.commit();
       System.out.println("we did it");
    }
    public void methodTwo() {
@@ -111,7 +111,7 @@ public class CommitInDBLayerExample {
    }
    public void methodThree() {
       // would be ok, but may warn as well
-      other.commit(bla); 
+      other.commit(bla);
    }
    public void okOne() {
       int commit;
@@ -141,7 +141,7 @@ This rule has the following properties:
 This rule is defined by the following XPath expression:
 {{{
 //PrimaryExpression[
-   ( PrimaryPrefix/Name[ends-with(@Image, $method)] or PrimarySuffix[ends-with(@Image, $method)] ) 
+   ( PrimaryPrefix/Name[ends-with(@Image, $method)] or PrimarySuffix[ends-with(@Image, $method)] )
    and
    //PackageDeclaration[Name[ not (ends-with(@Image, $package)) ]]
 ]
@@ -157,12 +157,12 @@ public class BadGuy {
 
    public void method() {
       Object con = getObject();
-      con.run4Test(); 
-      int result = con.run4Test(params); 
+      con.run4Test();
+      int result = con.run4Test(params);
       System.out.println("we did it");
 
       getObject().run4Test();
-      int res = getObject().run4Test(params); 
+      int res = getObject().run4Test(params);
       System.out.println("we did it again");
    }
 
@@ -184,8 +184,8 @@ This rule has the following properties:
 
 This rule is defined by the following XPath expression:
 {{{
-//ClassOrInterfaceBody[ 
-  count(//VariableDeclarator[parent::FieldDeclaration][../Type/ReferenceType/ClassOrInterfaceType[@Image=$logger]]) > 1 
+//ClassOrInterfaceBody[
+  count(//VariableDeclarator[parent::FieldDeclaration][../Type/ReferenceType/ClassOrInterfaceType[@Image=$logger]]) > 1
 ]
 }}}
 
@@ -215,8 +215,8 @@ This rule has the following properties:
 This rule is defined by the following XPath expression:
 {{{
 //VariableDeclarator[parent::FieldDeclaration][
-  ../Type/ReferenceType/ClassOrInterfaceType[@Image=$logger] and 
-  ( ..[@Final='false'] or ..[@Static='false'] or .. [@Private='false'] ) 
+  ../Type/ReferenceType/ClassOrInterfaceType[@Image=$logger] and
+  ( ..[@Final='false'] or ..[@Static='false'] or .. [@Private='false'] )
 ]
 }}}
 
@@ -256,7 +256,7 @@ public class AdWorxChannelPolicy {
    private boolean showIfSearchedInRegion; // not ok
 }
 // other class
-public class AdWorxChannelPolicyKey { 
+public class AdWorxChannelPolicyKey {
    private final String channel;  // ok
    private boolean showIfSearchedInRegion; // ok
 }
@@ -283,7 +283,7 @@ This rule is defined by the following XPath expression:
 #!java
 
 class MyClass extends OtherClass {
-   public void myMethod() { 
+   public void myMethod() {
       try {
          // ...
          throw new org.codecop.HBDException("..."); // "throw new HBDException" is not allowed!
@@ -309,10 +309,10 @@ This rule has the following properties:
 This rule is defined by the following XPath expression:
 {{{
 //ClassOrInterfaceDeclaration[
-  ends-with(@Image, $suffix) and 
+  ends-with(@Image, $suffix) and
   not (ends-with(@Image,'HelperAction')) and
   @Abstract='false' and
-  count(//MethodDeclarator[@Image=$method])=0 
+  count(//MethodDeclarator[@Image=$method])=0
 ]
 }}}
 
@@ -342,9 +342,9 @@ This rule has the following properties:
 This rule is defined by the following XPath expression:
 {{{
 //ClassOrInterfaceDeclaration[
-   not (ends-with(@Image, $suffix)) and 
-   not (ends-with(@Image, 'TestManuell')) and 
-   not (@Image='TCInit') and 
+   not (ends-with(@Image, $suffix)) and
+   not (ends-with(@Image, 'TestManuell')) and
+   not (@Image='TCInit') and
    @Abstract='false' and
    //PackageDeclaration[Name[ ends-with(@Image, $package) ]]
 ]
@@ -356,7 +356,7 @@ This rule is defined by the following XPath expression:
 
 package some.junit;
 
-class BadTestClass { 
+class BadTestClass {
   // this does not end with Test
 }
 
@@ -384,9 +384,9 @@ This rule has the following properties:
 This rule is defined by the following XPath expression:
 {{{
 //AllocationExpression[
-   ends-with(ClassOrInterfaceType/@Image, $suffix) and 
+   ends-with(ClassOrInterfaceType/@Image, $suffix) and
    (count(ArrayDimsAndInits)=0) and
-   not (//ClassOrInterfaceDeclaration/@Image=ClassOrInterfaceType/@Image) 
+   not (//ClassOrInterfaceDeclaration/@Image=ClassOrInterfaceType/@Image)
 ]
 }}}
 
