@@ -6,7 +6,7 @@ Mix of rules for various bugs and conventions. Some of these should really be in
 
 == JumbledIterator ==
 
-The used Iterator for the 'exit expression' in a for loop does not match the 'declaration expression', most likely this is not intended.
+  The used Iterator for the 'exit expression' in a for loop does not match the 'declaration expression', most likely this is not intended.
 
 This rule is defined by the following XPath expression:
 {{{
@@ -22,8 +22,10 @@ This rule is defined by the following XPath expression:
 ]
 }}}
 
-=== Example ===
+=== Example: ===
 {{{
+#!java
+
 public class JumbledIteratorExample {
    public void someMethod() {
       for (int i = 0; i < ab.size(); i++) { } // ok
@@ -37,11 +39,12 @@ public class JumbledIteratorExample {
 }
 }}}
 
+
 ----
 
 == ParameterNameWithP ==
 
-All parameters of methods and constructors are required to be named like pXyz. Use Ctrl-1 to local rename it.
+  All parameters of methods and constructors are required to be named like pXyz. Use Ctrl-1 to local rename it.
 
 This rule is defined by the following XPath expression:
 {{{
@@ -51,8 +54,10 @@ This rule is defined by the following XPath expression:
 ]
 }}}
 
-=== Example ===
+=== Example: ===
 {{{
+#!java
+
 class ParameterNameWithPExample {
    public SomeClass(String newNo) { } // wrong
    public SomeClass(int pYes) { }
@@ -64,15 +69,17 @@ class ParameterNameWithPExample {
    }
 }
 }}}
+
 This rule has the following properties:
-|| Name || Default value || Description ||
-|| prefix || `p` || Mandatory prefix to parameter names ||
+
+|=Heading Name |=Heading Default value |=Heading Description |
+| prefix | 'p' | Mandatory prefix to parameter names |
 
 ----
 
 == UnintendedEnvUsage ==
 
-The methods getBoolean, getInteger and getLong read from environment (System Properties) and do not parse. Use Integer.parseInt() instead.
+  The methods getBoolean, getInteger and getLong read from environment (System Properties) and do not parse. Use Integer.parseInt() instead.
 
 This rule is defined by the following XPath expression:
 {{{
@@ -83,8 +90,10 @@ This rule is defined by the following XPath expression:
 ]
 }}}
 
-=== Example ===
+=== Example: ===
 {{{
+#!java
+
 class UnintendedEnvUsageExample {
    public void someMethod() {
       Boolean a = Boolean.getBoolean("true"); // does not work
@@ -95,11 +104,12 @@ class UnintendedEnvUsageExample {
 }
 }}}
 
+
 ----
 
 == JunitSetupDoesNotCallSuper ==
 
-The framework methods setUp() and tearDown() of JUnit's Testcase must always call super.setUp() and super.tearDown() to enable proper preparing and cleaning of resources.
+  The framework methods setUp() and tearDown() of JUnit's Testcase must always call super.setUp() and super.tearDown() to enable proper preparing and cleaning of resources.
 
 This rule is defined by the following XPath expression:
 {{{
@@ -119,8 +129,10 @@ This rule is defined by the following XPath expression:
 ]
 }}}
 
-=== Example ===
+=== Example: ===
 {{{
+#!java
+
 class BadTestCase extends TestCase {
    protected void setUp() throws Exception {
       // super.setUp(); - is missing
@@ -133,11 +145,12 @@ class BadTestCase extends TestCase {
 }
 }}}
 
+
 ----
 
 == InterfaceNamesEndWithIF ==
 
-For better recognition interface names should end with 'IF'. Rename the interface!
+  For better recognition interface names should end with 'IF'. Rename the interface!
 
 This rule is defined by the following XPath expression:
 {{{
@@ -145,44 +158,52 @@ This rule is defined by the following XPath expression:
                               not (ends-with(@Image, $suffix))]
 }}}
 
-=== Example ===
+=== Example: ===
 {{{
+#!java
+
 public interface SomeInterface { }     // nok
 public interface SomeInterfaceF { }    // nok
 public interface SomeInterfaceIF { }   // ok
 public class SomeClass { }             // ok
 }}}
+
 This rule has the following properties:
-|| Name || Default value || Description ||
-|| suffix || `IF` || Mandatory suffix to interface names ||
+
+|=Heading Name |=Heading Default value |=Heading Description |
+| suffix | 'IF' | Mandatory suffix to interface names |
 
 ----
 
 == InterfaceNamesStartWithI ==
 
-For better recognition interface names should start with 'I'. Rename the interface!
+  For better recognition interface names should start with 'I'. Rename the interface!
 
 This rule is defined by the following XPath expression:
 {{{
 //ClassOrInterfaceDeclaration[@Interface='true' and not (starts-with(@Image, $prefix))]
 }}}
 
-=== Example ===
+=== Example: ===
 {{{
+#!java
+
 public interface SomeInterface { }     // nok
 public interface SomeInterface { }     // nok
 public interface ISomeInterface { }    // ok
 public class SomeClass { }             // ok
 }}}
+
 This rule has the following properties:
-|| Name || Default value || Description ||
-|| prefix || `I` || Mandatory prefix to interface names ||
+
+|=Heading Name |=Heading Default value |=Heading Description |
+| prefix | 'I' | Mandatory prefix to interface names |
 
 ----
 
 == AtomWrapperInstantiation ==
 
-In JDK 1.5, calling new Type() causes memory allocation. Type.valueOf() is more memory friendly.
+  In JDK 1.5, calling new Type() causes memory allocation. Type.valueOf() is more memory friendly.
 
 This rule is defined by the following XPath expression:
 {{{
@@ -198,8 +219,10 @@ This rule is defined by the following XPath expression:
 ]
 }}}
 
-=== Example ===
+=== Example: ===
 {{{
+#!java
+
 public class AtomWrapperInstantiationExample {
     Byte myByte = new Byte(1);    // bad
     Byte byte2 = Byte.valueOf(1); // ok
@@ -214,11 +237,12 @@ public class AtomWrapperInstantiationExample {
 }
 }}}
 
+
 ----
 
 == CharInstantiation ==
 
-In JDK 1.5, calling new Character() causes memory allocation. Character.valueOf() is more memory friendly.
+  In JDK 1.5, calling new Character() causes memory allocation. Character.valueOf() is more memory friendly.
 
 This rule is defined by the following XPath expression:
 {{{
@@ -228,19 +252,22 @@ This rule is defined by the following XPath expression:
 ]
 }}}
 
-=== Example ===
+=== Example: ===
 {{{
+#!java
+
 public class CharInstantiationExample {
     Character char1 = new Character('x');     // bad
     Character char2 = Character.valueOf('x'); // ok
 }
 }}}
 
+
 ----
 
 == NonFinalFieldInException ==
 
-Exceptions must be immutable, so the fields of an Exception must be declared as final.
+  Exceptions must be immutable, so the fields of an Exception must be declared as final.
 
 This rule is defined by the following XPath expression:
 {{{
@@ -248,8 +275,10 @@ This rule is defined by the following XPath expression:
                     ../../../../ClassOrInterfaceDeclaration[ends-with(@Image, 'Exception')] ]
 }}}
 
-=== Example ===
+=== Example: ===
 {{{
+#!java
+
 public class BadException extends Exception {
     private static long serialVersionUID = 1900926677490660714L; // Not ok - must be final!
     private String state;                                        // Not ok - must be final!
@@ -259,11 +288,12 @@ public class BadException extends Exception {
 }
 }}}
 
+
 ----
 
 == AvoidPrivateGetterAndSetter ==
 
-Instead of using private getter or setter, we use the member variable instead. It's easier to read and saves lines of code.
+  Instead of using private getter or setter, we use the member variable instead. It's easier to read and saves lines of code.
 
 This rule is defined by the following XPath expression:
 {{{
@@ -290,8 +320,10 @@ This rule is defined by the following XPath expression:
 ]
 }}}
 
-=== Example ===
+=== Example: ===
 {{{
+#!java
+
 class AvoidPrivateGetterAndSetterExample {
    String myVariable;
    private void setMyVariable(String pMyVariable) {    // useless
@@ -302,19 +334,22 @@ class AvoidPrivateGetterAndSetterExample {
 }
 }}}
 
+
 ----
 
 == MembersMustBePrivate ==
 
-Members must be private, except static final constants. Change Member to private and create getter and/or setter to access value/s.
+  Members must be private, except static final constants. Change Member to private and create getter and/or setter to access value/s.
 
 This rule is defined by the following XPath expression:
 {{{
 //FieldDeclaration[@Private='false' and (@Static='false' or @Final='false')]
 }}}
 
-=== Example ===
+=== Example: ===
 {{{
+#!java
+
 public class MembersMustBePrivateExample {
    public int z1 = 1;      WRONG must be private
    private int z2 = 2;     OK its private (without static and final)
@@ -329,32 +364,39 @@ public class MembersMustBePrivateExample {
    protected static final int z9 = 3;  OK because static + final
 }}}
 
+
 ----
 
 == SignatureDeclareThrowsException ==
 
-It is unclear which exceptions that can be thrown from the methods. It might be difficult to document and understand the vague interfaces. Use either a class derived from `RuntimeException` or a checked exception.
+  It is unclear which exceptions that can be thrown from the methods. It might be difficult to document and understand the vague interfaces. Use either a class derived from `RuntimeException` or a checked exception.
 
-This rule is defined by the following Java class: [#{classname}](#{href})
+This rule is defined by the following Java class: [[https://bitbucket.org/pkofler/pmd-rules/src/tip/src/main/java/org/codecop/pmd/rule/ExceptionSignatureDeclaration.java|org.codecop.pmd.rule.ExceptionSignatureDeclaration]]
 
-=== Example ===
+=== Example: ===
 {{{
+#!java
+
 public void methodThrowingException() throws Exception { }
 }}}
+
 This rule has the following properties:
-|| Name || Default value || Description ||
-|| ignoreTests || `false` || Ignore test methods ||
+
+|=Heading Name |=Heading Default value |=Heading Description |
+| ignoreTests | 'false' | Ignore test methods |
 
 ----
 
 == ClassNamingConventions ==
 
-Class names should always begin with an upper case character, and should not contain underscores (but _Stub or _Core) or dollar signs. Class names should not be uppercase only.
+  Class names should always begin with an upper case character, and should not contain underscores (but _Stub or _Core) or dollar signs. Class names should not be uppercase only.
 
-This rule is defined by the following Java class: [#{classname}](#{href})
+This rule is defined by the following Java class: [[https://bitbucket.org/pkofler/pmd-rules/src/tip/src/main/java/org/codecop/pmd/rule/ClassNamingConventions.java|org.codecop.pmd.rule.ClassNamingConventions]]
 
-=== Example ===
+=== Example: ===
 {{{
+#!java
+
 public class FOOBAR {}   // bad
 public class Foo_Bar {}  // bad
 public class Foo$Bar {}  // bad
@@ -363,15 +405,17 @@ public class URI {}      // ok - short abbrev
 public class Foo_Stub {} // ok - created by RMI compiler
 public class Foo_Core {} // ok - Generation Gap Pattern
 }}}
+
 This rule has the following properties:
-|| Name || Default value || Description ||
-|| upperCaseLen || `3` || Allowed length of upper case only names ||
+
+|=Heading Name |=Heading Default value |=Heading Description |
+| upperCaseLen | '3' | Allowed length of upper case only names |
 
 ----
 
 == LoggerHasWrongCategory ==
 
-Logger is created for another category than the enclosing class. This is a typical copy-paste error.
+  Logger is created for another category than the enclosing class. This is a typical copy-paste error.
 
 This rule is defined by the following XPath expression:
 {{{
@@ -382,8 +426,10 @@ This rule is defined by the following XPath expression:
 ]
 }}}
 
-=== Example ===
+=== Example: ===
 {{{
+#!java
+
 class GoodExample {
    private final Logger log = Logger.getLogger(GoodExample.class);
 }
@@ -392,16 +438,19 @@ class BadExample {
 }
 }}}
 
+
 ----
 
 == AvoidThrowingCheckedException ==
 
-Avoid throwing checked Exceptions - it's considered noise.
+  Avoid throwing checked Exceptions - it's considered noise.
 
-This rule is defined by the following Java class: [#{classname}](#{href})
+This rule is defined by the following Java class: [[https://bitbucket.org/pkofler/pmd-rules/src/tip/src/main/java/org/codecop/pmd/rule/AvoidThrowingCheckedException.java|org.codecop.pmd.rule.AvoidThrowingCheckedException]]
 
-=== Example ===
+=== Example: ===
 {{{
+#!java
+
 public class Foo {
   void bar() throws IOException {
     throw new IOException();
@@ -409,11 +458,12 @@ public class Foo {
 }
 }}}
 
+
 ----
 
 == ShortVariableCustom ==
 
-Detects when a field, local, or parameter has a very short name.
+  Detects when a field, local, or parameter has a very short name.
 
 This rule is defined by the following XPath expression:
 {{{
@@ -422,8 +472,10 @@ This rule is defined by the following XPath expression:
   [not((ancestor::FormalParameter) and (ancestor::TryStatement))]
 }}}
 
-=== Example ===
+=== Example: ===
 {{{
+#!java
+
 public class Something {
   private int q = 15; // VIOLATION - Field
   public static void main(String[] as) {  // VIOLATION - Formal
@@ -434,32 +486,37 @@ public class Something {
   }
 }
 }}}
+
 This rule has the following properties:
-|| Name || Default value || Description ||
-|| minLen || `3` || Minimal length of variable names ||
+
+|=Heading Name |=Heading Default value |=Heading Description |
+| minLen | '3' | Minimal length of variable names |
 
 ----
 
 == DontImportWild ==
 
-Do not use wildcard imports such as java.net.*.
+  Do not use wildcard imports such as java.net.*.
 
 This rule is defined by the following XPath expression:
 {{{
 /ImportDeclaration[@PackageName=@ImportedName]
 }}}
 
-=== Example ===
+=== Example: ===
 {{{
+#!java
+
 import java.net.*; // is bad
 import java.net.URL; // is better
 }}}
+
 
 ----
 
 == PrivateInjections ==
 
-Set all injected fields to private.
+  Set all injected fields to private.
 
 This rule is defined by the following XPath expression:
 {{{
@@ -467,8 +524,10 @@ This rule is defined by the following XPath expression:
                                   contains(FieldDeclaration/@Private, 'false')]
 }}}
 
-=== Example ===
+=== Example: ===
 {{{
+#!java
+
 @Inject
 public String badParameter; // is bad
 
@@ -476,16 +535,19 @@ public String badParameter; // is bad
 private String goodParameter; // is better
 }}}
 
+
 ----
 
 == JUnitTestsShouldIncludeAssertOrVerify ==
 
-JUnit tests should include at least one assertion. This makes the tests more robust, and using assert with messages provide the developer a clearer idea of what the test does.
+  JUnit tests should include at least one assertion. This makes the tests more robust, and using assert with messages provide the developer a clearer idea of what the test does.
 
-This rule is defined by the following Java class: [#{classname}](#{href})
+This rule is defined by the following Java class: [[https://bitbucket.org/pkofler/pmd-rules/src/tip/src/main/java/org/codecop/pmd/rule/JUnitTestsShouldIncludeAssertOrVerify.java|org.codecop.pmd.rule.JUnitTestsShouldIncludeAssertOrVerify]]
 
-=== Example ===
+=== Example: ===
 {{{
+#!java
+
 public class Foo extends TestCase {
   public void testSomething() {
       Bar b = findBar();
@@ -496,31 +558,36 @@ public class Foo extends TestCase {
 }
 }}}
 
+
 ----
 
 == PrimitiveObsession ==
 
-You are likely using primitive data types to represent domain ideas. For example, a String to represent a message, an Integer to represent an amount of money, or a Struct/Dictionary/Hash to represent a specific object. You should introduce a `ValueObject` in place of the primitive data.
+  You are likely using primitive data types to represent domain ideas. For example, a String to represent a message, an Integer to represent an amount of money, or a Struct/Dictionary/Hash to represent a specific object. You should introduce a `ValueObject` in place of the primitive data.
 
-This rule is defined by the following Java class: [#{classname}](#{href})
+This rule is defined by the following Java class: [[https://bitbucket.org/pkofler/pmd-rules/src/tip/src/main/java/org/codecop/pmd/rule/PrimitiveObsession.java|org.codecop.pmd.rule.PrimitiveObsession]]
 
-=== Example ===
+=== Example: ===
 {{{
+#!java
+
 class BadObject {
    public void badVoidMethod(String a, String b) { };
    public String badMixedMethod(Date when) { };
 }
 }}}
+
 This rule has the following properties:
-|| Name || Default value || Description ||
-|| allowObject || `true` || Allow plain java.lang.Object ||
-|| checkConstructors || `false` || Check public constructors for more than one primitive ||
+
+|=Heading Name |=Heading Default value |=Heading Description |
+| allowObject | 'true' | Allow plain java.lang.Object |
+| checkConstructors | 'false' | Check public constructors for more than one primitive |
 
 ----
 
 == MutableException ==
 
-Exception instances should represent an error condition. Having non final fields allows the state to be modified by accident and therefore mask the original condition.
+  Exception instances should represent an error condition. Having non final fields allows the state to be modified by accident and therefore mask the original condition.
 
 This rule is defined by the following XPath expression:
 {{{
@@ -528,8 +595,10 @@ This rule is defined by the following XPath expression:
                    ../../..[ends-with(@Image,'Exception') or ends-with(@Image,'Error')]]
 }}}
 
-=== Example ===
+=== Example: ===
 {{{
+#!java
+
 public class ChannelException {
    private final String channel; // ok
    private boolean showIfSearchedInRegion; // not ok
@@ -540,11 +609,12 @@ public class ChannelPolicyError {
 }
 }}}
 
+
 ----
 
 == OneLevelOfIntention ==
 
-Use only one level of intention per method. You cannot use if, loops or trys more than once in a method. If used they need to be the first/outer statement of the method. This enforces SRP split on method level. This is rule 1 of Object Calisthenics.
+  Use only one level of intention per method. You cannot use if, loops or trys more than once in a method. If used they need to be the first/outer statement of the method. This enforces SRP split on method level. This is rule 1 of Object Calisthenics.
 
 This rule is defined by the following XPath expression:
 {{{
@@ -558,8 +628,10 @@ This rule is defined by the following XPath expression:
     ]
 }}}
 
-=== Example ===
+=== Example: ===
 {{{
+#!java
+
 public class Foo {
     public void okBecauseOneBlock() {
         if (true) {
@@ -574,11 +646,12 @@ public class Foo {
 }
 }}}
 
+
 ----
 
 == FirstClassCollections ==
 
-Each collection gets wrapped in its own class, so now behaviors related to the collection have a home. Constants do not count. This is rule 4 of Object Calisthenics.
+  Each collection gets wrapped in its own class, so now behaviors related to the collection have a home. Constants do not count. This is rule 4 of Object Calisthenics.
 
 This rule is defined by the following XPath expression:
 {{{
@@ -592,8 +665,10 @@ This rule is defined by the following XPath expression:
     ]
 }}}
 
-=== Example ===
+=== Example: ===
 {{{
+#!java
+
 public class FooMap {
     private Map map; // ok
 }
@@ -602,3 +677,4 @@ public class Mixup {
     private int i; // yuk
 }
 }}}
+
