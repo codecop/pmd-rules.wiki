@@ -1,5 +1,2 @@
 == PMD Rules - Rule Sets == 
-
- * [[PmdRulesCodecop]] - rules for various bugs and conventions. 
- * [[PmdRulesConstraints]] - rules for constraints in code katas, Coding Dojos and Code Retreats. 
- * [[PmdRulesPrototype]]
+<<toc / 2>>
