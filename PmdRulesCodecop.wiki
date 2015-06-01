@@ -678,3 +678,27 @@ public class Mixup {
 }
 }}}
 
+
+----
+
+== AvoidClassNamingImpl ==
+
+  For better naming implementation classes should not end with 'Impl'. Rename the class!
+
+This rule is defined by the following XPath expression:
+{{{
+//ClassOrInterfaceDeclaration[ends-with(@Image, $suffix)]
+}}}
+
+=== Example: ===
+{{{
+#!java
+
+public class SomeImpl { }     // nok
+public class SomeClass { }    // ok
+}}}
+
+This rule has the following properties:
+
+|=Heading Name |=Heading Default value |=Heading Description |
+| suffix | 'Impl' | Mandatory forbidden suffix to class names |
