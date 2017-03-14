@@ -419,10 +419,10 @@ This rule has the following properties:
 
 This rule is defined by the following XPath expression:
 {{{
-//ClassOrInterfaceDeclaration[not (
-  //PrimaryExpression[//PrimaryPrefix/Name/@Image='Logger.getLogger']
-  //PrimarySuffix//ClassOrInterfaceType/@Image=@Image
-  )
+//PrimaryExpression
+[
+  (PrimaryPrefix/Name/@Image=$logFactory) and
+  (not (PrimarySuffix//ClassOrInterfaceType/@Image=ancestor::ClassOrInterfaceDeclaration/@Image))
 ]
 }}}
 
@@ -438,6 +438,10 @@ class BadExample {
 }
 }}}
 
+This rule has the following properties:
+
+|=Heading Name |=Heading Default value |=Heading Description |
+| logFactory | 'Logger.getLogger' | Invocation of logger factory |
 
 ----
 
@@ -614,7 +618,7 @@ public class ChannelPolicyError {
 
 == OneLevelOfIntention ==
 
-  Use only one level of intention per method. You cannot use if, loops or trys more than once in a method. If used they need to be the first/outer statement of the method. This enforces SRP split on method level. This is rule 1 of Object Calisthenics.
+  Use only one level of intention per method. You cannot use if, loops or trys more than once in a method. If used they need to be the first/last/outer statement of the method. This enforces SRP split on method level. This is rule 1 of Object Calisthenics.
 
 This rule is defined by the following XPath expression:
 {{{
@@ -702,3 +706,32 @@ This rule has the following properties:
 
 |=Heading Name |=Heading Default value |=Heading Description |
 | suffix | 'Impl' | Mandatory forbidden suffix to class names |
+
+----
+
+== TestNameShouldStartWithShould ==
+
+  Write your tests in the behaviour driven development style of testing, as it encourages you to write tests that read as specifications, and are more aligned with the behaviour of the class or system that you are testing.
+
+This rule is defined by the following XPath expression:
+{{{
+//MethodDeclaration[(../Annotation/MarkerAnnotation/Name[@Image='Test']) and (not(starts-with(MethodDeclarator/@Image, 'should')))]
+}}}
+
+=== Example: ===
+{{{
+#!java
+
+public class GoodNamedTest {
+  @Test
+  public void shouldRun() { // ok
+  }
+}
+
+public class BadNamedTest {
+  @Test
+  public void testRun() { // nok
+  }
+}
+}}}
+
