@@ -153,7 +153,7 @@ This rule is defined by the following XPath expression:
         MethodDeclarator/FormalParameters[count(FormalParameter)=1] and
         ResultType[count(Type)=0] and
         Block/BlockStatement/Statement/StatementExpression/Expression/PrimaryExpression[
-           (count(PrimarySuffix/Arguments)=0) and 
+           (count(PrimarySuffix/Arguments)=0) and
            (count(descendant::Expression)=0)
         ] and
         //AssignmentOperator[@Image='=']
@@ -162,7 +162,8 @@ This rule is defined by the following XPath expression:
         ResultType/Type[count(ReferenceType)=1] and
         Block/BlockStatement/Statement/ReturnStatement/Expression/PrimaryExpression[
            (count(PrimarySuffix/descendant::*)=0) and
-           (count(descendant::Expression)=0)
+           (count(descendant::Expression)=0) and
+           (count(descendant::AllocationExpression)=0)
         ] and
         count(Block/BlockStatement/Statement/ReturnStatement)=1
      )
@@ -260,7 +261,7 @@ public class SomeClass {
 
 == LooongIdentifiers ==
 
-  To enforce giving names meaningful names, every identifier shall be at least X characters. With X in the range of possibly 40. This forces people to let go of things like "num" or "x1" and "x2". This is part 1 of 20/80, see http://manynames.sevensuns.at/technojoy/2014/12/2080-a-coding-dojo-constraint-just-for-fun.html
+  To enforce giving names meaningful names, every identifier shall be at least x characters. With x in the range of possibly 40. This forces people to let go of things like "num" or "i1" and "i2". This is part 1 of 20/80, see http://manynames.sevensuns.at/technojoy/2014/12/2080-a-coding-dojo-constraint-just-for-fun.html
 
 This rule is defined by the following Java class: [[https://bitbucket.org/pkofler/pmd-rules/src/tip/src/main/java/org/codecop/pmd/constraints/LooongIdentifiers.java|org.codecop.pmd.constraints.LooongIdentifiers]]
 
@@ -290,7 +291,7 @@ This rule has the following properties:
 
 == ShortStatements ==
 
-  Keep statements (lines) short, so not many long identifiers can fit in. This is part 1 of 20/80, see http://manynames.sevensuns.at/technojoy/2014/12/2080-a-coding-dojo-constraint-just-for-fun.html
+  Keep statements (lines) short, so not many long identifiers can fit in. This is part 2 of 20/80, see http://manynames.sevensuns.at/technojoy/2014/12/2080-a-coding-dojo-constraint-just-for-fun.html
 
 This rule is defined by the following XPath expression:
 {{{
