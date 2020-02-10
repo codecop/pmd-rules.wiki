@@ -199,7 +199,7 @@ public class Foo {
 
 '''Deprecated'''
 
-This rule has been renamed or moved. Use instead: [[PmdRulesCodecop.wiki#immutablesonly|ImmutablesOnly]]
+This rule has been renamed or moved. Use instead: [[PmdRulesCodecop#immutablesonly|ImmutablesOnly]]
 
 ----
 
