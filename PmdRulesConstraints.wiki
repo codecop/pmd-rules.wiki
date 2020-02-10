@@ -197,9 +197,9 @@ public class Foo {
 
 == ImmutablesOnly ==
 
-**Deprecated**
+'''Deprecated'''
 
-This rule has been renamed or moved. Use instead: [ImmutablesOnly]{PmdRulesCodecop.wiki#immutablesonly}
+This rule has been renamed or moved. Use instead: [[PmdRulesCodecop.wiki#immutablesonly|ImmutablesOnly]]
 
 ----
 
