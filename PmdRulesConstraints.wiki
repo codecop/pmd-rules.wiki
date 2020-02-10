@@ -1,52 +1,47 @@
 = Constraints =
 
-Special (likely controversial) rules for constraints in code katas, Coding Dojos and Code Retreats. See http://coderetreat.org/facilitating/activity-catalog Some less extreme rules like PrimitiveObsession or FirstClassCollections are located in the regular codecop.xml ruleset.
+Special (likely controversial) rules for constraints in code katas, Coding Dojos and Code Retreats. See http://coderetreat.org/facilitating/activity-catalog Some less extreme rules like PrimitiveObsession or FirstClassCollections are located in the regular codecop.xml rule set.
 
 ----
 
 == OnlyVoidMethods ==
 
-  As an exercise only void methods are allowed. This enforces Tell, Don't Ask design. Only inherited Object methods can be non-void.
+<blockquote>As an exercise only void methods are allowed. This enforces Tell, Don't Ask design. Only inherited Object methods can be non-void.</blockquote>
 
 This rule is defined by the following XPath expression:
-{{{
+<pre>
 //MethodDeclaration[ @Void='false' and
-        not(@MethodName='hashCode' or @MethodName='equals' or
-            @MethodName='toString' or @MethodName='clone' or
-            @MethodName='compare')
+        not(@MethodName='hashCode' or @MethodName='equals'    or
+            @MethodName='toString' or @MethodName='clone'     or
+            @MethodName='compare'  or @MethodName='compareTo' )
     ]
-}}}
+</pre>
 
 === Example: ===
-{{{
-#!java
-
+<pre>
 public class Foo {
     public int nonVoidMethod(byte b){
         return 1;
     }
 }
-}}}
-
+</pre>
 
 ----
 
 == NoVoidMethods ==
 
-  As an exercise no void methods are allowed. This is the functional style. Only JUnit tests and custom asserts can have void methods.
+<blockquote>As an exercise no void methods are allowed. This is the functional style. Only JUnit tests and custom asserts can have void methods. Allows implementing Runnable.</blockquote>
 
 This rule is defined by the following XPath expression:
-{{{
+<pre>
 //MethodDeclaration[ @Void='true' and
         not(../Annotation/MarkerAnnotation/Name[@Image='Test' or @Image='Before' or @Image='After']) and
         not(MethodDeclarator[@Image='run' or substring(@Image,1,6)='assert'])
     ]
-}}}
+</pre>
 
 === Example: ===
-{{{
-#!java
-
+<pre>
 public class BadClass {
     public void voidMethod(){
     }
@@ -55,24 +50,21 @@ public class OkClass {
     public int getIt(){
     }
 }
-}}}
-
+</pre>
 
 ----
 
 == NoLoops ==
 
-  As an exercise no loop constructs are allowed. You cannot use for, do or while.
+<blockquote>As an exercise no loop constructs are allowed. You cannot use for, do or while.</blockquote>
 
 This rule is defined by the following XPath expression:
-{{{
+<pre>
 //ForStatement | //WhileStatement | //DoStatement
-}}}
+</pre>
 
 === Example: ===
-{{{
-#!java
-
+<pre>
 public void main() {
     for (int i = 0; i < 3; i++) { }
 
@@ -81,24 +73,21 @@ public void main() {
 
     do { } while (false);
 }
-}}}
-
+</pre>
 
 ----
 
 == NoElseKeyword ==
 
-  As an exercise no else statement is allowed. This is rule 2 of Object Calisthenics.
+<blockquote>As an exercise no else statement is allowed. This is rule 2 of Object Calisthenics.</blockquote>
 
 This rule is defined by the following XPath expression:
-{{{
+<pre>
 //IfStatement[@Else='true']
-}}}
+</pre>
 
 === Example: ===
-{{{
-#!java
-
+<pre>
 public class Foo {
     public void main() {
         // ok, no else
@@ -108,24 +97,21 @@ public class Foo {
         if (false) { } else { }
     }
 }
-}}}
-
+</pre>
 
 ----
 
 == NoConditionals ==
 
-  As an exercise no conditional statements are allowed. You cannot use if, while, switch or ?:.
+<blockquote>As an exercise no conditional statements are allowed. You cannot use if, while, switch or ?:.</blockquote>
 
 This rule is defined by the following XPath expression:
-{{{
+<pre>
 //IfStatement | //WhileStatement | //ConditionalExpression | //SwitchStatement
-}}}
+</pre>
 
 === Example: ===
-{{{
-#!java
-
+<pre>
 public class Foo {
     public void main() {
         if (true) {  }
@@ -134,17 +120,16 @@ public class Foo {
         while(true) {  }
     }
 }
-}}}
-
+</pre>
 
 ----
 
 == NoGetterAndSetter ==
 
-  Do not use getter or setter to enforces encapsulation. This is rule 9 of Object Calisthenics.
+<blockquote>Do not use getter or setter to enforces encapsulation. This is rule 9 of Object Calisthenics.</blockquote>
 
 This rule is defined by the following XPath expression:
-{{{
+<pre>
 //MethodDeclaration [
   @Synchronized='false' and
   count(Block/BlockStatement)=1 and
@@ -169,12 +154,10 @@ This rule is defined by the following XPath expression:
      )
   )
 ]
-}}}
+</pre>
 
 === Example: ===
-{{{
-#!java
-
+<pre>
 class AvoidGetterAndSetterExample {
    String myVariable;
    void setMyVariable(String pMyVariable) {    // don't use
@@ -183,92 +166,70 @@ class AvoidGetterAndSetterExample {
    ...
    myVariable = "asdfasdf";
 }
-}}}
-
+</pre>
 
 ----
 
 == OnlyStaticMethods ==
 
-  As an exercise only static methods are allowed. This exaggerates the common mistake to have too many static methods. Only inherited Object methods can be non-static.
+<blockquote>As an exercise only static methods are allowed. This exaggerates the common mistake to have too many static methods. Only inherited Object methods can be non-static, Comparable and Comparator.</blockquote>
 
 This rule is defined by the following XPath expression:
-{{{
+<pre>
 //MethodDeclaration[ @Static='false' and
-        not(@MethodName='hashCode' or @MethodName='equals' or
-            @MethodName='toString' or @MethodName='clone' or
-            @MethodName='compare')
+        not(@MethodName='hashCode' or @MethodName='equals'    or
+            @MethodName='toString' or @MethodName='clone'     or
+            @MethodName='compare'  or @MethodName='compareTo' or
+            @MethodName='run')
     ]
-}}}
+</pre>
 
 === Example: ===
-{{{
-#!java
-
+<pre>
 public class Foo {
     public int nonStaticMethod(byte b){
         return 1;
     }
 }
-}}}
-
+</pre>
 
 ----
 
 == ImmutablesOnly ==
 
-  Immutable data structures are easier to reason about and have no concurrency issues. Only final fields are allowed. (Mutable field references should be copied when passed in or out, but that is not checked.)
+**Deprecated**
 
-This rule is defined by the following XPath expression:
-{{{
-//FieldDeclaration[@Final='false']
-}}}
-
-=== Example: ===
-{{{
-#!java
-
-public class SomeClass {
-   private final String channel; // ok
-   private boolean showIfSearchedInRegion; // not ok
-}
-}}}
-
+This rule has been renamed or moved. Use instead: [ImmutablesOnly]{PmdRulesCodecop.wiki#immutablesonly}
 
 ----
 
 == OnlyStaticFields ==
 
-  As an exercise only static fields are allowed. This exaggerates the common mistake to have too many static fields.
+<blockquote>As an exercise only static fields are allowed. This exaggerates the common mistake to have too many static fields.</blockquote>
 
 This rule is defined by the following XPath expression:
-{{{
+<pre>
 //FieldDeclaration[@Static='false']
-}}}
+</pre>
 
 === Example: ===
-{{{
-#!java
-
+<pre>
 public class SomeClass {
    private String channel; // not ok
    private static boolean showIfSearchedInRegion; // ok
 }
-}}}
-
+</pre>
 
 ----
 
 == LooongIdentifiers ==
 
-  To enforce giving names meaningful names, every identifier shall be at least x characters. With x in the range of possibly 40. This forces people to let go of things like "num" or "i1" and "i2". This is part 1 of 20/80, see http://manynames.sevensuns.at/technojoy/2014/12/2080-a-coding-dojo-constraint-just-for-fun.html
+<blockquote>To enforce giving names meaningful names, every identifier shall be at least x characters. With x in the range of possibly 40. This forces people to let go of things like "num" or "i1" and "i2". This is part 1 of 20/80, see http://manynames.sevensuns.at/technojoy/2014/12/2080-a-coding-dojo-constraint-just-for-fun.html</blockquote>
 
-This rule is defined by the following Java class: [[https://bitbucket.org/pkofler/pmd-rules/src/tip/src/main/java/org/codecop/pmd/constraints/LooongIdentifiers.java|org.codecop.pmd.constraints.LooongIdentifiers]]
+This rule is defined by the following Java class: [[https://github.com/codecop/pmd-rules/tree/master/src/main/java/org/codecop/pmd/constraints/LooongIdentifiers.java|org.codecop.pmd.constraints.LooongIdentifiers]]
 
 === Example: ===
-{{{
-#!java
-
+<pre>
 package possiblenextmovesreversi;
 
 public class ReversiBoardPosition {
@@ -280,27 +241,132 @@ public class ReversiBoardPosition {
         this.yCoordOfReversiBoard = yCoordOfReversiBoard;
     }
 }
-}}}
+</pre>
 
 This rule has the following properties:
 
-|=Heading Name |=Heading Default value |=Heading Description |
-| identifierMinLen | '20' | Minimal length of identifier names |
+{| class="wikitable"
+! Name
+! Default value
+! Description
+|-
+| identifierMinLen
+| '20'
+| Minimal length of identifier names
+|}
 
 ----
 
 == ShortStatements ==
 
-  Keep statements (lines) short, so not many long identifiers can fit in. This is part 2 of 20/80, see http://manynames.sevensuns.at/technojoy/2014/12/2080-a-coding-dojo-constraint-just-for-fun.html
+<blockquote>Keep statements (lines) short, so not many long identifiers can fit in. This is part 2 of 20/80, see http://manynames.sevensuns.at/technojoy/2014/12/2080-a-coding-dojo-constraint-just-for-fun.html</blockquote>
 
 This rule is defined by the following XPath expression:
-{{{
-//BlockStatement[ (@SingleLine='false') or (number(@EndColumn)-number(@BeginColumn) > $lineMaxLen) ] |
+<pre>
+//BlockStatement[   (@SingleLine='false') or (number(@EndColumn)-number(@BeginColumn) > $lineMaxLen) ] |
 //FieldDeclaration[ (@SingleLine='false') or (number(@EndColumn)-number(@BeginColumn) > $lineMaxLen) ] |
 //MethodDeclarator[ (@SingleLine='false') or (number(@EndColumn)-number(@BeginColumn) > $lineMaxLen) ]
-}}}
+</pre>
 
 This rule has the following properties:
 
-|=Heading Name |=Heading Default value |=Heading Description |
-| lineMaxLen | '80' | Maximal length of lines |
+{| class="wikitable"
+! Name
+! Default value
+! Description
+|-
+| lineMaxLen
+| '80'
+| Maximal length of lines
+|}
+
+----
+
+== NoStaticFields ==
+
+<blockquote>As an exercise no static fields are allowed. This fights the common mistake to have too many static fields.</blockquote>
+
+This rule is defined by the following XPath expression:
+<pre>
+//FieldDeclaration[@Static='true']
+</pre>
+
+=== Example: ===
+<pre>
+public class SomeClass {
+   private static String channel; // not ok
+   private boolean showIfSearchedInRegion; // ok
+}
+</pre>
+
+----
+
+== NoStaticMethods ==
+
+<blockquote>As an exercise no static methods are allowed. This fights the common mistake to have too many static methods.</blockquote>
+
+This rule is defined by the following XPath expression:
+<pre>
+//MethodDeclaration[@Static='true']
+</pre>
+
+=== Example: ===
+<pre>
+public class Foo {
+    public static int staticMethod(byte b){
+        return 1;
+    }
+}
+</pre>
+
+----
+
+== OnlyMapsAsParameters ==
+
+<blockquote>According to POODR, use Maps as single argument in public API to make your code the most extensible without breaking callers because the API never changes. Also use default values in the Maps as much as possible.</blockquote>
+
+This rule is defined by the following XPath expression:
+<pre>
+//ConstructorDeclaration[
+    @Public='true' and
+    (
+        FormalParameters[@ParameterCount > 1]  |
+        FormalParameters/FormalParameter/Type/PrimitiveType  |
+        FormalParameters/FormalParameter/Type/ReferenceType/ClassOrInterfaceType[ not (@Image=$paramType) ]
+    )
+]
+|
+//MethodDeclaration[
+    @Public='true' and
+    not(@MethodName='equals' or @MethodName='compare' or @MethodName='compareTo' ) and
+    (
+        MethodDeclarator/FormalParameters[@ParameterCount > 1]  |
+        MethodDeclarator/FormalParameters/FormalParameter/Type/PrimitiveType  |
+        MethodDeclarator/FormalParameters/FormalParameter/Type/ReferenceType/ClassOrInterfaceType[ not (@Image=$paramType) ]
+    )
+]
+</pre>
+
+=== Example: ===
+<pre>
+import java.util.Map;
+
+public class Sandbox {
+  public Sandbox(Map<?, ?> a) { } // public can only have Map
+  public void run(Map<?, ?> a) { } // public can only have Map
+  private void later(int i) { } // private can do anything
+  public boolean equals(Object obj) { return false; } // equals is allowed
+}
+</pre>
+
+This rule has the following properties:
+
+{| class="wikitable"
+! Name
+! Default value
+! Description
+|-
+| paramType
+| 'Map'
+| Simple name of the Map type allowed for public arguments
+|}

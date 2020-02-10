@@ -6,14 +6,12 @@ Very specific rules but useless on general code. They serve as examples and prot
 
 == EntityWithReferences ==
 
-  In a specific Rich Domain Model all Entities (subclasses of Entity) must define their attributes as (subclasses of) `RelationShip`s. Simple attributes are not allowed. To fix this rule, wrap all simple attributes with a `RelationShip` of proper type accordingly.
+<blockquote>In a specific Rich Domain Model all Entities (subclasses of Entity) must define their attributes as (subclasses of) `RelationShip`s. Simple attributes are not allowed. To fix this rule, wrap all simple attributes with a `RelationShip` of proper type accordingly.</blockquote>
 
-This rule is defined by the following Java class: [[https://bitbucket.org/pkofler/pmd-rules/src/tip/src/main/java/org/codecop/pmd/prototype/EntityWithReferences.java|org.codecop.pmd.prototype.EntityWithReferences]]
+This rule is defined by the following Java class: [[https://github.com/codecop/pmd-rules/tree/master/src/main/java/org/codecop/pmd/prototype/EntityWithReferences.java|org.codecop.pmd.prototype.EntityWithReferences]]
 
 === Example: ===
-{{{
-#!java
-
+<pre>
 public class RelationShip<T> { }
 public class BetterRelationShip<T> extends RelationShip<T> { }
 public class Entity { }
@@ -23,21 +21,18 @@ public class BadEntity extends BetterEntity {
    private MyString bstring; // wrong
    private int bint; // wrong
 }
-}}}
-
+</pre>
 
 ----
 
 == ImmutableValueObject ==
 
-  In a specific Rich Domain Model all Value Objects (subclasses of `ValueObject`s) must not define their attributes as (subclasses of) `RelationShip`s. Just simple attributes are allowed.
+<blockquote>In a specific Rich Domain Model all Value Objects (subclasses of `ValueObject`s) must not define their attributes as (subclasses of) `RelationShip`s. Just simple attributes are allowed.</blockquote>
 
-This rule is defined by the following Java class: [[https://bitbucket.org/pkofler/pmd-rules/src/tip/src/main/java/org/codecop/pmd/prototype/ImmutableValueObject.java|org.codecop.pmd.prototype.ImmutableValueObject]]
+This rule is defined by the following Java class: [[https://github.com/codecop/pmd-rules/tree/master/src/main/java/org/codecop/pmd/prototype/ImmutableValueObject.java|org.codecop.pmd.prototype.ImmutableValueObject]]
 
 === Example: ===
-{{{
-#!java
-
+<pre>
 public class ValueObject { }
 public class BadValueObject extends ValueObject {
    private MyString astring;
@@ -46,56 +41,58 @@ public class BadValueObject extends ValueObject {
       astring = string;
    }
 }
-}}}
-
+</pre>
 
 ----
 
 == EmptyFunction ==
 
-  Some methods, e.g. toString or getName() in subclasses of Action, must not just return null. If they will never be called, throw a `OperationNotSupportedException`.
+<blockquote>Some methods, e.g. toString or getName() in subclasses of Action, must not just return null. If they will never be called, throw a `OperationNotSupportedException`.</blockquote>
 
 This rule is defined by the following XPath expression:
-{{{
+<pre>
 //MethodDeclaration
   [MethodDeclarator[@Image=$method or @Image='toString']]
     [Block//ReturnStatement//NullLiteral]
-}}}
+</pre>
 
 === Example: ===
-{{{
-#!java
-
+<pre>
 public class FooAction {
   public String getName() {
     return null; // should return some string for statistics.
   }
 }
-}}}
+</pre>
 
 This rule has the following properties:
 
-|=Heading Name |=Heading Default value |=Heading Description |
-| method | 'getName' | Name of the method to check |
+{| class="wikitable"
+! Name
+! Default value
+! Description
+|-
+| method
+| 'getName'
+| Name of the method to check
+|}
 
 ----
 
 == CommitInDBLayer ==
 
-  Services are responsible for maintaining transactions, so classes in the DB layer are not allowed to call Connection.commit. commit is a reserved word and should also not be used as identifier.
+<blockquote>Services are responsible for maintaining transactions, so classes in the DB layer are not allowed to call Connection.commit. commit is a reserved word and should also not be used as identifier.</blockquote>
 
 This rule is defined by the following XPath expression:
-{{{
+<pre>
 //PrimaryExpression[
    ( PrimaryPrefix/Name[ends-with(@Image, $method)] or PrimarySuffix[@Image=$method] ) and
    //PackageDeclaration[Name[ends-with(@Image, $package) ]]
 ]
-}}}
+</pre>
 
 === Example: ===
-{{{
-#!java
-
+<pre>
 package some.resultlist;
 
 public class CommitInDBLayerExample {
@@ -124,33 +121,41 @@ public class CommitInDBLayerExample {
       other.commit2();
    }
 }
-}}}
+</pre>
 
 This rule has the following properties:
 
-|=Heading Name |=Heading Default value |=Heading Description |
-| method | 'commit' | Name of the commit method |
-| package | '.resultlist' | Suffix of the db layer package name |
+{| class="wikitable"
+! Name
+! Default value
+! Description
+|-
+| method
+| 'commit'
+| Name of the commit method
+|-
+| package
+| '.resultlist'
+| Suffix of the db layer package name
+|}
 
 ----
 
 == Call4MethodNotInPackage ==
 
-  Only certain classes in $package packages are allowed to call special methods on objects, which are suffixed by $method.
+<blockquote>Only certain classes in $package packages are allowed to call special methods on objects, which are suffixed by $method.</blockquote>
 
 This rule is defined by the following XPath expression:
-{{{
+<pre>
 //PrimaryExpression[
    ( PrimaryPrefix/Name[ends-with(@Image, $method)] or PrimarySuffix[ends-with(@Image, $method)] )
    and
    //PackageDeclaration[Name[ not (ends-with(@Image, $package)) ]]
 ]
-}}}
+</pre>
 
 === Example: ===
-{{{
-#!java
-
+<pre>
 package some.notjunit;
 
 public class BadGuy {
@@ -168,89 +173,107 @@ public class BadGuy {
 
    public void method4Test() { } // is allowed
 }
-}}}
+</pre>
 
 This rule has the following properties:
 
-|=Heading Name |=Heading Default value |=Heading Description |
-| method | '4Test' | Suffix of the method name |
-| package | '.junit' | Suffix of the allowed package name |
+{| class="wikitable"
+! Name
+! Default value
+! Description
+|-
+| method
+| '4Test'
+| Suffix of the method name
+|-
+| package
+| '.junit'
+| Suffix of the allowed package name
+|}
 
 ----
 
 == MoreThanOneCustomLogger ==
 
-  Normally only one logger is used in each class.
+<blockquote>Normally only one logger is used in each class.</blockquote>
 
 This rule is defined by the following XPath expression:
-{{{
+<pre>
 //ClassOrInterfaceBody[
   count(//VariableDeclarator[parent::FieldDeclaration][../Type/ReferenceType/ClassOrInterfaceType[@Image=$logger]]) > 1
 ]
-}}}
+</pre>
 
 === Example: ===
-{{{
-#!java
-
+<pre>
 class Foo {
    LoggerImpl logger = LoggerUtil.getLogger(Foo.class);
    // It is very rare to see two loggers on a class, normally
    // log information is multiplexed by levels
    LoggerImpl log2 = LoggerUtil.getLogger(Foo.class.getName());
 }
-}}}
+</pre>
 
 This rule has the following properties:
 
-|=Heading Name |=Heading Default value |=Heading Description |
-| logger | 'LoggerImpl' | Name of the logger type |
+{| class="wikitable"
+! Name
+! Default value
+! Description
+|-
+| logger
+| 'LoggerImpl'
+| Name of the logger type
+|}
 
 ----
 
 == CustomLoggerIsNotStaticFinal ==
 
-  In most cases, the Logger can be declared private, static and final.
+<blockquote>In most cases, the Logger can be declared private, static and final.</blockquote>
 
 This rule is defined by the following XPath expression:
-{{{
+<pre>
 //VariableDeclarator[parent::FieldDeclaration][
   ../Type/ReferenceType/ClassOrInterfaceType[@Image=$logger] and
   ( ..[@Final='false'] or ..[@Static='false'] or .. [@Private='false'] )
 ]
-}}}
+</pre>
 
 === Example: ===
-{{{
-#!java
-
+<pre>
 class Foo {
     LoggerImpl logger = LoggerUtil.getLogger(Foo.class);
     // It is much better to declare the logger as follows
     // static final LoggerImpl logger = LoggerUtil.getLogger(Foo.class);
 }
-}}}
+</pre>
 
 This rule has the following properties:
 
-|=Heading Name |=Heading Default value |=Heading Description |
-| logger | 'LoggerImpl' | Name of the logger type |
+{| class="wikitable"
+! Name
+! Default value
+! Description
+|-
+| logger
+| 'LoggerImpl'
+| Name of the logger type
+|}
 
 ----
 
 == NoAttrInClass ==
 
-  This class is shared by threads but not threadsafe. Therefore it must only have final members.
+<blockquote>This class is shared by threads but not threadsafe. Therefore it must only have final members.</blockquote>
 
 This rule is defined by the following XPath expression:
-{{{
+<pre>
 //FieldDeclaration[@Final='false' and ../../..[ends-with(@Image,$suffix)]]
-}}}
+</pre>
 
 === Example: ===
-{{{
-#!java
-
+<pre>
 public class AdWorxChannelPolicy {
    private final String channel; // ok
    private boolean showIfSearchedInRegion; // not ok
@@ -260,28 +283,33 @@ public class AdWorxChannelPolicyKey {
    private final String channel;  // ok
    private boolean showIfSearchedInRegion; // ok
 }
-}}}
+</pre>
 
 This rule has the following properties:
 
-|=Heading Name |=Heading Default value |=Heading Description |
-| suffix | 'Policy' | Class name suffix |
+{| class="wikitable"
+! Name
+! Default value
+! Description
+|-
+| suffix
+| 'Policy'
+| Class name suffix
+|}
 
 ----
 
 == TypeNotAllowed ==
 
-  The use of this type is not allowed.
+<blockquote>The use of this type is not allowed.</blockquote>
 
 This rule is defined by the following XPath expression:
-{{{
+<pre>
 //ClassOrInterfaceType[@Image=$simple or @Image=$full]
-}}}
+</pre>
 
 === Example: ===
-{{{
-#!java
-
+<pre>
 class MyClass extends OtherClass {
    public void myMethod() {
       try {
@@ -292,55 +320,73 @@ class MyClass extends OtherClass {
       }
    }
 }
-}}}
+</pre>
 
 This rule has the following properties:
 
-|=Heading Name |=Heading Default value |=Heading Description |
-| simple | 'HBDException' | Forbidden type simple name |
-| full | 'org.codecop.HBDException' | Forbidden type full name |
+{| class="wikitable"
+! Name
+! Default value
+! Description
+|-
+| simple
+| 'HBDException'
+| Forbidden type simple name
+|-
+| full
+| 'org.codecop.HBDException'
+| Forbidden type full name
+|}
 
 ----
 
 == ActionHasNoShortName ==
 
-  Certain classes need to define and redefine a method on their own regardless of superclasses have provided it or not.
+<blockquote>Certain classes need to define and redefine a method on their own regardless of superclasses have provided it or not.</blockquote>
 
 This rule is defined by the following XPath expression:
-{{{
+<pre>
 //ClassOrInterfaceDeclaration[
   ends-with(@Image, $suffix) and
   not (ends-with(@Image,'HelperAction')) and
   @Abstract='false' and
   count(//MethodDeclarator[@Image=$method])=0
 ]
-}}}
+</pre>
 
 === Example: ===
-{{{
-#!java
-
+<pre>
 public class FooAction {
    public String getXActionShortName() { // typo occured
       return "abc";
    }
 }
-}}}
+</pre>
 
 This rule has the following properties:
 
-|=Heading Name |=Heading Default value |=Heading Description |
-| suffix | 'Action' | Class name suffix |
-| method | 'getActionShortName' | Name of the method to implement |
+{| class="wikitable"
+! Name
+! Default value
+! Description
+|-
+| suffix
+| 'Action'
+| Class name suffix
+|-
+| method
+| 'getActionShortName'
+| Name of the method to implement
+|}
 
 ----
 
 == JUnitTestHasWrongName ==
 
-  All concrete JUnit tests must be named to the sheme of ending with Test to be identified and run automatically.
+<blockquote>All concrete JUnit tests must be named to the sheme of ending with Test to be identified and run automatically.</blockquote>
 
 This rule is defined by the following XPath expression:
-{{{
+<pre>
 //ClassOrInterfaceDeclaration[
    not (ends-with(@Image, $suffix)) and
    not (ends-with(@Image, 'TestManuell')) and
@@ -348,12 +394,10 @@ This rule is defined by the following XPath expression:
    @Abstract='false' and
    //PackageDeclaration[Name[ ends-with(@Image, $package) ]]
 ]
-}}}
+</pre>
 
 === Example: ===
-{{{
-#!java
-
+<pre>
 package some.junit;
 
 class BadTestClass {
@@ -367,33 +411,41 @@ abstract class GoodAbstract {
 class GoodTest {
    // ok
 }
-}}}
+</pre>
 
 This rule has the following properties:
 
-|=Heading Name |=Heading Default value |=Heading Description |
-| package | '.junit' | Suffix of the package name |
-| suffix | 'Test' | Mandatory suffix of the class name |
+{| class="wikitable"
+! Name
+! Default value
+! Description
+|-
+| package
+| '.junit'
+| Suffix of the package name
+|-
+| suffix
+| 'Test'
+| Mandatory suffix of the class name
+|}
 
 ----
 
 == NewEnumOnlyInside ==
 
-  Enums are special instances and not meant to be created by other classes, instead use a getEnumFor(value) on the Enum itself.
+<blockquote>Enums are special instances and not meant to be created by other classes, instead use a getEnumFor(value) on the Enum itself.</blockquote>
 
 This rule is defined by the following XPath expression:
-{{{
+<pre>
 //AllocationExpression[
    ends-with(ClassOrInterfaceType/@Image, $suffix) and
    (count(ArrayDimsAndInits)=0) and
    not (//ClassOrInterfaceDeclaration/@Image=ClassOrInterfaceType/@Image)
 ]
-}}}
+</pre>
 
 === Example: ===
-{{{
-#!java
-
+<pre>
 class MyEnum {
    public void foo() {
       new MyEnum(); // is ok
@@ -409,9 +461,16 @@ class OtherClass {
       new MyEnum[0]; // array is ok
    }
 }
-}}}
+</pre>
 
 This rule has the following properties:
 
-|=Heading Name |=Heading Default value |=Heading Description |
-| suffix | 'Enum' | Enum type name suffix |
+{| class="wikitable"
+! Name
+! Default value
+! Description
+|-
+| suffix
+| 'Enum'
+| Enum type name suffix
+|}
