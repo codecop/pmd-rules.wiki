@@ -1,4 +1,5 @@
 = Constraints =
+__NOTOC__
 
 Special (likely controversial) rules for constraints in code katas, Coding Dojos and Code Retreats. See http://coderetreat.org/facilitating/activity-catalog Some less extreme rules like PrimitiveObsession or FirstClassCollections are located in the regular codecop.xml rule set.
 

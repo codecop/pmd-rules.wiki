@@ -1,4 +1,5 @@
 = Prototype =
+__NOTOC__
 
 Very specific rules but useless on general code. They serve as examples and prototypes to copy from.
 
