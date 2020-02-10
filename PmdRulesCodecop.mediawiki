@@ -6,28 +6,27 @@ Mix of rules for various bugs and conventions. Some of these should really be in
 
 == JumbledIterator ==
 
-  The used Iterator for the 'exit expression' in a for loop does not match the 'declaration expression', most likely this is not intended.
+The used Iterator for the 'exit expression' in a for loop does not match the 'declaration expression', most likely this is not intended.
 
 This rule is defined by the following XPath expression:
-{{{
+
+<pre>
 //ForStatement[
-  ( ForInit//ClassOrInterfaceType/@Image='Iterator' or
-    ForInit//ClassOrInterfaceType/@Image='Enumeration'
-  ) and
-  ( ends-with(Expression//Name/@Image, '.hasNext') or
-    ends-with(Expression//Name/@Image, '.hasMoreElements')
-  ) and not (
-    starts-with(Expression//Name/@Image, concat(ForInit//VariableDeclaratorId/@Image, '.'))
-  )
+   ( ForInit//ClassOrInterfaceType/@Image='Iterator' or
+     ForInit//ClassOrInterfaceType/@Image='Enumeration'
+   ) and
+   ( ends-with(Expression//Name/@Image, '.hasNext') or
+     ends-with(Expression//Name/@Image, '.hasMoreElements')
+   ) and not (
+     starts-with(Expression//Name/@Image, concat(ForInit//VariableDeclaratorId/@Image, '.'))
+   )
 ]
-}}}
+</pre>
 
 === Example: ===
-{{{
-#!java
-
+<pre>
 public class JumbledIteratorExample {
-   public void someMethod() {
+    public void someMethod() {
       for (int i = 0; i < ab.size(); i++) { } // ok
       for (Enumeration en = getEnum(); en2.hasMoreElements(); ) { } // maybe wrong
       for (Enumeration en2 = getEnum(); en.hasMoreElements(); ) { } // maybe wrong
@@ -35,24 +34,24 @@ public class JumbledIteratorExample {
       for (Iterator it2 = al.iterator(); it.hasNext(); ) { } // maybe wrong
       for (Iterator it = al.iterator(); it2.hasNext(); ) { } // maybe wrong
       for (int i = 0; i < MAX && clauses.hasNext(); i++) { } // ok
-   }
-}
-}}}
-
+    }
+ }
+</pre>
 
 ----
 
 == ParameterNameWithP ==
 
-  All parameters of methods and constructors are required to be named like pXyz. Use Ctrl-1 to local rename it.
+All parameters of methods and constructors are required to be named like pXyz. Use Ctrl-1 to local rename it.
 
 This rule is defined by the following XPath expression:
-{{{
-//FormalParameters/FormalParameter/VariableDeclaratorId[
-  (not (starts-with(@Image, $prefix))) or
-  (not (substring(@Image, 2, 1)=upper-case(substring(@Image, 2, 1))) )
-]
-}}}
+
+<pre>
+  //FormalParameters/FormalParameter/VariableDeclaratorId[
+    (not (starts-with(@Image, $prefix))) or
+    (not (substring(@Image, 2, 1)=upper-case(substring(@Image, 2, 1))) )
+  ]
+</pre>
 
 === Example: ===
 {{{
@@ -72,8 +71,15 @@ class ParameterNameWithPExample {
 
 This rule has the following properties:
 
-|=Heading Name |=Heading Default value |=Heading Description |
-| prefix | 'p' | Mandatory prefix to parameter names |
+{| class="wikitable"
+!Name   
+!Default value 
+!Description 
+|- 
+| prefix
+| 'p'           
+| Mandatory prefix to parameter names 
+|}
 
 ----
 
