@@ -1,3 +1,14 @@
 = Rule Contents =
+__NOTOC__
 
-__TOC__
+== [[PmdRulesCodecop]] ==
+
+Mix of rules for various bugs and conventions. Some of these should really be in the core of PMD. Others are likely to be controversial.
+
+== [[PmdRulesConstraints]] ==
+
+Special (likely controversial) rules for constraints in code katas, Coding Dojos and Code Retreats. See http://coderetreat.org/facilitating/activity-catalog Some less extreme rules like PrimitiveObsession or FirstClassCollections are located in the regular codecop.xml rule set.
+
+== [[PmdRulesPrototype]] ==
+
+Very specific rules but useless on general code. They serve as examples and prototypes to copy from.
