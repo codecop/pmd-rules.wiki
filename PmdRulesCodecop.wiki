@@ -379,7 +379,7 @@ public class MembersMustBePrivateExample {
 
 <blockquote>It is unclear which exceptions that can be thrown from the methods. It might be difficult to document and understand the vague interfaces. Use either a class derived from `RuntimeException` or a checked exception.</blockquote>
 
-This rule is defined by the following Java class: [[https://github.com/codecop/pmd-rules/tree/master/src/main/java/org/codecop/pmd/rule/ExceptionSignatureDeclaration.java|org.codecop.pmd.rule.ExceptionSignatureDeclaration]]
+This rule is defined by the following Java class: [https://github.com/codecop/pmd-rules/tree/master/src/main/java/org/codecop/pmd/rule/ExceptionSignatureDeclaration.java org.codecop.pmd.rule.ExceptionSignatureDeclaration]
 
 === Example: ===
 <pre>
@@ -404,7 +404,7 @@ This rule has the following properties:
 
 <blockquote>Class names should always begin with an upper case character, and should not contain underscores (but _Stub or _Core) or dollar signs. Class names should not be upper case only.</blockquote>
 
-This rule is defined by the following Java class: [[https://github.com/codecop/pmd-rules/tree/master/src/main/java/org/codecop/pmd/rule/ClassNamingConventions.java|org.codecop.pmd.rule.ClassNamingConventions]]
+This rule is defined by the following Java class: [https://github.com/codecop/pmd-rules/tree/master/src/main/java/org/codecop/pmd/rule/ClassNamingConventions.java org.codecop.pmd.rule.ClassNamingConventions]
 
 === Example: ===
 <pre>
@@ -472,7 +472,7 @@ This rule has the following properties:
 
 <blockquote>Avoid throwing checked Exceptions - it's considered noise.</blockquote>
 
-This rule is defined by the following Java class: [[https://github.com/codecop/pmd-rules/tree/master/src/main/java/org/codecop/pmd/rule/AvoidThrowingCheckedException.java|org.codecop.pmd.rule.AvoidThrowingCheckedException]]
+This rule is defined by the following Java class: [https://github.com/codecop/pmd-rules/tree/master/src/main/java/org/codecop/pmd/rule/AvoidThrowingCheckedException.java org.codecop.pmd.rule.AvoidThrowingCheckedException]
 
 === Example: ===
 <pre>
@@ -577,7 +577,7 @@ This rule has the following properties:
 
 <blockquote>JUnit tests should include at least one assertion. This makes the tests more robust, and using assert with messages provide the developer a clearer idea of what the test does.</blockquote>
 
-This rule is defined by the following Java class: [[https://github.com/codecop/pmd-rules/tree/master/src/main/java/org/codecop/pmd/rule/JUnitTestsShouldIncludeAssertOrVerify.java|org.codecop.pmd.rule.JUnitTestsShouldIncludeAssertOrVerify]]
+This rule is defined by the following Java class: [https://github.com/codecop/pmd-rules/tree/master/src/main/java/org/codecop/pmd/rule/JUnitTestsShouldIncludeAssertOrVerify.java org.codecop.pmd.rule.JUnitTestsShouldIncludeAssertOrVerify]
 
 === Example: ===
 <pre>
@@ -597,7 +597,7 @@ public class Foo extends TestCase {
 
 <blockquote>You are likely using primitive data types to represent domain ideas. For example, a String to represent a message, an Integer to represent an amount of money, or a Struct/Dictionary/Hash to represent a specific object. You should introduce a `ValueObject` in place of the primitive data.</blockquote>
 
-This rule is defined by the following Java class: [[https://github.com/codecop/pmd-rules/tree/master/src/main/java/org/codecop/pmd/rule/PrimitiveObsession.java|org.codecop.pmd.rule.PrimitiveObsession]]
+This rule is defined by the following Java class: [https://github.com/codecop/pmd-rules/tree/master/src/main/java/org/codecop/pmd/rule/PrimitiveObsession.java org.codecop.pmd.rule.PrimitiveObsession]
 
 === Example: ===
 <pre>
@@ -684,7 +684,7 @@ public class SomeClass {
 
 <blockquote>Use only a maximum of one level of intention per method. You cannot nest if, loops or trys- This enforces SRP split on method level. This is rule 1 of Object Calisthenics.</blockquote>
 
-This rule is defined by the following Java class: [[https://github.com/codecop/pmd-rules/tree/master/src/main/java/org/codecop/pmd/rule/LevelOfIntentation.java|org.codecop.pmd.rule.LevelOfIntentation]]
+This rule is defined by the following Java class: [https://github.com/codecop/pmd-rules/tree/master/src/main/java/org/codecop/pmd/rule/LevelOfIntentation.java org.codecop.pmd.rule.LevelOfIntentation]
 
 === Example: ===
 <pre>
@@ -954,7 +954,7 @@ This rule has the following properties:
 
 <blockquote>Limit the number of classes per package. Keep packages small and focused.</blockquote>
 
-This rule is defined by the following Java class: [[https://github.com/codecop/pmd-rules/tree/master/src/main/java/org/codecop/pmd/rule/ExcessiveClassCount.java|org.codecop.pmd.rule.ExcessiveClassCount]]
+This rule is defined by the following Java class: [https://github.com/codecop/pmd-rules/tree/master/src/main/java/org/codecop/pmd/rule/ExcessiveClassCount.java org.codecop.pmd.rule.ExcessiveClassCount]
 
 This rule has the following properties:
 

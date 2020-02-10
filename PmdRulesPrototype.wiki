@@ -8,7 +8,7 @@ Very specific rules but useless on general code. They serve as examples and prot
 
 <blockquote>In a specific Rich Domain Model all Entities (subclasses of Entity) must define their attributes as (subclasses of) `RelationShip`s. Simple attributes are not allowed. To fix this rule, wrap all simple attributes with a `RelationShip` of proper type accordingly.</blockquote>
 
-This rule is defined by the following Java class: [[https://github.com/codecop/pmd-rules/tree/master/src/main/java/org/codecop/pmd/prototype/EntityWithReferences.java|org.codecop.pmd.prototype.EntityWithReferences]]
+This rule is defined by the following Java class: [https://github.com/codecop/pmd-rules/tree/master/src/main/java/org/codecop/pmd/prototype/EntityWithReferences.java org.codecop.pmd.prototype.EntityWithReferences]
 
 === Example: ===
 <pre>
@@ -29,7 +29,7 @@ public class BadEntity extends BetterEntity {
 
 <blockquote>In a specific Rich Domain Model all Value Objects (subclasses of `ValueObject`s) must not define their attributes as (subclasses of) `RelationShip`s. Just simple attributes are allowed.</blockquote>
 
-This rule is defined by the following Java class: [[https://github.com/codecop/pmd-rules/tree/master/src/main/java/org/codecop/pmd/prototype/ImmutableValueObject.java|org.codecop.pmd.prototype.ImmutableValueObject]]
+This rule is defined by the following Java class: [https://github.com/codecop/pmd-rules/tree/master/src/main/java/org/codecop/pmd/prototype/ImmutableValueObject.java org.codecop.pmd.prototype.ImmutableValueObject]
 
 === Example: ===
 <pre>

@@ -226,7 +226,7 @@ public class SomeClass {
 
 <blockquote>To enforce giving names meaningful names, every identifier shall be at least x characters. With x in the range of possibly 40. This forces people to let go of things like "num" or "i1" and "i2". This is part 1 of 20/80, see http://manynames.sevensuns.at/technojoy/2014/12/2080-a-coding-dojo-constraint-just-for-fun.html</blockquote>
 
-This rule is defined by the following Java class: [[https://github.com/codecop/pmd-rules/tree/master/src/main/java/org/codecop/pmd/constraints/LooongIdentifiers.java|org.codecop.pmd.constraints.LooongIdentifiers]]
+This rule is defined by the following Java class: [https://github.com/codecop/pmd-rules/tree/master/src/main/java/org/codecop/pmd/constraints/LooongIdentifiers.java org.codecop.pmd.constraints.LooongIdentifiers]
 
 === Example: ===
 <pre>
